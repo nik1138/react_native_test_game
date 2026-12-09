@@ -1,17 +1,122 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "core-components",
+    "label": "Core Components",
+    "group": "Fundamentals",
+    "docUrl": "https://reactnative.dev/docs/view"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "text",
+    "label": "Text",
+    "group": "Fundamentals",
+    "docUrl": "https://reactnative.dev/docs/text"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "images",
+    "label": "Images",
+    "group": "Fundamentals",
+    "docUrl": "https://reactnative.dev/docs/image"
+  },
+  {
+    "slug": "styling-and-flexbox",
+    "label": "Styling and Flexbox",
+    "group": "Layout",
+    "docUrl": "https://reactnative.dev/docs/flexbox"
+  },
+  {
+    "slug": "stylesheet",
+    "label": "StyleSheet",
+    "group": "Layout",
+    "docUrl": "https://reactnative.dev/docs/style"
+  },
+  {
+    "slug": "lists-and-scrolling",
+    "label": "Lists and Scrolling",
+    "group": "UI",
+    "docUrl": "https://reactnative.dev/docs/flatlist"
+  },
+  {
+    "slug": "navigation",
+    "label": "Navigation",
+    "group": "UI",
+    "docUrl": "https://reactnavigation.org/docs/getting-started"
+  },
+  {
+    "slug": "state-and-props",
+    "label": "State and Props",
+    "group": "Fundamentals",
+    "docUrl": "https://react.dev/learn/state-a-components-memory"
+  },
+  {
+    "slug": "hooks",
+    "label": "Hooks",
+    "group": "Fundamentals",
+    "docUrl": "https://react.dev/reference/react/hooks"
+  },
+  {
+    "slug": "inputs-and-forms",
+    "label": "Inputs and Forms",
+    "group": "UI",
+    "docUrl": "https://reactnative.dev/docs/textinput"
+  },
+  {
+    "slug": "gestures-and-touch",
+    "label": "Gestures and Touch",
+    "group": "UI",
+    "docUrl": "https://reactnative.dev/docs/handling-touches"
+  },
+  {
+    "slug": "animations",
+    "label": "Animations",
+    "group": "UI",
+    "docUrl": "https://reactnative.dev/docs/animated"
+  },
+  {
+    "slug": "networking",
+    "label": "Networking",
+    "group": "Data",
+    "docUrl": "https://reactnative.dev/docs/network"
+  },
+  {
+    "slug": "storage",
+    "label": "Storage",
+    "group": "Data",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage"
+  },
+  {
+    "slug": "platform-specific",
+    "label": "Platform-Specific Code",
+    "group": "Platform",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code"
+  },
+  {
+    "slug": "native-modules",
+    "label": "Native Modules",
+    "group": "Platform",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "Quality",
+    "docUrl": "https://reactnative.dev/docs/performance"
+  },
+  {
+    "slug": "debugging",
+    "label": "Debugging",
+    "group": "Quality",
+    "docUrl": "https://reactnative.dev/docs/debugging"
+  },
+  {
+    "slug": "expo-and-tooling",
+    "label": "Expo and Tooling",
+    "group": "Tooling",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms"
+  },
+  {
+    "slug": "accessibility",
+    "label": "Accessibility",
+    "group": "Quality",
+    "docUrl": "https://reactnative.dev/docs/accessibility"
   }
 ]
