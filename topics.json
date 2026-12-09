@@ -3,120 +3,240 @@
     "slug": "core-components",
     "label": "Core Components",
     "group": "Fundamentals",
-    "docUrl": "https://reactnative.dev/docs/view"
+    "docUrl": "https://reactnative.dev/docs/view",
+    "labels": {
+      "en": "Core Components",
+      "fr": "Composants principaux",
+      "ru": "Основные компоненты",
+      "zh": "核心组件"
+    }
   },
   {
     "slug": "text",
     "label": "Text",
     "group": "Fundamentals",
-    "docUrl": "https://reactnative.dev/docs/text"
+    "docUrl": "https://reactnative.dev/docs/text",
+    "labels": {
+      "en": "Text",
+      "fr": "Texte",
+      "ru": "Текст",
+      "zh": "文本"
+    }
   },
   {
     "slug": "images",
     "label": "Images",
     "group": "Fundamentals",
-    "docUrl": "https://reactnative.dev/docs/image"
+    "docUrl": "https://reactnative.dev/docs/image",
+    "labels": {
+      "en": "Images",
+      "fr": "Images",
+      "ru": "Изображения",
+      "zh": "图片"
+    }
   },
   {
     "slug": "styling-and-flexbox",
     "label": "Styling and Flexbox",
     "group": "Layout",
-    "docUrl": "https://reactnative.dev/docs/flexbox"
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "labels": {
+      "en": "Styling and Flexbox",
+      "fr": "Mise en style et Flexbox",
+      "ru": "Стилизация и Flexbox",
+      "zh": "样式与 Flexbox"
+    }
   },
   {
     "slug": "stylesheet",
     "label": "StyleSheet",
     "group": "Layout",
-    "docUrl": "https://reactnative.dev/docs/style"
+    "docUrl": "https://reactnative.dev/docs/style",
+    "labels": {
+      "en": "StyleSheet",
+      "fr": "StyleSheet",
+      "ru": "StyleSheet",
+      "zh": "StyleSheet"
+    }
   },
   {
     "slug": "lists-and-scrolling",
     "label": "Lists and Scrolling",
     "group": "UI",
-    "docUrl": "https://reactnative.dev/docs/flatlist"
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "labels": {
+      "en": "Lists and Scrolling",
+      "fr": "Listes et défilement",
+      "ru": "Списки и прокрутка",
+      "zh": "列表与滚动"
+    }
   },
   {
     "slug": "navigation",
     "label": "Navigation",
     "group": "UI",
-    "docUrl": "https://reactnavigation.org/docs/getting-started"
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "labels": {
+      "en": "Navigation",
+      "fr": "Navigation",
+      "ru": "Навигация",
+      "zh": "导航"
+    }
   },
   {
     "slug": "state-and-props",
     "label": "State and Props",
     "group": "Fundamentals",
-    "docUrl": "https://react.dev/learn/state-a-components-memory"
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "labels": {
+      "en": "State and Props",
+      "fr": "État et props",
+      "ru": "Состояние и пропсы",
+      "zh": "状态与 Props"
+    }
   },
   {
     "slug": "hooks",
     "label": "Hooks",
     "group": "Fundamentals",
-    "docUrl": "https://react.dev/reference/react/hooks"
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "labels": {
+      "en": "Hooks",
+      "fr": "Hooks",
+      "ru": "Хуки",
+      "zh": "Hooks"
+    }
   },
   {
     "slug": "inputs-and-forms",
     "label": "Inputs and Forms",
     "group": "UI",
-    "docUrl": "https://reactnative.dev/docs/textinput"
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "labels": {
+      "en": "Inputs and Forms",
+      "fr": "Entrées et formulaires",
+      "ru": "Входы и формы",
+      "zh": "输入与表单"
+    }
   },
   {
     "slug": "gestures-and-touch",
     "label": "Gestures and Touch",
     "group": "UI",
-    "docUrl": "https://reactnative.dev/docs/handling-touches"
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "labels": {
+      "en": "Gestures and Touch",
+      "fr": "Gestes et toucher",
+      "ru": "Жесты и касания",
+      "zh": "手势与触摸"
+    }
   },
   {
     "slug": "animations",
     "label": "Animations",
     "group": "UI",
-    "docUrl": "https://reactnative.dev/docs/animated"
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "labels": {
+      "en": "Animations",
+      "fr": "Animations",
+      "ru": "Анимации",
+      "zh": "动画"
+    }
   },
   {
     "slug": "networking",
     "label": "Networking",
     "group": "Data",
-    "docUrl": "https://reactnative.dev/docs/network"
+    "docUrl": "https://reactnative.dev/docs/network",
+    "labels": {
+      "en": "Networking",
+      "fr": "Mise en réseau",
+      "ru": "Сетевое взаимодействие",
+      "zh": "网络"
+    }
   },
   {
     "slug": "storage",
     "label": "Storage",
     "group": "Data",
-    "docUrl": "https://reactnative.dev/docs/asyncstorage"
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "labels": {
+      "en": "Storage",
+      "fr": "Stockage",
+      "ru": "Хранилище",
+      "zh": "存储"
+    }
   },
   {
     "slug": "platform-specific",
     "label": "Platform-Specific Code",
     "group": "Platform",
-    "docUrl": "https://reactnative.dev/docs/platform-specific-code"
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "labels": {
+      "en": "Platform-Specific Code",
+      "fr": "Code spécifique à la plateforme",
+      "ru": "Платформенно-специфичный код",
+      "zh": "平台特定代码"
+    }
   },
   {
     "slug": "native-modules",
     "label": "Native Modules",
     "group": "Platform",
-    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction"
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "labels": {
+      "en": "Native Modules",
+      "fr": "Modules natifs",
+      "ru": "Нативные модули",
+      "zh": "原生模块"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "Quality",
-    "docUrl": "https://reactnative.dev/docs/performance"
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   },
   {
     "slug": "debugging",
     "label": "Debugging",
     "group": "Quality",
-    "docUrl": "https://reactnative.dev/docs/debugging"
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "labels": {
+      "en": "Debugging",
+      "fr": "Débogage",
+      "ru": "Отладка",
+      "zh": "调试"
+    }
   },
   {
     "slug": "expo-and-tooling",
     "label": "Expo and Tooling",
     "group": "Tooling",
-    "docUrl": "https://docs.expo.dev/more/glossary-of-terms"
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "labels": {
+      "en": "Expo and Tooling",
+      "fr": "Expo et outils",
+      "ru": "Expo и инструменты",
+      "zh": "Expo 与工具"
+    }
   },
   {
     "slug": "accessibility",
     "label": "Accessibility",
     "group": "Quality",
-    "docUrl": "https://reactnative.dev/docs/accessibility"
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "labels": {
+      "en": "Accessibility",
+      "fr": "Accessibilité",
+      "ru": "Доступность",
+      "zh": "无障碍"
+    }
   }
 ]
