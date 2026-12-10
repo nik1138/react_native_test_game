@@ -1422,7 +1422,7 @@ export const questions = [
       "报错，因为对象无法存储"
     ],
     "correctIndex": 0,
-    "explanation": "AsyncStorage 只存字符串；用 JSON.stringify 序列化、读取时解析可往返普通对象。",
+    "explanation": "AsyncStorage 只存字符串；用 JSON.stringify 序列化、读取时解析，可对普通对象完成往返转换。",
     "docUrl": "https://reactnative.dev/docs/asyncstorage",
     "topics": [
       "storage"
@@ -2114,7 +2114,7 @@ export const questions = [
     "question": "为什么开发时在创建时校验 StyleSheet 对象键？",
     "options": [
       "校验能更快生成原生影子节点",
-      "拼写的属性错误会尽早被报告，而不是运行时被静默忽略",
+      "拼写错误的属性会尽早被报告，而不是在运行时被静默忽略",
       "它强制字母顺序",
       "CSS 不允许未知属性"
     ],
@@ -2232,7 +2232,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Animated.spring 与带缓动的 Animated.timing 有何不同？",
     "options": [
-      "它积分速度物理，所以可自然过冲并稳定在目标处",
+      "它融合了速度物理，所以能自然地过冲并稳定在目标处",
       "它需要重复循环才能移动",
       "它总恰好在 300 ms 完成",
       "它无法对不透明度做动画"
@@ -2912,7 +2912,7 @@ export const questions = [
     "type": "practical",
     "question": "<Text>{\"Line1\"} {\"Line2\"}</Text> 会渲染成什么？",
     "options": [
-      "在同一 flowing 文本布局中显示为 'Line1 Line2'",
+      "在同一流式文本布局中显示为 'Line1 Line2'",
       "两个独立的 View 纵向堆叠",
       "因多个表达式而报错",
       "只显示 Line2，因为最后一个表达式胜出"
@@ -3238,7 +3238,7 @@ export const questions = [
       "自动等于子元素高度",
       "为整个屏幕高度",
       "由 alignItems stretch 决定",
-      "由于该子元素高度为零，因为绝对定位子元素不贡献父元素的尺寸计算"
+      "该子元素使父元素高度为零，因为绝对定位子元素不参与父元素的尺寸计算"
     ],
     "correctIndex": 3,
     "explanation": "脱离文档流的子元素不影响父元素的内在尺寸。",
@@ -4202,7 +4202,7 @@ export const questions = [
   {
     "id": 248,
     "type": "theoretical",
-    "question": "传入稳定的 item 对象 versus 在 map 中重建它：对 memo 化的行性能有什么影响？",
+    "question": "传入稳定的 item 对象与在 map 中重建它相比：对 memo 化的行性能有什么影响？",
     "options": [
       "稳定引用让 memo 跳过未变化的行；重建的对象会强制重新渲染",
       "重建的对象总是更快",
@@ -4749,7 +4749,7 @@ export const questions = [
     "question": "键盘显示 'search' 回车键且 onSubmitEditing 运行查询。用户在别处点了无硬件的 Done。字段行为如何？",
     "options": [
       "回车行为取决于 returnKeyType 和平台；提交编辑是键盘动作专属的",
-      "它总是像 web 一样提表单元素",
+      "它总是像 web 一样提交表单元素",
       "焦点自动移到下一个字段",
       "提交时值被清除"
     ],
@@ -4884,7 +4884,7 @@ export const questions = [
     "type": "practical",
     "question": "一个警告每次渲染都从某库重复出现。LogBox 计数增长。有用的检查是什么？",
     "options": [
-      "查看警告中的组件栈，找到冒犯的渲染位置",
+      "查看警告中的组件栈，找到出问题的渲染位置",
       "重启手机",
       "忽略 release 构建",
       "调高设备亮度"
@@ -4970,7 +4970,7 @@ export const questions = [
     "question": "Image fadeDuration={0} 如何改变加载外观？",
     "options": [
       "完全禁用加载",
-      "加载完成后图片立即出现，交叉淡入",
+      "加载完成后图片立即出现，没有交叉淡入",
       "仅去掉占位行为",
       "把 GIF 帧时长设为零"
     ],
@@ -5052,7 +5052,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "两个各自拥有 useState 的兄弟计数器。需求变为在父组件页眉显示它们的和。模式是什么？",
+    "question": "两个各自拥有 useState 的兄弟计数器。需求变为在父组件头部显示它们的和。模式是什么？",
     "options": [
       "从父页眉读取子组件状态 ref",
       "用定时器同步",
