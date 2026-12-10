@@ -674,7 +674,7 @@ export const questions = [
       "Si l'élément est un élément de liste"
     ],
     "correctIndex": 0,
-    "explanation": "accessibilityRole indique aux lecteurs d'écran comment présenter et interagir avec un élément, améliorant la manipulabilité pour les utilisateurs en commutation et en contrôle vocal.",
+    "explanation": "accessibilityRole indique aux lecteurs d'écran comment présenter et interagir avec un élément, en améliorant l'utilisabilité pour les utilisateurs de commutateurs (switch) et de contrôle vocal.",
     "docUrl": "https://reactnative.dev/docs/accessibility",
     "topics": [
       "accessibility"
@@ -807,7 +807,7 @@ export const questions = [
       "Une fonction de nettoyage qui s'exécute avant la réexécution de l'effet ou le démontage du composant",
       "La nouvelle valeur d'état",
       "Une promesse se résolvant en le résultat de l'effet",
-      "Il n'est autorisé de rien renvoyer"
+      "Rien ne doit être renvoyé"
     ],
     "correctIndex": 0,
     "explanation": "Les effets peuvent renvoyer une fonction de nettoyage qui désabonne les écouteurs, annule les minuteurs ou avorte les requêtes lorsque les dépendances changent ou au démontage.",
@@ -1167,7 +1167,7 @@ export const questions = [
       "Des copies de sauvegarde de node_modules"
     ],
     "correctIndex": 1,
-    "explanation": "Prebuild génère les dossiers natifs depuis la configuration afin qu'ils puissent être inspectés ou validés pour un workflow de type bare.",
+    "explanation": "Prebuild génère les dossiers natifs depuis la configuration afin qu'ils puissent être inspectés ou versionnés (committés) pour un workflow de type bare.",
     "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
     "topics": [
       "expo-and-tooling"
@@ -1176,7 +1176,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "Un Pressable ne contenant qu'une icône a accessibilityLabel=\"Close\" et accessibilityRole=\"button\". Que annonce un lecteur d'écran ?",
+    "question": "Un Pressable ne contenant qu'une icône a accessibilityLabel=\"Close\" et accessibilityRole=\"button\". Qu'annonce un lecteur d'écran ?",
     "options": [
       "Le nom de fichier de l'icône",
       "Rien, car les icônes n'ont pas de texte",
@@ -2060,7 +2060,7 @@ export const questions = [
   {
     "id": 122,
     "type": "theoretical",
-    "question": "Quelle héritage de style s'applique au Text imbriqué concernant fontFamily ?",
+    "question": "Quel héritage de style s'applique au Text imbriqué concernant fontFamily ?",
     "options": [
       "Le Text imbriqué réinitialise tous les styles aux valeurs par défaut de la plateforme",
       "Les styles du Text externe ne se propagent jamais aux enfants",
@@ -2268,7 +2268,7 @@ export const questions = [
     "options": [
       "Uniquement les valeurs des clés existantes concaténées",
       "Un objet simple mappant les clés aux valeurs",
-      "Un tableau de paires [key, value] non filtrées pour les valeurs null pour vous",
+      "Un tableau de paires [key, value] où les valeurs null ne sont pas filtrées pour vous",
       "Une erreur si une clé est manquante"
     ],
     "correctIndex": 2,
@@ -2876,7 +2876,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "Un Touchable sans étiquette accessible enveloppe uniquement une Image avec accessibilityLabel='Settings gear'. Que annonce le lecteur d'écran ?",
+    "question": "Un Touchable sans étiquette accessible enveloppe uniquement une Image avec accessibilityLabel='Settings gear'. Qu'annonce le lecteur d'écran ?",
     "options": [
       "Rien, car les éléments tactiles exigent leur propre étiquette",
       "Le chemin du fichier de l'image",
@@ -3743,7 +3743,7 @@ export const questions = [
   {
     "id": 221,
     "type": "theoretical",
-    "question": "Que empêche collapsable={false} sur un View sous Android ?",
+    "question": "Qu'empêche collapsable={false} sur un View sous Android ?",
     "options": [
       "Le défilement dans la vue",
       "Le renderer d'aplatir ou de retirer la vue de la hiérarchie native pour optimisation",
@@ -4410,7 +4410,7 @@ export const questions = [
     "options": [
       "Des points masqués, bien que la valeur chaîne JS elle-même soit en clair en mémoire",
       "Du texte chiffré dans la valeur du TextInput",
-      "Le mot de passe brut car secureTextEntry n'affecte que iOS",
+      "Le mot de passe brut car secureTextEntry n'affecte qu'iOS",
       "Rien, le champ est entièrement masqué"
     ],
     "correctIndex": 0,
@@ -4920,7 +4920,7 @@ export const questions = [
     "options": [
       "Agrandi automatiquement",
       "Retiré de l'ordre de balayage",
-      "Ciblage et annoncé par son but, sélectionnable via le balayage par switch",
+      "Pouvant recevoir le focus et annoncé selon son rôle, sélectionnable via le balayage par commutateur",
       "Converti visuellement en texte"
     ],
     "correctIndex": 2,
@@ -4967,7 +4967,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Image fadeDuration={0} change comment l'apparence au chargement ?",
+    "question": "Comment fadeDuration={0} sur une Image modifie-t-il l'apparence au chargement ?",
     "options": [
       "Désactive entièrement le chargement",
       "L'image apparaît instantanément sans fondu enchaîné une fois chargée",
