@@ -1,4 +1,6 @@
-// React Native questions (zh), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> zh-CN), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -853,7 +855,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "这段代码渲染出什么？\n<Text>{'Hello'}</Text>\n<View><Text>World</Text></View>",
+    "question": "这段代码渲染出什么？\n\n```\n<Text>{'Hello'}</Text>\n<View><Text>World</Text></View>\n```",
     "options": [
       "Hello 出现在 View 内部，World 是它的兄弟元素",
       "因为表达式花括号而出现运行时错误",
@@ -870,7 +872,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "渲染这个的结果是什么？\n<View>\n  <Text>Count: {42}</Text>\n</View>",
+    "question": "渲染这个的结果是什么？\n\n```\n<View>\n  <Text>Count: {42}</Text>\n</View>\n```",
     "options": [
       "显示一行 'Count: 42'",
       "数字单独在 Text 之外渲染并发出警告",
@@ -887,7 +889,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "在这段代码中，什么填充了这个框？\n<Image source={{uri: 'https://x/a.png'}} style={{width: 100, height: 100}} resizeMode=\"contain\" />",
+    "question": "在这段代码中，什么填充了这个框？\n\n```\n<Image source={{uri: 'https://x/a.png'}} style={{width: 100, height: 100}} resizeMode=\"contain\" />\n```",
     "options": [
       "图片被裁剪填充，溢出这个框",
       "整张图片缩放到 100x100 以内，可能留有空白",
@@ -921,7 +923,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "在这个样式数组中哪种颜色胜出？\nstyle={[{backgroundColor: 'red'}, {backgroundColor: 'blue'}]}",
+    "question": "在这个样式数组中哪种颜色胜出？\n\n```\nstyle={[{backgroundColor: 'red'}, {backgroundColor: 'blue'}]}\n```",
     "options": [
       "red，因为第一个条目胜出",
       "red 与 blue 的紫色混合",
@@ -938,7 +940,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "这个 FlatList 设置会发生什么？\n<FlatList data={items} renderItem={({item}) => <Row title={item.title} />} />",
+    "question": "这个 FlatList 设置会发生什么？\n\n```\n<FlatList data={items} renderItem={({item}) => <Row title={item.title} />} />\n```",
     "options": [
       "每个条目滚动进入视图时，都会以其标题渲染一个 Row",
       "所有行像 ScrollView 一样立即渲染",
@@ -972,7 +974,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "点按按钮一次后会打印出什么？\nconst [n, setN] = useState(0);\n<Pressable onPress={() => setN(n + 1)}><Text>{n}</Text></Pressable>",
+    "question": "点按按钮一次后会打印出什么？\n\n```\nconst [n, setN] = useState(0);\n<Pressable onPress={() => setN(n + 1)}><Text>{n}</Text></Pressable>\n```",
     "options": [
       "文本一直保持 0，直到组件重新挂载",
       "因为 setN 总需要更新函数形式而报错",
@@ -989,7 +991,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "这个组件每次渲染时发生什么？\nuseEffect(() => { console.log('ran'); });",
+    "question": "这个组件每次渲染时发生什么？\n\n```\nuseEffect(() => { console.log('ran'); });\n```",
     "options": [
       "仅在挂载时运行一次",
       "它在函数组件中从不运行",
@@ -1006,7 +1008,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "用户在这个输入框中键入 'a'。哪个说法正确？\n<TextInput value={text} onChangeText={setText} placeholder=\"Name\" />",
+    "question": "用户在这个输入框中键入 'a'。哪个说法正确？\n\n```\n<TextInput value={text} onChangeText={setText} placeholder=\"Name\" />\n```",
     "options": [
       "text 状态变为 'a'，输入框重新渲染并显示它",
       "placeholder 变为该值",
@@ -1057,7 +1059,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "fetch 成功解析，但这里打印 'error 404'。为什么？\nconst res = await fetch(url);\nif (!res.ok) console.log('error', res.status);",
+    "question": "fetch 成功解析，但这里打印 'error 404'。为什么？\n\n```\nconst res = await fetch(url);\nif (!res.ok) console.log('error', res.status);\n```",
     "options": [
       "URL 格式错误",
       "fetch 只适用于 POST 请求",
@@ -1210,7 +1212,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "这里单词 'big' 应用哪些样式？\n<Text style={{fontSize: 20}}>a <Text style={{fontSize: 30}}>big</Text> word</Text>",
+    "question": "这里单词 'big' 应用哪些样式？\n\n```\n<Text style={{fontSize: 20}}>a <Text style={{fontSize: 30}}>big</Text> word</Text>\n```",
     "options": [
       "'big' 以 30pt 渲染，周围文本是 20pt",
       "所有文本都变为 30pt",
@@ -2553,7 +2555,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "以下代码会可见地渲染出什么？\n<View style={{backgroundColor: 'yellow', width: 50, height: 50}} />",
+    "question": "以下代码会可见地渲染出什么？\n\n```\n<View style={{backgroundColor: 'yellow', width: 50, height: 50}} />\n```",
     "options": [
       "什么都不显示，因为 View 没有子元素",
       "一个白色矩形，因为背景需要 Text",
@@ -5098,6 +5100,3521 @@ export const questions = [
     "docUrl": "https://reactnative.dev/docs/textinput",
     "topics": [
       "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "ScrollView 上的 horizontal 属性如何改变其滚动轴？",
+    "options": [
+      "它使滚动沿行轴进行，并让子元素沿主轴并排排列",
+      "它仅隐藏滚动指示器",
+      "它在顶部启用下拉刷新",
+      "它将 ScrollView 转换为 FlatList"
+    ],
+    "correctIndex": 0,
+    "explanation": "使用 horizontal 时，内容左右滚动，子元素沿该轴排列，而不是竖向堆叠。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "横向 ScrollView 上的 pagingEnabled 有什么作用？",
+    "options": [
+      "它自动对网络响应进行分页",
+      "它使滚动吸附到与 ScrollView 宽度相等的页面大小的停靠点",
+      "它禁用两端的回弹",
+      "它预加载子元素的下一页"
+    ],
+    "correctIndex": 1,
+    "explanation": "pagingEnabled 使横向 ScrollView 停在离散的页面上，通常一次移动一个屏幕宽度，就像分页器一样。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "为什么受控组件中的 TextInput 在每次击键时都会重新渲染？",
+    "options": [
+      "键盘会强制整个应用重新加载",
+      "TextInput 会绕过 React state",
+      "每次击键都会更新 state，然后将新的 value 属性传回以供显示",
+      "击键只存储在 AsyncStorage 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "在受控输入框中，onChangeText 会更新 state，value 属性会反映该值，因此组件会用新文本重新渲染。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "ScrollView 上的 contentContainerStyle 有什么用途？",
+    "options": [
+      "它只设置可见视口的样式",
+      "它为远程内容设置 HTTPS 请求头",
+      "它应用于可滚动内容本身，而 style 应用于容器",
+      "它可以替代 FlatList 的需求"
+    ],
+    "correctIndex": 2,
+    "explanation": "contentContainerStyle 设置内部内容容器的样式，而 style 设置可滚动视口本身的样式。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Text 上的 maxFontSizeMultiplier 如何限制无障碍缩放？",
+    "options": [
+      "它限制文本因系统字体缩放而能放大的程度",
+      "它防止文本缩小",
+      "它设置最小字号",
+      "它将字号加倍"
+    ],
+    "correctIndex": 0,
+    "explanation": "maxFontSizeMultiplier 限制由系统驱动的文本放大，因此较大的无障碍设置对该文本的影响较小。",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "与使用绝对定位的普通 Image 相比，ImageBackground 增加了什么？",
+    "options": [
+      "自动网络缓存",
+      "它仅是一个按钮容器",
+      "它免除了为图片设置尺寸的需要",
+      "它将图片渲染为子组件背后的背景"
+    ],
+    "correctIndex": 3,
+    "explanation": "ImageBackground 将图片渲染在子元素背后，因此覆盖层和标签可以位于其上方，无需手动使用绝对定位。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "core-components"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "默认情况下，ScrollView 的 onScroll 相对于惯性滚动何时触发？",
+    "options": [
+      "仅在滚动停止时触发一次",
+      "在内容滚动时持续触发，但受 scrollEventThrottle 限制",
+      "仅在 Android 上触发",
+      "仅在键盘打开时触发"
+    ],
+    "correctIndex": 1,
+    "explanation": "onScroll 在滚动期间报告滚动位置；scrollEventThrottle 控制这些事件的发送频率。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "core-components"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "ScrollView 上的 scrollEventThrottle={16} 控制什么？",
+    "options": [
+      "最大滚动速度",
+      "渲染的条目数量",
+      "onScroll 事件的发送速率，大约每 16ms 一次",
+      "网络请求频率"
+    ],
+    "correctIndex": 2,
+    "explanation": "scrollEventThrottle 限制 onScroll 的频率；值越低，更新越频繁，但开销也越高。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "为什么在 Android 上使用 elevation 而不仅仅使用阴影属性？",
+    "options": [
+      "它在 Android 上绘制 Material 阴影，而 iOS 的阴影属性在 Android 上不适用",
+      "它替代 AsyncStorage",
+      "它为文本启用硬件加速",
+      "它设置导航器的 z 顺序"
+    ],
+    "correctIndex": 0,
+    "explanation": "Android 使用 elevation 实现投影，而 iOS 的阴影属性在 Android 上会被忽略。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "iOS 上的 shadowColor、shadowOffset、shadowOpacity 和 shadowRadius 配置什么？",
+    "options": [
+      "Android 的 elevation 级别",
+      "iOS 投影的模糊和偏移",
+      "TextInput 内文本的阴影",
+      "图片的边框半径"
+    ],
+    "correctIndex": 1,
+    "explanation": "这些属性描述 iOS 阴影；Android 改用 elevation。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "flex 容器中的 gap 样式属性有什么作用？",
+    "options": [
+      "它根据 gap/rowGap/columnGap 属性沿主轴和交叉轴在条目之间添加间距",
+      "它仅在容器周围创建外边距",
+      "它禁用 flex 换行",
+      "它设置滚动内边距"
+    ],
+    "correctIndex": 0,
+    "explanation": "gap、rowGap 和 columnGap 无需为每个条目设置外边距，就能在 flex 条目之间插入一致的间距。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "样式中的 aspectRatio 对 View 或 Image 保证什么？",
+    "options": [
+      "当设置了一个维度时，宽度除以高度保持给定的比率",
+      "fetch 响应的宽高比",
+      "锁定屏幕旋转",
+      "文本缩放以适应"
+    ],
+    "correctIndex": 0,
+    "explanation": "aspectRatio 将宽度与高度关联起来，使一个维度可以推导出另一个维度，同时保持比例。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "images"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "transform: [{translateX: 10}, {scale: 2}] 如何影响组件？",
+    "options": [
+      "它改变 flex 计算中的布局尺寸",
+      "它按顺序应用变换，不改变布局边界",
+      "它滚动父级 ScrollView",
+      "它将组件固定在屏幕上"
+    ],
+    "correctIndex": 1,
+    "explanation": "变换是视觉效果，按数组顺序应用，且不会改变元素的布局占位。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "animations"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "容器上的 pointerEvents=\"box-none\" 用于什么？",
+    "options": [
+      "它禁用子树中的所有触摸",
+      "它使容器本身不接收触摸，但其子元素仍可接收",
+      "它仅阻止滚动",
+      "它将触摸转换为鼠标事件"
+    ],
+    "correctIndex": 1,
+    "explanation": "box-none 使触摸穿过容器表面本身，而子元素仍可触摸。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "对于超大列表，为什么 FlatList 的 renderItem 不应是每次渲染都重新创建的内联匿名函数？",
+    "options": [
+      "它会破坏 keyExtractor",
+      "它会强制应用重新加载",
+      "新的函数标识会破坏 memoization，并可能导致所有行重新渲染",
+      "它会完全禁用虚拟化"
+    ],
+    "correctIndex": 2,
+    "explanation": "重新创建的 renderItem 属性在每次渲染时都会改变标识，削弱行上的 React.memo，并增加工作量。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "FlatList 的 extraData 改变时会触发什么？",
+    "options": [
+      "即使 data 未变，也会重新渲染可见行",
+      "网络重新请求",
+      "导航器重新挂载",
+      "清空 AsyncStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "extraData 是一个手动依赖：改变它会强制 FlatList 重新渲染行，例如当选中状态位于 data 之外时。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "FlatList 的 onViewableItemsChanged 报告什么？",
+    "options": [
+      "进入或离开可见视口的条目",
+      "失败的图片加载",
+      "键盘高度变化",
+      "导航器状态变化"
+    ],
+    "correctIndex": 0,
+    "explanation": "它报告哪些条目变得可见或不再可见，适用于自动播放、分析或高亮当前行。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "FlatList 上的 maintainVisibleContentPosition 何时有用？",
+    "options": [
+      "当前方新增条目且应保持当前滚动位置锚定时",
+      "用于图片缩放",
+      "禁用下拉刷新",
+      "缓存响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "当其上方的数据变化（例如在前方添加新消息）时，它能保持先前可见内容稳定。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "原生栈导航器与 JS 栈导航器相比提供了什么？",
+    "options": [
+      "它通过原生代码使用平台原生的屏幕切换和手势",
+      "它免除了 NavigationContainer 的需要",
+      "它将路由存储在 AsyncStorage 中",
+      "它仅在 Web 上可用"
+    ],
+    "correctIndex": 0,
+    "explanation": "原生栈将切换和手势委派给平台原语，从而提供更接近原生的行为。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "navigation.replace(name) 与 navigate 有何不同？",
+    "options": [
+      "它会压入另一个屏幕",
+      "它会弹回顶部",
+      "它用新屏幕替换当前屏幕，不会像 navigate 那样将其加入返回栈",
+      "它会清除所有已存储状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "replace 会替换当前路由而不是压入新路由，因此返回不会回到被替换的屏幕。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "React Navigation 中的 useFocusEffect 做什么？",
+    "options": [
+      "当屏幕获得焦点时运行 effect，并在失焦或卸载时清理",
+      "自动聚焦 TextInput",
+      "在获得焦点时 memoize 一个值",
+      "打开键盘"
+    ],
+    "correctIndex": 0,
+    "explanation": "useFocusEffect 在屏幕聚焦时运行其回调，与基于挂载的 useEffect 不同。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "如果仅在 useState 初始化器中读取路由参数，为什么它们在屏幕中可能过期？",
+    "options": [
+      "除非订阅路由更新，否则参数不是屏幕在导航变化时会重新读取的响应式 state",
+      "参数存储在 AsyncStorage 中",
+      "导航会阻止重新渲染",
+      "useState 会强制重新加载"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由参数会在屏幕生命周期内变化，因此只读取一次存入 state 会错过后续更新。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "通过 props 接收子元素的组件不应假设什么？",
+    "options": [
+      "子元素总是字符串",
+      "若不注意 memoization，子元素的标识在各次渲染间保持稳定",
+      "props 存储在磁盘上",
+      "子元素可以随意修改"
+    ],
+    "correctIndex": 1,
+    "explanation": "除非经过 memoize，子元素会由父级重新创建，因此基于标识的优化必须考虑这一点。",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "useEffect 回调中的过期闭包（stale closure）是什么？",
+    "options": [
+      "effect 读取了旧一次渲染的变量，因为该变量不在依赖数组中",
+      "过期图片的缓存",
+      "已过期的导航路由",
+      "已展平的样式"
+    ],
+    "correctIndex": 0,
+    "explanation": "如果省略某个依赖，effect 闭包会保留创建时那次渲染的值。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "useImperativeHandle 让父级能对子组件 ref 做什么？",
+    "options": [
+      "仅向父级暴露所选的命令式方法或值",
+      "直接修改子组件 state",
+      "替代 useState",
+      "持久化子组件 state"
+    ],
+    "correctIndex": 0,
+    "explanation": "useImperativeHandle 自定义 ref 所指向的内容，暴露一个窄接口而非整个实例。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "core-components"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "在较老的 React Native 组件模式中，forwardRef 启用了什么？",
+    "options": [
+      "ref 的持久存储",
+      "自动 FlatList 虚拟化",
+      "它仅用于类组件",
+      "将 ref 从父级传给子函数组件"
+    ],
+    "correctIndex": 3,
+    "explanation": "forwardRef 将 ref 穿过函数组件传递，通常用于聚焦底层的 TextInput。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "为什么 hooks 不能在循环或嵌套函数内调用？",
+    "options": [
+      "它们会在不同线程运行",
+      "它们仅在 iOS 上运行",
+      "它破坏了 hooks 依赖的、跨渲染一致的调用顺序",
+      "它会禁用 Hermes"
+    ],
+    "correctIndex": 2,
+    "explanation": "hooks 必须在每次渲染时以相同顺序运行；有条件或循环调用会改变顺序并损坏 state。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Context 提供了而 prop drilling 不能提供的是什么？",
+    "options": [
+      "自动持久化",
+      "消费者读取最近的 Provider 值，无需中间 props",
+      "GPU 渲染",
+      "原生模块访问"
+    ],
+    "correctIndex": 1,
+    "explanation": "Context 让后代直接消费 Provider 的值，而不是逐层传递。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "为什么在频繁渲染的父组件中应 memoize Context Provider 的值对象？",
+    "options": [
+      "防止 Android 上崩溃",
+      "将其存入 AsyncStorage",
+      "因为新的对象标识会让所有消费者重新渲染，即使字段未变",
+      "因为 Provider 不能保存对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "Context 按标识比较，因此每次渲染重新创建值对象会让每个消费者都重新渲染。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "多行 TextInput 上的 blurOnSubmit={false} 改变了什么？",
+    "options": [
+      "它保持焦点并插入换行，而不是提交",
+      "它立即失焦",
+      "它禁用键盘",
+      "它清除文本"
+    ],
+    "correctIndex": 0,
+    "explanation": "对于多行输入，blurOnSubmit 为 false 会保持焦点，使回车插入换行而不是结束编辑。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "TextInput 上的 clearButtonMode 显示什么？",
+    "options": [
+      "编辑时在 iOS 字段内显示清除（x）按钮",
+      "清除 AsyncStorage 的按钮",
+      "提交按钮",
+      "密码可见性切换按钮"
+    ],
+    "correctIndex": 0,
+    "explanation": "当有文本且满足编辑条件时，clearButtonMode 会在 iOS 的字段中渲染清除按钮。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "TextInput 上的 enablesReturnKeyAutomatically 做什么？",
+    "options": [
+      "它自动提交表单",
+      "它将焦点返回到第一个字段",
+      "它自动将回车大写",
+      "它在没有可提交文本时禁用回车键"
+    ],
+    "correctIndex": 3,
+    "explanation": "回车键在有文本之前保持禁用，防止从键盘提交空内容。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "TextInput 上的 textContentType=\"emailAddress\" 对 iOS 有什么帮助？",
+    "options": [
+      "加密值",
+      "为电子邮件提供自动填充以及合适的键盘/内容提示",
+      "验证域名",
+      "安全存储"
+    ],
+    "correctIndex": 1,
+    "explanation": "textContentType 向 iOS 说明语义类型，从而启用自动填充建议和合适的键盘行为。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Pressable 上的 android_ripple 用于什么？",
+    "options": [
+      "滚动列表背后的水波纹动画",
+      "Android 的 ripple 按下状态背景效果",
+      "涟漪图片覆盖层",
+      "按下时振动"
+    ],
+    "correctIndex": 1,
+    "explanation": "android_ripple 在 Android 按下时绘制 Material 的涟漪前景/背景效果。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Pressable 的 onLongPress 在什么之后触发？",
+    "options": [
+      "触摸按下时立即触发",
+      "仅释放时触发",
+      "在仍按压时经过 delayLongPress 时长后触发",
+      "滚动停止后触发"
+    ],
+    "correctIndex": 2,
+    "explanation": "长按在按压保持达到 delayLongPress 毫秒且未释放时触发。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "当 Pressable 位于 ScrollView 内时，为什么 delayPressIn 有用？",
+    "options": [
+      "它短暂等待，让滚动手势在 press-in 触发前获胜",
+      "它批量处理网络调用",
+      "它延迟渲染",
+      "它防止无障碍标签"
+    ],
+    "correctIndex": 0,
+    "explanation": "延迟 press-in 可以让滚动协商取消那些其实是滚动的点击。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Animated.sequence 对多个动画做什么？",
+    "options": [
+      "并行运行它们",
+      "取消除最后一个外的所有动画",
+      "每个动画仅在前一个完成后才开始",
+      "无限重复它们"
+    ],
+    "correctIndex": 2,
+    "explanation": "sequence 串联动画，使每个动画在前一个完成后才开始。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Animated.parallel 与 sequence 有何不同？",
+    "options": [
+      "它同时运行所有给定动画",
+      "它反转方向",
+      "它仅动画不透明度",
+      "它需要原生驱动"
+    ],
+    "correctIndex": 0,
+    "explanation": "parallel 让动画一起开始，而不是一个接一个。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "插值中的 extrapolation: 'clamp' 做什么？",
+    "options": [
+      "将值扩展到输出范围之外",
+      "停止动画",
+      "当输入超出 inputRange 时，将输出钳制到 outputRange 的端点",
+      "它会回绕"
+    ],
+    "correctIndex": 2,
+    "explanation": "clamp 将输出固定在端点，而不是在端点之外线性外推；它是默认值。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Animated.decay 模拟什么？",
+    "options": [
+      "随时间淡出图片",
+      "基于速度减速的值，就像一次甩动",
+      "弹簧过冲",
+      "挂载时的布局动画"
+    ],
+    "correctIndex": 1,
+    "explanation": "decay 以自然减速的速度为值做动画，模拟动量。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "为什么 useNativeDriver 不能动画 width、height、margin 或 padding？",
+    "options": [
+      "这些属性需要在 JS/UI 线程间协调进行布局传递；原生驱动支持 transforms 和 opacity",
+      "原生驱动仅限 iOS",
+      "width 不是数值",
+      "它需要 Hermes"
+    ],
+    "correctIndex": 0,
+    "explanation": "原生驱动在 JS 线程之外运行，仅支持 transform 和 opacity 等属性，不支持影响布局的属性。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "LayoutAnimation.configureNext 在布局变化之前做什么？",
+    "options": [
+      "它调度下一次布局变化，使其按给定配置动画",
+      "它冻结 UI",
+      "它导航到下一个屏幕",
+      "它预加载图片"
+    ],
+    "correctIndex": 0,
+    "explanation": "configureNext 声明即将发生的布局变化应如何动画；随后通过状态更新触发该变化。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "FormData 使 fetch 在 React Native 中能发送什么？",
+    "options": [
+      "仅 JSON 请求体",
+      "包括文件在内的多部分表单数据，用于上传",
+      "GraphQL 订阅",
+      "仅请求头"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData 构建多部分请求体，使 fetch 可以连同字段一起上传文件。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "使用 fetch 发送 JSON 时为什么要显式设置 Content-Type 请求头？",
+    "options": [
+      "否则 fetch 默认使用表单内容类型，服务器可能误读",
+      "React Native 会将其剥离",
+      "GET 请求需要它",
+      "它启用缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "不加 application/json 发送 JSON.stringify 的结果可能使服务器拒绝或误解析请求体。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "AsyncStorage.multiSet 做什么？",
+    "options": [
+      "连接多个存储后端",
+      "在一个调用中写入多个键值对",
+      "返回所有键",
+      "仅合并重复键"
+    ],
+    "correctIndex": 1,
+    "explanation": "multiSet 一次存储多个键，与逐个调用 setItem 相比减少了往返次数。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "AsyncStorage.getAllKeys() 返回什么？",
+    "options": [
+      "当前存储的所有键，字符串数组",
+      "存储中的每个值",
+      "仅用户键",
+      "清除存储的 Promise"
+    ],
+    "correctIndex": 0,
+    "explanation": "getAllKeys 解析为已存储键的列表，适用于枚举和清理。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "为什么 AsyncStorage 的值总是字符串？",
+    "options": [
+      "桥接层存储文本；对象必须由应用 JSON.stringify",
+      "AsyncStorage 已加密",
+      "它是一个 JSON 数据库",
+      "键是数字"
+    ],
+    "correctIndex": 0,
+    "explanation": "AsyncStorage 存储字符串值，因此结构化数据保存前需要序列化，读取时需要解析。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "设备旋转时 useWindowDimensions 会重新计算什么？",
+    "options": [
+      "仅导航状态",
+      "它用更新的宽/高重新渲染，使布局可以适配",
+      "它重新加载 JS 包",
+      "它清除样式"
+    ],
+    "correctIndex": 1,
+    "explanation": "它订阅尺寸变化并在旋转或调整大小时重新渲染，与一次性的 Dimensions.get 调用不同。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "PixelRatio.getFontScale() 报告什么？",
+    "options": [
+      "屏幕亮度",
+      "图片的设备像素密度",
+      "用户的字体缩放设置（倍数）",
+      "GPU 型号"
+    ],
+    "correctIndex": 2,
+    "explanation": "getFontScale 返回系统字体缩放因子，在手动设置文本大小时相关。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "React Native 中的 Error Boundary 在渲染期间捕获什么？",
+    "options": [
+      "网络超时",
+      "AsyncStorage 错误",
+      "原生代码中的 bug",
+      "其子树中的渲染错误，从而显示后备 UI 而不是白屏"
+    ],
+    "correctIndex": 3,
+    "explanation": "类 Error Boundary 捕获其下方的渲染阶段错误，并可显示后备 UI，应用保持存活。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "core-components"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "<ScrollView horizontal pagingEnabled> 包含三个宽 360 的页面。用户轻扫后，松手时发生什么？",
+    "options": [
+      "它永远停在页面中间",
+      "它滚回第一页",
+      "它循环到最后一页",
+      "它吸附到最近的完整页面边界"
+    ],
+    "correctIndex": 3,
+    "explanation": "pagingEnabled 将静止位置吸附到由 ScrollView 宽度导出的页面边界。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "core-components"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "在纵向 ScrollView 上，onScroll 记录 e.nativeEvent.contentOffset.x。向下滚动 200pt 后，该值是多少？",
+    "options": [
+      "x 为 200",
+      "x 保持不变接近 0；y 约为 200",
+      "它会抛错",
+      "x 等于页面高度"
+    ],
+    "correctIndex": 1,
+    "explanation": "纵向滚动改变 contentOffset.y；x 仅在横向滚动时变化。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "<TextInput value={v} onChangeText={setV} /> 以 v='ab' 开始。用户输入 'c'。字段中渲染什么？",
+    "options": [
+      "'abc'，因为 setV('abc') 会反馈到 value 属性",
+      "仅 'c'",
+      "提交前不显示任何内容",
+      "'ab'，因为直接编辑被忽略"
+    ],
+    "correctIndex": 0,
+    "explanation": "受控循环存储 'abc' 并将其作为 value 传回，因此字段显示完整字符串。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "在 style={{flex: 1}} 的 ScrollView 上设置 contentContainerStyle={{padding: 16}}。什么会被填充？",
+    "options": [
+      "仅外部视口",
+      "手机屏幕边框",
+      "什么都不填充，它被忽略",
+      "内部可滚动内容的边缘"
+    ],
+    "correctIndex": 3,
+    "explanation": "contentContainerStyle 在可滚动内容内部填充，使首尾条目在滚动时有内边距。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "<Text maxFontSizeMultiplier={1.2}>Hi</Text> 的 fontSize 为 10，用户将系统字体缩放设为 2。有效大小约为多少？",
+    "options": [
+      "20，未封顶",
+      "10x2x2 = 40",
+      "变得难以阅读并隐藏",
+      "12，封顶为样式大小的 1.2 倍"
+    ],
+    "correctIndex": 3,
+    "explanation": "该倍数将增长限制在基础大小的 1.2 倍，覆盖了更大的系统缩放。",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "<ImageBackground source={img} style={{flex:1}}><Text>Label</Text></ImageBackground> 渲染什么？",
+    "options": [
+      "图片背景上的 Label",
+      "仅图片，子元素被忽略",
+      "文本在图片背后，被隐藏",
+      "因不支持子元素而崩溃"
+    ],
+    "correctIndex": 0,
+    "explanation": "ImageBackground 将图片绘制在子元素背后，因此标签出现在上方。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "core-components"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "在繁忙的 ScrollView 上 scrollEventThrottle={1}，且 onScroll 中有 setState。可能的结果是？",
+    "options": [
+      "事件更少，滚动更流畅",
+      "它禁用 onScroll",
+      "每帧一个事件，因此频繁的 setState 可能使滚动卡顿",
+      "它会自动防抖"
+    ],
+    "correctIndex": 2,
+    "explanation": "throttle 为 1 时每帧发送一个事件；繁重的处理器在滚动期间会持续运行。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "样式在 Android 上 shadowOpacity 0.5 且 elevation 0。Android 上会显示什么阴影？",
+    "options": [
+      "完整的 iOS 风格阴影",
+      "没有可见的 elevation 阴影，因为 Android 忽略 iOS 阴影属性且 elevation 为 0",
+      "红色阴影",
+      "渲染崩溃"
+    ],
+    "correctIndex": 1,
+    "explanation": "Android 渲染使用 elevation；iOS 阴影属性在 Android 上无效。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "行容器宽 320，gap: 10，三个宽 100 的子元素。占用的总宽度是多少？",
+    "options": [
+      "300",
+      "310",
+      "330",
+      "正好 320，没有余量"
+    ],
+    "correctIndex": 3,
+    "explanation": "三个宽 100 的子元素加两个宽 10 的间隙等于 320；gap 仅在条目之间添加空间。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "一个框宽 80，aspectRatio 2。布局使用的高度是多少？",
+    "options": [
+      "160",
+      "80",
+      "40，因为高度 = 宽度 / 比率",
+      "未设置，因此它会塌陷"
+    ],
+    "correctIndex": 2,
+    "explanation": "aspectRatio 是宽/高，因此高度推导出 80/2 = 40。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "一行中的 50x50 框上有 transform: [{scale: 2}]。兄弟元素布局有什么变化？",
+    "options": [
+      "兄弟元素相距 50pt",
+      "框视觉上变大两倍，但布局占位仍为 50x50",
+      "行高加倍",
+      "框在布局中被裁剪为 100x100"
+    ],
+    "correctIndex": 1,
+    "explanation": "变换仅是视觉效果；flex 布局保持原有的 50x50 边界。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "animations"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "一个全屏 View 设置 pointerEvents=\"none\" 并包裹一个 Button。点击按钮所在处会怎样？",
+    "options": [
+      "按下按钮",
+      "仅显示涟漪",
+      "按钮上无反应；触摸穿过整个子树到达下方元素",
+      "在 Android 上崩溃"
+    ],
+    "correctIndex": 2,
+    "explanation": "pointerEvents 为 none 使整个子树对触摸透明。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "FlatList 数据末尾新增一个条目，未变的行已 memoize。哪些行会重新渲染？",
+    "options": [
+      "所有行每次都重新渲染",
+      "仅新行（以及 props 变化的行）",
+      "没有行重新渲染，FlatList 从不更新",
+      "仅第一行"
+    ],
+    "correctIndex": 1,
+    "explanation": "使用稳定的 key 和 memoize 的行时，增量数据变化仅重新渲染受影响的行。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "父组件在 FlatList data 之外切换 selectedId，并设置 extraData={selectedId}。然后点击一行会怎样？",
+    "options": [
+      "可见行重新渲染，以便更新选中样式",
+      "列表重新挂载并丢失滚动位置",
+      "数据被写入磁盘",
+      "keyExtractor 被忽略"
+    ],
+    "correctIndex": 0,
+    "explanation": "extraData 向 FlatList 表明外部状态已变化，强制行以新选中状态重新渲染。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "onViewableItemsChanged 以 viewableItems [index 2] 触发。你的处理器存储当前索引。结果是？",
+    "options": [
+      "当前索引变为 2，供自动播放等逻辑使用",
+      "它自动滚动到索引 2",
+      "它删除其他条目",
+      "它仅在挂载时触发"
+    ],
+    "correctIndex": 0,
+    "explanation": "该回调报告新变得可见的索引；如何处理取决于你的处理器。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "带 maintainVisibleContentPosition 的 FlatList 在前方添加新聊天消息。预期的体验是？",
+    "options": [
+      "滚动跳到最顶部",
+      "可见消息保持位置不跳动",
+      "消息从网络加载",
+      "行高变为零"
+    ],
+    "correctIndex": 1,
+    "explanation": "当内容在其上方添加时，列表保持可见的锚点。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "导入了 createNativeStackNavigator 但省略了 NavigationContainer。什么会坏？",
+    "options": [
+      "什么都不坏；容器是可选的",
+      "应用能编译，但导航状态没有归属，屏幕无法正确渲染/导航",
+      "仅深链接损坏",
+      "图片停止加载"
+    ],
+    "correctIndex": 1,
+    "explanation": "NavigationContainer 持有导航状态和上下文；没有它的导航器无法工作。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "在屏幕 A 上执行 navigation.replace('B')。之后返回会去哪里？",
+    "options": [
+      "返回 A",
+      "应用重新加载",
+      "返回 A 之前的路由，因为 B 在栈中替换了 A",
+      "再次打开 B"
+    ],
+    "correctIndex": 2,
+    "explanation": "replace 替换栈顶路由，因此 A 已不在历史中。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "标签屏幕上 useFocusEffect(() => { fetchData(); return () => cancel(); }, [])。切走标签时会怎样？",
+    "options": [
+      "屏幕失焦时运行清理函数",
+      "每次渲染都重新请求",
+      "屏幕立即卸载",
+      "它导航到另一个标签"
+    ],
+    "correctIndex": 0,
+    "explanation": "焦点 effect 在失焦时清理，因此非常适合聚焦范围内的订阅或请求。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "详情屏幕将 route.params.id 一次存入 useState。应用导航到 Details(id=1) 然后 Details(id=2)。屏幕显示什么？",
+    "options": [
+      "自动显示 id 2",
+      "崩溃",
+      "什么都不显示；参数是 getter",
+      "id 1，直到你在后续渲染中读取 route.params 或正确派生 state"
+    ],
+    "correctIndex": 3,
+    "explanation": "初始 state 捕获了 id 1；后续参数变化需要响应式读取，而不是只复制一次。",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "父组件重新渲染时，每次向已 memoize 的子组件传递相同的元素 children 对象。该子组件会怎样？",
+    "options": [
+      "因为 children 是新的，所以总是重新渲染",
+      "行为未定义",
+      "如果包括 children 在内所有 props 保持标识，则跳过重新渲染",
+      "挂载两次"
+    ],
+    "correctIndex": 2,
+    "explanation": "Memo 按标识比较 props；相同的 children 元素保持了跳过渲染的优化。",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "useEffect(() => { setInterval(() => setTick(t => t+1), 1000); }, []) 没有清理函数，组件卸载。会发生什么？",
+    "options": [
+      "定时器持续触发并更新已卸载的组件，泄漏工作",
+      "React 会自动清除它",
+      "定时器存储在 AsyncStorage 中",
+      "屏幕保持挂载"
+    ],
+    "correctIndex": 0,
+    "explanation": "不返回清理函数时，订阅会比组件活得久并持续触发。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "ref={inputRef} 通过 useImperativeHandle 转发以暴露 focus()。父级调用 ref.current.focus()。什么会运行？",
+    "options": [
+      "子组件 state setter",
+      "底层输入框上暴露的 focus 方法",
+      "一次导航动作",
+      "AsyncStorage getItem"
+    ],
+    "correctIndex": 1,
+    "explanation": "句柄仅暴露 focus()，父级通过 ref 调用它。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "某 hook 在 if (ready) 内调用 useState，ready 先为 false 后为 true。翻转的那次渲染结果如何？",
+    "options": [
+      "静默工作",
+      "仅 state 重置",
+      "React 抛错，因为两次渲染间 hook 顺序变了",
+      "它会自动将 hook 移到顶部"
+    ],
+    "correctIndex": 2,
+    "explanation": "有条件使用 hooks 会改变调用顺序，React 会检测到并报错。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "ThemeContext.Provider value={{dark}} 在每次父级渲染时重新创建。消费者会经历什么？",
+    "options": [
+      "从不重新渲染",
+      "每次 Provider 渲染都重新渲染，因为值标识变了",
+      "读取过期的 AsyncStorage",
+      "卸载"
+    ],
+    "correctIndex": 1,
+    "explanation": "当值对象的标识变化时，消费者会重新渲染，即使 dark 未变。",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "多行 TextInput blurOnSubmit={false}：按回车会怎样？",
+    "options": [
+      "提交并失焦",
+      "清除文本",
+      "打开下一个屏幕",
+      "插入换行并保持焦点"
+    ],
+    "correctIndex": 3,
+    "explanation": "blurOnSubmit 为 false 时，多行字段的回车插入换行而不是结束编辑。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "iOS 上有文本的 TextInput clearButtonMode=\"while-editing\"。出现什么？",
+    "options": [
+      "编辑时字段内出现清除按钮",
+      "提交箭头",
+      "加载指示器",
+      "什么都不出现，它仅限 Android"
+    ],
+    "correctIndex": 0,
+    "explanation": "while-editing 在字段有内容时，在 iOS 上显示 (x) 清除按钮。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "空文本的电子邮件字段上启用 enablesReturnKeyAutomatically。回车键状态是？",
+    "options": [
+      "始终启用",
+      "输入文本后才启用",
+      "从键盘移除",
+      "无论如何都会提交"
+    ],
+    "correctIndex": 1,
+    "explanation": "字段为空时禁用回车键，有文本后启用。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "SMS 验证码字段上 textContentType=\"oneTimeCode\"。iOS 提供什么？",
+    "options": [
+      "密码库",
+      "相机扫描器",
+      "自动填充收到的验证码",
+      "它会加密验证码"
+    ],
+    "correctIndex": 2,
+    "explanation": "one-time-code 类型让 iOS 可以建议将短信验证码自动填充到字段中。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "在 Android 上按下 Pressable android_ripple={{color:'#ccc'}}。看到什么？",
+    "options": [
+      "仅蓝色闪烁",
+      "原生涟漪从触摸点扩散",
+      "屏幕振动",
+      "打开开发菜单"
+    ],
+    "correctIndex": 1,
+    "explanation": "涟漪前景/背景效果在 Android 上从按压点动画扩散。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "delayLongPress={600}；用户按住 700ms 后释放。哪些事件触发？",
+    "options": [
+      "600ms 时 onLongPress，然后 press-out/release 事件",
+      "立即 onPress",
+      "仅 onPress",
+      "什么都不触发，按压取消"
+    ],
+    "correctIndex": 0,
+    "explanation": "按住超过 600ms 会在释放触发正常的 press-out 序列之前触发长按。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "ScrollView 中的一行 Pressable 抢走了本应是滚动的点击。添加 delayPressIn={100} 主要通过什么改善？",
+    "options": [
+      "阻止滚动",
+      "缓存该行",
+      "在 press-in 提交前让滚动手势获胜",
+      "增大 hitSlop"
+    ],
+    "correctIndex": 2,
+    "explanation": "延迟 press-in 给滚动识别器时间来认领该手势。",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "Animated.sequence([timing(a,500), timing(b,500)]).start() 中，b 何时开始？",
+    "options": [
+      "立即与 a 一起开始",
+      "a 在约 500ms 完成后开始",
+      "从不开始",
+      "仅卸载时开始"
+    ],
+    "correctIndex": 1,
+    "explanation": "sequence 让每个动画仅在前一个完成后运行。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "时长分别为 300ms 和 600ms 的 Animated.parallel([timing(a), timing(b)])。该组何时结束？",
+    "options": [
+      "300ms 时",
+      "900ms 时",
+      "屏幕卸载时",
+      "最长的动画完成时，约 600ms"
+    ],
+    "correctIndex": 3,
+    "explanation": "并行动画一起运行，因此完成需等最慢的一个。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "以 extrapolate 'clamp' 将 inputRange [0,1] 插值到 [0,100]；输入为 2。输出是多少？",
+    "options": [
+      "200",
+      "错误",
+      "100，在 outputRange 端点处被钳制",
+      "50"
+    ],
+    "correctIndex": 2,
+    "explanation": "clamp 将超出 inputRange 的输入的输出固定在范围端点。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "Animated.decay(v, {velocity: 0.8, deceleration: 0.99}).start() 模拟了什么样的值？",
+    "options": [
+      "越过目标的弹簧运动",
+      "瞬间跳变",
+      "无限循环",
+      "滑动并逐渐减速至停止"
+    ],
+    "correctIndex": 3,
+    "explanation": "decay 以减速应用速度，就像一次甩动逐渐静止。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "useNativeDriver:true 动画 height 从 0 到 100。会发生什么？",
+    "options": [
+      "它发出警告并回退；height 动画需要 JS 驱动的布局",
+      "它在原生驱动上流畅动画",
+      "应用崩溃",
+      "它将 height 转换为 opacity"
+    ],
+    "correctIndex": 0,
+    "explanation": "原生驱动不能动画 height 等布局属性，因此会警告/回退。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut) 后 setState 改变了行高。结果是？",
+    "options": [
+      "发生导航",
+      "高度变化被忽略",
+      "AsyncStorage 被清除",
+      "布局变化按该预设动画"
+    ],
+    "correctIndex": 3,
+    "explanation": "该预设配置下一次布局变化，随后的状态更新会相应地动画。",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "fetch(url, {method:'POST', body: formData})，其中 formData 含一个文件部分。线上发送的是什么？",
+    "options": [
+      "JSON 字符串",
+      "含字段和文件的多部分表单数据",
+      "GET 查询字符串",
+      "仅请求头"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData 序列化为 multipart/form-data，同时携带文本字段和文件部分。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "不带 Content-Type POST JSON.stringify({a:1})；服务器期望 application/json 并返回 415。修复方法是？",
+    "options": [
+      "添加请求头 'Content-Type': 'application/json'",
+      "改用 AsyncStorage",
+      "禁用 fetch",
+      "以 GET 发送"
+    ],
+    "correctIndex": 0,
+    "explanation": "声明 JSON 内容类型使服务器能正确解析请求体。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "await AsyncStorage.multiSet([['a','1'],['b','2']])；随后 getItem('a') 返回什么？",
+    "options": [
+      "['a','1']",
+      "2",
+      "undefined",
+      "'1'"
+    ],
+    "correctIndex": 3,
+    "explanation": "multiSet 写入两组键值；getItem('a') 解析为已存储的字符串 '1'。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "setItem('temp','x') 后，getAllKeys() 包含什么？",
+    "options": [
+      "已存储键中的 'temp'",
+      "仅值",
+      "temp 的重复项",
+      "永远什么都不包含"
+    ],
+    "correctIndex": 0,
+    "explanation": "getAllKeys 列出存储中的键，包括刚写入的 'temp'。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "不序列化直接 setItem('obj', {a:1} as any)。读回会得到什么？",
+    "options": [
+      "相同的对象",
+      "每个平台上都原生崩溃",
+      "通过隐式转换得到对象",
+      "字符串 '[object Object]'，因为值必须是字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "AsyncStorage 存储字符串；传入对象会得到无用的强制转换，因此应先 stringify。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "networking"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "横屏手机（800x360）中的 useWindowDimensions。width/height 是多少？",
+    "options": [
+      "width 800，height 360，旋转时更新",
+      "width 始终为 360",
+      "height 等于 width",
+      "发布版本中两者为零"
+    ],
+    "correctIndex": 0,
+    "explanation": "该 hook 报告当前窗口尺寸，并在旋转改变尺寸时重新渲染。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "较大系统文本下 PixelRatio.getFontScale() 返回 1.3。含义是？",
+    "options": [
+      "屏幕亮 1.3 倍",
+      "默认情况下 fontSize 10 的文本缩放至约 13pt",
+      "密度为 1.3",
+      "导航缩放为 1.3"
+    ],
+    "correctIndex": 1,
+    "explanation": "字体缩放乘以基础字号，因此设置为 1.3 时 10 约变为 13。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "子屏幕中的渲染错误被导航器上方的 Error Boundary 捕获。用户看到什么？",
+    "options": [
+      "被强制杀掉应用",
+      "Error Boundary 的后备 UI，而不是白屏/红屏",
+      "AsyncStorage 内容",
+      "之前的截图"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boundary 为失败的子树换上后备 UI，应用其余部分可继续运行。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "core-components"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "用户切换 <Switch value={on} onValueChange={setOn} />。正确的是什么？",
+    "options": [
+      "开关自行翻转，无需 state",
+      "setOn 收到新的布尔值，value 反映它",
+      "Switch 写入磁盘",
+      "它会导航"
+    ],
+    "correctIndex": 1,
+    "explanation": "onValueChange 报告新的布尔值；必须更新受控的 value 才能显示它。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "<Modal visible={false} transparent><Text>Hi</Text></Modal> 在屏幕上渲染什么？",
+    "options": [
+      "全屏 Hi",
+      "什么都不显示；模态内容被隐藏",
+      "应用背后的 Hi",
+      "因 transparent 需要 animationType 而崩溃"
+    ],
+    "correctIndex": 1,
+    "explanation": "visible 为 false 时，无论子元素如何都隐藏模态子树。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "<ActivityIndicator animating={false} /> 显示什么？",
+    "options": [
+      "旋转的指示器",
+      "静态尺寸标签",
+      "仍会旋转，因为 animating 被忽略",
+      "什么都不显示；非动画状态将其隐藏"
+    ],
+    "correctIndex": 3,
+    "explanation": "animating 为 false 会停止并隐藏该指示器。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "networking"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "下拉刷新期间 RefreshControl refreshing={loading} onRefresh={load}。load 完成后 setLoading(false) 运行，加载指示器会怎样？",
+    "options": [
+      "永远停留",
+      "因 refreshing 变为 false 而消失",
+      "崩溃",
+      "触发另一次刷新"
+    ],
+    "correctIndex": 1,
+    "explanation": "指示器由 refreshing 控制；请求后清除 loading 会使其消失。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "用 TypeScript 或 Flow 编写的 TurboModule 规格生成什么？",
+    "options": [
+      "StyleSheet",
+      "导航状态",
+      "构建时使用的原生接口代码和类型绑定",
+      "AsyncStorage 模式"
+    ],
+    "correctIndex": 2,
+    "explanation": "代码生成读取规格并生成原生胶水代码，使 JS 调用与声明的类型匹配。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "为什么 TurboModule 避开了旧桥的消息队列？",
+    "options": [
+      "它们在 AsyncStorage 中缓存数据",
+      "它们仅在 Web 上运行",
+      "JSI 直接且在需要时同步调用原生方法",
+      "它们免除了原生代码的需要"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSI 让 JS 直接调用原生模块，而不是批量异步的桥消息。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "新架构中 TurboModule 的懒加载是什么？",
+    "options": [
+      "在 AsyncStorage 中缓存",
+      "懒加载图片",
+      "延迟导航",
+      "仅在首次访问时加载，而不是启动时急切加载"
+    ],
+    "correctIndex": 3,
+    "explanation": "TurboModule 可以按需初始化，与急切加载的旧模块相比降低启动成本。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "EAS Build 对 Expo 项目做什么？",
+    "options": [
+      "在浏览器中运行单元测试",
+      "编辑 StyleSheet 文件",
+      "在云端为商店/设备编译原生二进制文件",
+      "启动 Metro"
+    ],
+    "correctIndex": 2,
+    "explanation": "EAS Build 远程生成 Android/iOS 二进制文件，使开发者无需在本地编译。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "EAS Update 向已安装的应用交付什么？",
+    "options": [
+      "新的原生二进制文件",
+      "AsyncStorage 数据",
+      "无需应用商店重新构建即可通过空中下发的 JavaScript/资源更新",
+      "仅新的 AndroidManifest"
+    ],
+    "correctIndex": 2,
+    "explanation": "EAS Update 以 OTA 方式下发 JS 包和资源变更，受原生代码限制约束。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Expo 项目中的 app.config.js 相比静态 app.json 提供了什么？",
+    "options": [
+      "自动翻译",
+      "仅图标",
+      "Linux 构建脚本",
+      "JavaScript 中动态计算的配置"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.config.js 是被执行的 JavaScript，因此值可随环境或环境变量变化。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "expo-constants 在 Expo 应用中用于什么？",
+    "options": [
+      "存储密码",
+      "编译原生代码",
+      "读取 Expo 配置和平台常量，例如应用清单值",
+      "路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "expo-constants 暴露来自 Expo 清单/配置的配置和运行时常量。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "Text 上的 selectable 在支持的平台上允许用户做什么？",
+    "options": [
+      "将文本作为表单提交",
+      "调整字号",
+      "选择并复制文本",
+      "用它导航"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectable 使 Text 像原生文本控件一样可选择/可复制。",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "TextInput 上的 selectionColor（在支持处）控制什么？",
+    "options": [
+      "键盘主题",
+      "占位符颜色",
+      "选中文本高亮的颜色",
+      "仅光标闪烁速率"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectionColor 为输入框中选中文本上方的高亮着色。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "text"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Image 上的 resizeMethod 对本地资源在什么之间进行选择？",
+    "options": [
+      "缓存策略",
+      "仅裁剪与拉伸",
+      "格式转换",
+      "'auto' 缩放与 'scale' 或 'resize' 解码策略"
+    ],
+    "correctIndex": 3,
+    "explanation": "resizeMethod 选择图片的缩放/解码方式（auto、scale、resize），影响质量和内存。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "为什么对受保护的远程图片，在 Image 的 source uri 对象中传递 headers？",
+    "options": [
+      "压缩它",
+      "缩放它",
+      "发送图片请求所需的鉴权请求头",
+      "将其存入 AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "source uri 对象可携带请求头，使需要鉴权的远程图片能够加载。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "networking"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "远程 Image 加载时 defaultSource 起什么作用？",
+    "options": [
+      "它是最终图片",
+      "AsyncStorage 中的缓存副本",
+      "更高分辨率的变体",
+      "真实资源加载前显示的占位图"
+    ],
+    "correctIndex": 3,
+    "explanation": "defaultSource 在加载期间显示，使该位置在网络图片到达时不为空白。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "StyleSheet.hairlineWidth 为边框粗细提供什么？",
+    "options": [
+      "始终 2px",
+      "阴影宽度",
+      "处处正好 1dp",
+      "屏幕能清晰绘制的最细线条"
+    ],
+    "correctIndex": 3,
+    "explanation": "hairlineWidth 是平台最细的可见线条，适用于发丝分隔线。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "StyleSheet.flatten 对样式数组做什么？",
+    "options": [
+      "它在发布版本中校验",
+      "它转换为 CSS",
+      "它缓存到磁盘",
+      "它将它们合并为一个样式对象，后面的条目覆盖前面的"
+    ],
+    "correctIndex": 3,
+    "explanation": "flatten 将样式数组/已注册样式解析为单个对象，后面的值覆盖前面的。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "为什么列表行的 StyleSheet.create 对象应保持在模块作用域？",
+    "options": [
+      "Metro 要求如此",
+      "它启用导航",
+      "它持久化到磁盘",
+      "已注册样式可复用，避免每次渲染重新创建对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "模块作用域样式只创建一次并复用，减少热点行的分配抖动。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "zIndex 对 React Native 中重叠的兄弟元素做什么？",
+    "options": [
+      "改变网络优先级",
+      "聚焦元素",
+      "仅在 iOS 上将其设为带阴影的 elevation",
+      "对重叠的兄弟/绝对定位元素排序渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "zIndex 控制重叠视图的绘制顺序，与文档顺序互补。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "约 44pt 的触摸目标指导与什么相关？",
+    "options": [
+      "字号下限",
+      "滚动速度",
+      "图片 DPI",
+      "可靠触摸的最小舒适点击区域"
+    ],
+    "correctIndex": 3,
+    "explanation": "平台指导青睐约 44pt 的目标，使手指能可靠点中控件。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "View 上的 importantForAccessibility 做什么？",
+    "options": [
+      "启用触摸",
+      "设置 accessibilityLabel",
+      "从截图中隐藏",
+      "在 VoiceOver/TalkBack 遍历的焦点顺序中的优先级，包括 auto/yes/no 区分"
+    ],
+    "correctIndex": 3,
+    "explanation": "它控制该元素（及子元素）在无障碍遍历中是否重要/被包含。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "为什么要在低端设备上用发布构建测试性能？",
+    "options": [
+      "否则无法分析性能",
+      "开发构建更快",
+      "低端设备总是与开发环境一致",
+      "发布构建剥离开发辅助功能，并在受限条件下显示真实的 Hermes/原生开销"
+    ],
+    "correctIndex": 3,
+    "explanation": "开发构建包含警告、额外层且无压缩，因此会误代表已发布性能。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "与典型 RN 应用中较旧的 JSC 设置相比，Hermes 改进了什么？",
+    "options": [
+      "它替代 FlatList",
+      "它免除了原生模块的需要",
+      "它自动翻译字符串",
+      "发布构建中 JS 启动更快、内存更低"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hermes 将 JS 预编译为字节码，改进发布构建的启动时间和内存。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Metro 配置中的内联 require（require cycle / lazy requires）用于什么？",
+    "options": [
+      "路由",
+      "缓存图片",
+      "加密存储",
+      "延迟模块求值到首次使用，以加快启动"
+    ],
+    "correctIndex": 3,
+    "explanation": "懒加载/内联 require 将模块执行推迟到需要时，减少冷启动工作。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "source map 让调试器能对压缩包错误做什么？",
+    "options": [
+      "替代开发服务器",
+      "将包存入 AsyncStorage",
+      "签署应用",
+      "将栈帧映射回原始源码位置"
+    ],
+    "correctIndex": 3,
+    "explanation": "source map 将已压缩的栈帧翻译为原始文件/行，便于阅读调试。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "开发中 LogBox.ignoreAllLogs(true) 有什么风险？",
+    "options": [
+      "它隐藏了开发中可能需要的有用警告",
+      "它使 Metro 崩溃",
+      "它清除 AsyncStorage",
+      "它禁用触摸"
+    ],
+    "correctIndex": 0,
+    "explanation": "抑制所有日志也会隐藏真实 bug；应只抑制已知的噪声消息。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "为什么用长时间同步循环阻塞 JS 线程会被感觉为触摸冻结？",
+    "options": [
+      "手势和渲染需等待 JS 线程空闲",
+      "原生代码停止",
+      "图片解码失败",
+      "导航永久暂停"
+    ],
+    "correctIndex": 0,
+    "explanation": "触摸、状态更新和渲染都在 JS 线程上处理；忙循环会延迟所有这些。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "React Native DevTools/Flipper 时代的元素检视器有助于验证什么？",
+    "options": [
+      "仅网络请求头",
+      "商店签名",
+      "仅 AsyncStorage 内容",
+      "运行中应用的组件树、props/state 和布局边界"
+    ],
+    "correctIndex": 3,
+    "explanation": "检视器显示实时的组件层级及所选元素的 props 与布局。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "fetch 对手动构建的含查询参数的 URL 做什么？",
+    "options": [
+      "它自动编码空格并丢弃查询",
+      "它拒绝含 ? 的 URL",
+      "它将该 URL 原样发送到服务器",
+      "它将它们存入 AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "fetch 会发出给定的 URL（包括其查询字符串）；自行编码动态值可避免请求损坏。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "为什么在屏幕 effect 中用自定义 hook 并带清理地包装 fetch？",
+    "options": [
+      "缓存图片",
+      "启用原生驱动",
+      "改变 HTTP 方法",
+      "避免卸载后 setState 并取消过期工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "清理会取消或忽略迟到的响应，防止对已卸载屏幕更新 state。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "hooks"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "API 返回 429 通常指示移动客户端做什么？",
+    "options": [
+      "在紧循环中立即重试",
+      "清除 AsyncStorage",
+      "切换到另一个导航器",
+      "退避并稍后重试，而不是猛击 API"
+    ],
+    "correctIndex": 3,
+    "explanation": "429 表示被限流；指数退避尊重该限制，而不是使其恶化。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "performance"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "为什么 API 基础 URL 不应按组件硬编码？",
+    "options": [
+      "它会破坏 StyleSheet",
+      "它仅适用于 Web",
+      "各组件的副本会漂移且无法集中切换环境",
+      "fetch 禁止常量"
+    ],
+    "correctIndex": 2,
+    "explanation": "单一配置模块使整个应用的 dev/staging/prod URL 保持一致。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "尽管 AsyncStorage 是持久化的，它不适合存储什么？",
+    "options": [
+      "小的设置标志",
+      "JSON 用户资料",
+      "视频或数 MB 数据等大块内容",
+      "会话令牌字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "AsyncStorage 适合小型键值数据；大媒体应放在文件或专用存储中。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "AsyncStorage 的 removeItem 对其他键做什么？",
+    "options": [
+      "清除所有内容",
+      "合并剩余键",
+      "仅删除同前缀的键",
+      "仅删除该键，其余保留"
+    ],
+    "correctIndex": 3,
+    "explanation": "removeItem 删除一个键；clear() 才是清除所有键的操作。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "为什么在读取时应将已存储 JSON 的解析包装在 try/catch 中？",
+    "options": [
+      "解析在每次正常读取时都会抛错",
+      "JSON.parse 需要网络",
+      "AsyncStorage 返回对象",
+      "已存储数据可能损坏或来自旧模式，因此解析错误不应使启动崩溃"
+    ],
+    "correctIndex": 3,
+    "explanation": "防御式解析将缺失/损坏/旧版载荷视为无数据，而不是崩溃。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "React Native 中的 I18nManager.isRTL 表示什么？",
+    "options": [
+      "设备语言环境使用从右到左的布局方向",
+      "网络被镜像",
+      "图片被翻转",
+      "键盘为 RTL"
+    ],
+    "correctIndex": 0,
+    "explanation": "isRTL 反映当前布局方向，使样式能适配 RTL 界面。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Dimensions.get('screen') 与 'window' 有何不同？",
+    "options": [
+      "在现代手机上无区别",
+      "window 仅用于 Android",
+      "screen 锁定旋转",
+      "screen 包括状态栏等区域，window 是应用窗口"
+    ],
+    "correctIndex": 3,
+    "explanation": "screen 尺寸覆盖整个显示区域；window 覆盖应用窗口，通常布局需要的是后者。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "为什么在半透明 Android 状态栏上 StatusBar 样式重要？",
+    "options": [
+      "它改变应用图标",
+      "它锁定旋转",
+      "它启用网络",
+      "内容绘制在状态栏之下，因此状态栏样式影响可读性"
+    ],
+    "correctIndex": 3,
+    "explanation": "半透明状态栏下内容位于状态区之下，因此状态栏背景样式影响对比度。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Metro 解析导入时，.native.js 扩展名针对什么？",
+    "options": [
+      "仅 Android",
+      "仅 iOS",
+      "iOS 和 Android 原生构建，优先于 Web 或通用回退",
+      "仅模拟器"
+    ],
+    "correctIndex": 2,
+    "explanation": ".native.js 会被原生平台（iOS/Android）优先于通用文件选取，但排在平台专属文件之后。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "Fabric 主机组件规格负责定义什么？",
+    "options": [
+      "原生视图向 JS 暴露的 props 和事件，由代码生成强制",
+      "应用图标",
+      "导航路由",
+      "存储键"
+    ],
+    "correctIndex": 0,
+    "explanation": "该规格声明 props/事件，使代码生成能为 Fabric 组件生成 JS-原生契约。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "为什么 TurboModuleRegistry.get 可能对未链接的旧时代名称返回 null？",
+    "options": [
+      "TurboModule 必须在启动时按新架构名称/规格注册",
+      "它需要 AsyncStorage",
+      "它需要 NavigationContainer",
+      "注册表仅在发布版本中工作"
+    ],
+    "correctIndex": 0,
+    "explanation": "新架构模块通过 TurboModuleRegistry 按其注册的规格名称解析。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "概念上 expo-router 为 Expo 项目增加了什么？",
+    "options": [
+      "文件路由，app/ 下的文件成为路由",
+      "StyleSheet 的替代品",
+      "AsyncStorage 同步",
+      "原生模块代码生成"
+    ],
+    "correctIndex": 0,
+    "explanation": "Expo Router 将 app/ 目录结构自动映射为导航路由。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "navigation"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "expo-doctor 检查 Expo 项目中的什么？",
+    "options": [
+      "仅图标尺寸",
+      "AsyncStorage 值",
+      "截图颜色",
+      "项目中常见的错误配置和依赖/版本问题"
+    ],
+    "correctIndex": 3,
+    "explanation": "expo-doctor 诊断配置问题，例如 SDK 包不匹配和无效配置。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "为什么自定义可点击 View 需要 accessibilityRole 供屏幕阅读器用户使用？",
+    "options": [
+      "它为视图着色",
+      "它设置字号",
+      "没有它，该元素可能根本不会被读作按钮/控件",
+      "它启用滚动"
+    ],
+    "correctIndex": 2,
+    "explanation": "角色传达控件类型（按钮、链接等），使辅助技术能提示如何交互。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "accessibilityState checked 传达了标签本身不能传达的是什么？",
+    "options": [
+      "颜色",
+      "网络状态",
+      "字号",
+      "控件的切换/展开/选中状态"
+    ],
+    "correctIndex": 3,
+    "explanation": "状态属性向辅助技术传达 checked、disabled 或 selected 等动态属性。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "为什么无障碍错误反馈应将颜色与文本/图标配合使用？",
+    "options": [
+      "仅颜色对色盲用户和灰度环境失效",
+      "文本会拖慢 UI",
+      "图标无法着色",
+      "红色被操作系统保留"
+    ],
+    "correctIndex": 0,
+    "explanation": "含义不能仅依赖颜色；冗余的文本或图标提示使错误可感知。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "允许（而非禁用）系统字体缩放对低视力用户有什么作用？",
+    "options": [
+      "什么都不做",
+      "它缩小所有文本",
+      "它锁定布局",
+      "它尊重其大文本偏好，使内容保持可读"
+    ],
+    "correctIndex": 3,
+    "explanation": "尊重字体缩放让用户能放大文本；布局必须容忍它而不是抑制它。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "React Native flex 布局中 '50%' 之类的百分比宽度相对于什么解析？",
+    "options": [
+      "屏幕宽度",
+      "设备 DPI",
+      "兄弟元素的宽度",
+      "父容器的宽度"
+    ],
+    "correctIndex": 3,
+    "explanation": "百分比尺寸相对于父容器的对应维度解析。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "在换行的行中，alignContent 做而 justifyContent 不做的事是什么？",
+    "options": [
+      "设置文本对齐",
+      "设置条目的颜色",
+      "改变滚动方向",
+      "在有多余空间时控制换行行沿交叉轴的间距"
+    ],
+    "correctIndex": 3,
+    "explanation": "alignContent 分发整行换行的线；justifyContent 在一行内部分发条目。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "flexShrink 允许条目在溢出时做什么？",
+    "options": [
+      "超过 flex 增长",
+      "变为绝对定位",
+      "换到新行",
+      "兄弟溢出时按比例缩小到内容尺寸以下"
+    ],
+    "correctIndex": 3,
+    "explanation": "flexShrink 允许条目收缩（在 RN 多数情况下默认为 0），使行能适配。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "minHeight 实际上阻止了 flex 子元素出现什么？",
+    "options": [
+      "它阻止滚动",
+      "它固定宽度",
+      "它限制增长",
+      "即使在收缩压力下，它也阻止子元素塌缩到该高度以下"
+    ],
+    "correctIndex": 3,
+    "explanation": "minHeight 为尺寸设下限，覆盖低于下限的收缩尝试。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "SectionList 如何与 FlatList 不同地在分节间渲染分隔符？",
+    "options": [
+      "它无法做到",
+      "它禁用粘性表头",
+      "它将分节合并为一个数组",
+      "通过 renderSectionHeader 和分节数据，分节分隔符/表头是一等公民"
+    ],
+    "correctIndex": 3,
+    "explanation": "SectionList 原生对分组数据建模，带有分节表头/页脚和分隔符。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "SectionList 上的 stickySectionHeadersEnabled={false} 改变了什么？",
+    "options": [
+      "它完全禁用分节表头",
+      "分节表头随内容滚走，而不是粘在顶部",
+      "它合并所有分节",
+      "它按字母顺序对分节排序"
+    ],
+    "correctIndex": 1,
+    "explanation": "禁用粘性表头使表头随内容滚走，为 true 则固定当前分节表头。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "TurboModule 规格声明 syncNumber(): number。JS 调用 TurboModules.X.syncNumber()。返回什么？",
+    "options": [
+      "稍后解析的 Promise<number>",
+      "通过 JSI 同步返回的数字",
+      "AsyncStorage 字符串",
+      "导航动作"
+    ],
+    "correctIndex": 1,
+    "explanation": "同步 TurboModule 方法通过 JSI 直接返回其值，无需 Promise 跳转。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "在新架构应用中 TurboModuleRegistry.get('Missing') 返回 null。对其调用方法会怎样？",
+    "options": [
+      "回退到 AsyncStorage",
+      "静默返回 0",
+      "抛错，因为没有可调用的模块实例",
+      "导航回主页"
+    ],
+    "correctIndex": 2,
+    "explanation": "null 表示没有已注册模块；解引用它会失败，而不是静默取默认值。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "eas build --platform android 完成。你得到什么产物？",
+    "options": [
+      "仅 JS 包",
+      "OTA 更新",
+      "StyleSheet",
+      "可安装的 Android 二进制文件（按配置的 AAB/APK）"
+    ],
+    "correctIndex": 3,
+    "explanation": "EAS Build 编译并签名原生 Android 产物，可用于分发/测试。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "app.config.js 导出 ({extra}) => ({...}) 并使用 process.env.API_URL。为什么？",
+    "options": [
+      "缩放图片",
+      "在 JS 中安全嵌入密钥",
+      "在构建/配置时按环境计算配置",
+      "替代 Metro"
+    ],
+    "correctIndex": 2,
+    "explanation": "动态配置读取环境变量，使 dev/staging/prod 的值不同，无需编辑 app.json。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "在 Expo 应用中读取 Constants.expoConfig?.extra?.apiUrl。extra 来自哪里？",
+    "options": [
+      "AsyncStorage",
+      "expo 配置的 extra 字段",
+      "原生模块",
+      "FlatList 数据"
+    ],
+    "correctIndex": 1,
+    "explanation": "expo-constants 暴露应用配置中定义的 extra.apiUrl 等配置值。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "networking"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "<Text selectable> 长段落，用户在 iOS 上长按某个单词。什么变为可能？",
+    "options": [
+      "应用导航",
+      "段落被删除",
+      "出现选区手柄，可复制文本",
+      "字号加倍"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectable 在 Text 上启用原生文本选择/复制功能。",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "在支持的平台上 TextInput selectionColor=\"#f00\"。选中文本显示什么？",
+    "options": [
+      "始终蓝色高亮",
+      "仅绿色光标",
+      "它会清除选区",
+      "红色色调的选区高亮"
+    ],
+    "correctIndex": 3,
+    "explanation": "selectionColor 为所选文本上方的选区高亮着色。",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "text"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "Android 上大型本地 PNG 的 Image resizeMethod=\"resize\" 与 \"scale\" 相比。大体上，resize 会怎样？",
+    "options": [
+      "按目标尺寸重新解码，以不同的 CPU 与内存/质量权衡替代 scale",
+      "仅影响网络",
+      "删除文件",
+      "改变宽高比"
+    ],
+    "correctIndex": 0,
+    "explanation": "resize 解码/缩放位图，而 scale 绘制缩放后的图像；两种模式在质量和内存权衡上不同。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "远程 Image source={{uri, headers:{Authorization:'Bearer t'}}} 不带该请求头对象时返回 401。带上后，请求会怎样？",
+    "options": [
+      "发送 Authorization 请求头并可能成功",
+      "忽略请求头",
+      "将图片存入 AsyncStorage",
+      "改为 POST 表单"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uri source 对象携带请求头，因此需鉴权的图片端点能收到令牌。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "networking"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "defaultSource 是 1x1 灰色像素；远程图片加载缓慢。加载完成前，该位置显示什么？",
+    "options": [
+      "崩溃",
+      "灰色占位图",
+      "低透明度的最终图片",
+      "什么都不显示，布局塌陷"
+    ],
+    "correctIndex": 1,
+    "explanation": "defaultSource 在远程资源到达前填充该位置，避免空白空洞。",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "高密度手机上 borderBottomWidth: StyleSheet.hairlineWidth。分隔线是？",
+    "options": [
+      "始终不可见",
+      "始终粗 3dp",
+      "显示器能绘制的最细清晰线条",
+      "阴影"
+    ],
+    "correctIndex": 2,
+    "explanation": "hairlineWidth 按密度调整，以绘制一设备像素宽的发丝线。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "StyleSheet.flatten([styles.a, {opacity: 0.2}, styles.b])，其中 b 没有 opacity。结果 opacity 是？",
+    "options": [
+      "内联对象的 0.2，因为 b 未覆盖它",
+      "1",
+      "抛错",
+      "styles.a 的 opacity"
+    ],
+    "correctIndex": 0,
+    "explanation": "flatten 按顺序合并，后定义的属性胜出；b 省略 opacity，因此 0.2 保留。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "为 1,000 行列表在 render 内创建的样式每次渲染都重新创建。与模块作用域相比，这导致？",
+    "options": [
+      "更少分配",
+      "自动持久化",
+      "每次渲染对象抖动和样式再处理增加",
+      "滚动更快"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次渲染重新创建样式对象会持续分配；模块作用域注册则复用它们。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "两个绝对定位的兄弟元素重叠；后者 zIndex 1，前者 zIndex 5。哪个绘制在上方？",
+    "options": [
+      "后者总是胜出",
+      "JSX 中靠前者总是胜出",
+      "由命中测试决定",
+      "zIndex 5 的兄弟绘制在上方"
+    ],
+    "correctIndex": 3,
+    "explanation": "在重叠兄弟中，较高的 zIndex 绘制在较低值上方。",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "一个 20x20 的纯图标 Pressable 无标签且点击区域未扩展。无障碍/可用性问题是？",
+    "options": [
+      "处处都没问题",
+      "太小难以可靠点击，低于平台目标指导",
+      "它会滚动列表",
+      "它会破坏 FlatList"
+    ],
+    "correctIndex": 1,
+    "explanation": "微小目标不满足触摸指导且难以准确点中，尤其对运动障碍用户。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "View importantForAccessibility=\"no-hide-descendants\" 包裹一个按钮。屏幕阅读器遍历如何？",
+    "options": [
+      "按钮最先被读出",
+      "子树从无障碍遍历中被隐藏",
+      "按钮获得两次焦点",
+      "它变成链接"
+    ],
+    "correctIndex": 1,
+    "explanation": "no-hide-descendants 将该视图及其后代从无障碍中排除。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "同一设备上发布构建以 60fps 滚动，但开发构建卡顿。最可能的原因是？",
+    "options": [
+      "Hermes 损坏",
+      "设备变了",
+      "开发警告/覆盖层和未压缩代码增加了发布版本中不存在的开销",
+      "发布版本禁用图片"
+    ],
+    "correctIndex": 2,
+    "explanation": "开发构建带诊断信息和未优化的 JS，因此应以发布版本判断已发布流畅度。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "发布版本启用 Hermes 后启动变快。为什么？",
+    "options": [
+      "Hermes 将 JS 预编译为字节码，加快解析/启动",
+      "它移除原生模块",
+      "它在 AsyncStorage 中缓存",
+      "它压缩图片"
+    ],
+    "correctIndex": 0,
+    "explanation": "字节码从启动中移除了解析时间，改进生产构建的冷启动。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Metro 配置启用内联 require 后启动改善。什么变了？",
+    "options": [
+      "模块在首次 require 时懒执行，而不是全部预先执行",
+      "图片预加载",
+      "样式展平",
+      "导航预渲染"
+    ],
+    "correctIndex": 0,
+    "explanation": "懒求值将模块初始化推迟到真正需要时。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "已压缩的生产栈显示包第 1 行第 99999 列。上传 source map 后，调试器显示什么？",
+    "options": [
+      "仅十六进制转储",
+      "有用的信息",
+      "抛错的原始文件和行",
+      "AsyncStorage 键"
+    ],
+    "correctIndex": 2,
+    "explanation": "source map 将生成位置翻译回原始源码以便诊断。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "开发中开启了 LogBox.ignoreAllLogs(true)。出现一个新的真实警告。你会？",
+    "options": [
+      "仅在发布版本看到它",
+      "它大声打印到 stderr",
+      "永远看不到，因为所有 LogBox 警告都被抑制",
+      "应用崩溃"
+    ],
+    "correctIndex": 2,
+    "explanation": "忽略所有日志会隐藏每个警告，包括真实的新 bug。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "onPress 中运行 400ms 的同步排序。点击感觉冻结，因为？",
+    "options": [
+      "JS 线程被阻塞，延迟了触摸/state/渲染工作",
+      "GPU 被禁用",
+      "AsyncStorage 锁定",
+      "导航永久暂停"
+    ],
+    "correctIndex": 0,
+    "explanation": "繁重的同步 JS 阻塞了处理按压和渲染的线程，因此输入感觉卡住。",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "元素检视器显示某行的边界比其可见卡片宽。你要验证什么？",
+    "options": [
+      "仅网络时序",
+      "overflow/padding 是否使触摸/布局框大于视觉卡片",
+      "图片格式",
+      "存储键"
+    ],
+    "correctIndex": 1,
+    "explanation": "检视器中的布局边界揭示了命中/布局区域与绘制视觉之间的不匹配。",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "fetch(url + '?q=' + encodeURIComponent(userQuery))，userQuery 为 'a b&c'。发送的查询是什么？",
+    "options": [
+      "原始的 'a b&c'，会损坏参数",
+      "表单 POST 请求体",
+      "发送前抛错",
+      "正确编码，空格和 & 不会破坏查询"
+    ],
+    "correctIndex": 3,
+    "explanation": "encodeURIComponent 转义空格和与号，使一个查询参数保持完整。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "数据获取 hook 中的清理在卸载时中止控制器。此后迟到的响应会怎样？",
+    "options": [
+      "仍完整 setState",
+      "导航离开",
+      "被中止/忽略，因此不会对已卸载屏幕 setState",
+      "使获取器崩溃"
+    ],
+    "correctIndex": 2,
+    "explanation": "AbortSignal 取消停止进行中的工作，守卫防止过时的 state 更新。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "hooks"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "无延迟重试循环期间 API 返回 429。正确的客户端行为是？",
+    "options": [
+      "无限立即重试",
+      "清除本地存储",
+      "以递增延迟退避后再重试",
+      "切换屏幕"
+    ],
+    "correctIndex": 2,
+    "explanation": "退避尊重限流；猛击 429 端点只会延长限流。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "配置模块从环境导出 API_URL；三个屏幕导入它。从 staging 切换到 prod 需要？",
+    "options": [
+      "编辑每个屏幕",
+      "重新构建原生代码",
+      "无需操作，它自动切换",
+      "修改单一的配置值/来源"
+    ],
+    "correctIndex": 3,
+    "explanation": "集中配置意味着每个环境只改一处，而不是分散的字面量。",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "你将 40MB 视频的 base64 字符串存入 AsyncStorage，读取变慢。出了什么问题？",
+    "options": [
+      "键太短",
+      "AsyncStorage 适合小字符串，不适合大媒体块",
+      "禁止使用 JSON.parse",
+      "视频需要请求头"
+    ],
+    "correctIndex": 1,
+    "explanation": "大块内容应放在文件系统或媒体库中；AsyncStorage 用于小型键值对。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "退出登录后 removeItem('session') 但保留 'prefs'。之后读取 prefs 会怎样？",
+    "options": [
+      "也被清除",
+      "无法得知",
+      "仍返回已存储的 prefs 字符串",
+      "返回对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "removeItem 仅删除其键；其他键仍可读。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "启动时用 try/catch 回退到默认值解析已存储值 'not-json{'。结果是？",
+    "options": [
+      "应用在解析时崩溃",
+      "使用默认值而不是崩溃",
+      "它修复该字符串",
+      "它总是导航到登录"
+    ],
+    "correctIndex": 1,
+    "explanation": "捕获解析错误并回退可防止损坏/旧数据阻塞启动。",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "设备为 RTL（阿拉伯语环境）。I18nManager.isRTL 为 true，flexDirection row 的行布局会怎样？",
+    "options": [
+      "行翻转为从右到左的视觉顺序",
+      "行变为纵向",
+      "文本消失",
+      "图片反转"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTL 会自动翻转行的方向；使用 flex 设计能尊重镜像布局。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "深色照片页眉上方 StatusBar barStyle=\"light-content\"。结果是？",
+    "options": [
+      "深色图标在深色照片上",
+      "浅色状态图标在深色页眉上易读",
+      "状态栏完全隐藏",
+      "时钟变色"
+    ],
+    "correctIndex": 1,
+    "explanation": "light-content 适合深色背景，使系统图标保持可读。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "同时存在 Widget.native.js 和 Widget.js；为 Android 打包时会选取？",
+    "options": [
+      "始终 Widget.js",
+      "Widget.web.js",
+      "原生平台的 .native.js 文件",
+      "都不选，它会报错"
+    ],
+    "correctIndex": 2,
+    "explanation": "原生解析在 iOS/Android 包中优先于通用文件选取 .native.js。",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "Expo Router 中存在 app/(tabs)/settings.tsx。其路由是？",
+    "options": [
+      "/settings",
+      "settings.js 路由",
+      "它不可路由",
+      "URL 中字面包含 (tabs)"
+    ],
+    "correctIndex": 0,
+    "explanation": "括号段将路由分组，不会出现在 URL 路径中。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "navigation"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "SDK 升级后 expo-doctor 标记包版本不匹配。下一步是？",
+    "options": [
+      "永远忽略它",
+      "手动编辑 node_modules",
+      "将包对齐到 SDK 版本（例如通过 expo install）",
+      "删除 app.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "Doctor 报告版本偏差；安装与 SDK 兼容的版本可正确解决。",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "自定义切换 View 有 onPress 但无 accessibilityRole。VoiceOver 将其读作什么？",
+    "options": [
+      "因可点击而自动读作按钮",
+      "仅文本，无按钮语义",
+      "链接",
+      "滑块"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有角色，辅助技术不知道它是一个可交互的按钮类控件。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Switch 得到 accessibilityState={{checked:true}}。屏幕阅读器传达什么？",
+    "options": [
+      "选中/开启状态",
+      "字号",
+      "颜色",
+      "仅展开状态"
+    ],
+    "correctIndex": 0,
+    "explanation": "切换控件会读出 checked 状态。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "core-components"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "错误文本仅是红色且文案无变化。色盲用户得到什么？",
+    "options": [
+      "完整的错误含义",
+      "什么都没有",
+      "仅振动",
+      "自动更大的字号"
+    ],
+    "correctIndex": 1,
+    "explanation": "仅颜色不能传达错误；需要文本/图标冗余。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "用户将系统字体缩放设为 1.6；你的 Text 没有 maxFontSizeMultiplier 且布局换行糟糕。原因是？",
+    "options": [
+      "Hermes bug",
+      "AsyncStorage 损坏",
+      "文本放大，溢出固定容器",
+      "导航状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "无上限缩放按设计放大文本；灵活布局必须适配它。",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "父容器宽 200，子元素宽 '50%'。子元素布局宽度是多少？",
+    "options": [
+      "50",
+      "200",
+      "100，父容器的一半",
+      "未设置"
+    ],
+    "correctIndex": 2,
+    "explanation": "百分比相对于父维度解析，因此 200 的 50% 是 100。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "换行的行：alignContent 为 'space-between' 且交叉轴有多余空间。什么被拉开？",
+    "options": [
+      "仅每行内的条目",
+      "换行本身的各行",
+      "仅列",
+      "滚动指示器"
+    ],
+    "correctIndex": 1,
+    "explanation": "换行留出空闲空间时，alignContent 沿交叉轴分发各行。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "行子元素溢出；一个 flexShrink 1，其他为 0（RN 默认）。会发生什么？",
+    "options": [
+      "所有元素等比例缩小",
+      "可收缩的子元素收缩，其余保持尺寸",
+      "行换行",
+      "子元素消失"
+    ],
+    "correctIndex": 1,
+    "explanation": "仅启用收缩的条目在溢出压力下让出空间。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "minHeight 60 的子元素被 flex 兄弟挤压。其高度至少保持多少？",
+    "options": [
+      "0",
+      "60",
+      "兄弟元素的高度",
+      "100"
+    ],
+    "correctIndex": 1,
+    "explanation": "无论收缩压力如何，minHeight 都为高度设下限。",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "SectionList 数据有分节 A（2 项）和 B（1 项）。B 的 renderSectionHeader 何时显示？",
+    "options": [
+      "始终在顶部",
+      "从不显示",
+      "滚动到达分节 B 位置时（启用时粘性）",
+      "仅 Android 上"
+    ],
+    "correctIndex": 2,
+    "explanation": "分节表头在其分节边界渲染，并在该分节滚动期间吸附。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "SectionList stickySectionHeadersEnabled={false}：滚动越过分节 A 表头会怎样？",
+    "options": [
+      "表头永远吸附",
+      "表头随内容滚走",
+      "下一个分节合并",
+      "列表停止滚动"
+    ],
+    "correctIndex": 1,
+    "explanation": "非粘性表头随列表移走，而不是固定。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Fabric 规格新增一个 onCopy 事件 prop。代码生成为 JS/原生重新生成什么？",
+    "options": [
+      "仅应用图标",
+      "JS 与原生视图之间带类型的 prop/事件管道",
+      "导航路由",
+      "存储迁移"
+    ],
+    "correctIndex": 1,
+    "explanation": "代码生成更新生成的接口，使新事件在各层之间安全流动。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "对 TurboModule 方法的 JS 调用在原生工作完成前返回（异步规格）。调用方使用什么？",
+    "options": [
+      "立即返回值",
+      "对返回的 Promise 使用 await",
+      "从不使用的回调参数",
+      "AsyncStorage 轮询"
+    ],
+    "correctIndex": 1,
+    "explanation": "异步 TurboModule 方法返回 Promise，原生结果解析出来后完成。",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "networking"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "iOS 上键盘打开时 KeyboardAvoidingView behavior=\"padding\"。内容会怎样？",
+    "options": [
+      "瞬间缩放闪烁",
+      "添加等于键盘高度的底部内边距，使输入框保持可见",
+      "返回导航",
+      "永久隐藏标签栏"
+    ],
+    "correctIndex": 1,
+    "explanation": "padding 行为按键盘高度抬升内容，使聚焦的输入框保持可见。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Modal animationType=\"slide\" 的 visible 翻转为 true。什么在动画？",
+    "options": [
+      "仅底层列表",
+      "什么都不动画，模态从不动画",
+      "模态滑入覆盖应用",
+      "AsyncStorage 写入"
+    ],
+    "correctIndex": 2,
+    "explanation": "animationType 控制模态的进入/退出方式；slide 使其竖向移动。",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "animations"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "SectionList onEndReachedThreshold={0} 对慢网络预加载来说触发太晚。将其提高到 0.5 会怎样？",
+    "options": [
+      "禁用分页",
+      "在距末尾半个视口时触发，更早",
+      "清除分节",
+      "对分节排序"
+    ],
+    "correctIndex": 1,
+    "explanation": "阈值以视口长度计量距末尾的距离；值越大加载触发越早。",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "networking"
     ]
   }
 ];

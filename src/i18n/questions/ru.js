@@ -1,4 +1,6 @@
-// React Native questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -853,7 +855,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "Что отрендерится для этого кода?\n<Text>{'Hello'}</Text>\n<View><Text>World</Text></View>",
+    "question": "Что отрендерится для этого кода?\n\n```\n<Text>{'Hello'}</Text>\n<View><Text>World</Text></View>\n```",
     "options": [
       "Hello внутри View, а World как соседний элемент",
       "Ошибка времени выполнения из-за фигурных скобок выражения",
@@ -870,7 +872,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "Каков результат рендеринга этого?\n<View>\n  <Text>Count: {42}</Text>\n</View>",
+    "question": "Каков результат рендеринга этого?\n\n```\n<View>\n  <Text>Count: {42}</Text>\n</View>\n```",
     "options": [
       "Появляется строка 'Count: 42'",
       "Число само по себе рендерится вне Text с предупреждением",
@@ -887,7 +889,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "В этом фрагменте что заполняет рамку?\n<Image source={{uri: 'https://x/a.png'}} style={{width: 100, height: 100}} resizeMode=\"contain\" />",
+    "question": "В этом фрагменте что заполняет рамку?\n\n```\n<Image source={{uri: 'https://x/a.png'}} style={{width: 100, height: 100}} resizeMode=\"contain\" />\n```",
     "options": [
       "Изображение обрезано, чтобы заполнить, и выходит за рамку",
       "Целое изображение масштабировано, чтобы поместиться внутри 100x100, возможно с пустым пространством",
@@ -921,7 +923,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "Какой цвет побеждает в этом массиве стилей?\nstyle={[{backgroundColor: 'red'}, {backgroundColor: 'blue'}]}",
+    "question": "Какой цвет побеждает в этом массиве стилей?\n\n```\nstyle={[{backgroundColor: 'red'}, {backgroundColor: 'blue'}]}\n```",
     "options": [
       "red, потому что побеждает первый элемент",
       "Фиолетовая смесь красного и синего",
@@ -938,7 +940,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "Что происходит при такой настройке FlatList?\n<FlatList data={items} renderItem={({item}) => <Row title={item.title} />} />",
+    "question": "Что происходит при такой настройке FlatList?\n\n```\n<FlatList data={items} renderItem={({item}) => <Row title={item.title} />} />\n```",
     "options": [
       "Каждый элемент рендерит Row со своим заголовком при попадании в область просмотра",
       "Все строки рендерятся сразу, как в ScrollView",
@@ -972,7 +974,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "Что выводится после одного нажатия на кнопку?\nconst [n, setN] = useState(0);\n<Pressable onPress={() => setN(n + 1)}><Text>{n}</Text></Pressable>",
+    "question": "Что выводится после одного нажатия на кнопку?\n\n```\nconst [n, setN] = useState(0);\n<Pressable onPress={() => setN(n + 1)}><Text>{n}</Text></Pressable>\n```",
     "options": [
       "Текст остаётся 0, пока компонент не перемонтируется",
       "Ошибка, потому что setN всегда нужна функция-обновление",
@@ -989,7 +991,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "Что происходит при каждом рендере этого компонента?\nuseEffect(() => { console.log('ran'); });",
+    "question": "Что происходит при каждом рендере этого компонента?\n\n```\nuseEffect(() => { console.log('ran'); });\n```",
     "options": [
       "Он запускается только один раз при монтировании",
       "Он никогда не запускается в функциональных компонентах",
@@ -1057,7 +1059,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "fetch разрешается успешно, но в лог выводится 'error 404'. Почему?\nconst res = await fetch(url);\nif (!res.ok) console.log('error', res.status);",
+    "question": "fetch разрешается успешно, но в лог выводится 'error 404'. Почему?\n\n```\nconst res = await fetch(url);\nif (!res.ok) console.log('error', res.status);\n```",
     "options": [
       "URL был некорректным",
       "fetch работает только с POST-запросами",
@@ -1210,7 +1212,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "Какие стили применяются к слову 'big' здесь?\n<Text style={{fontSize: 20}}>a <Text style={{fontSize: 30}}>big</Text> word</Text>",
+    "question": "Какие стили применяются к слову 'big' здесь?\n\n```\n<Text style={{fontSize: 20}}>a <Text style={{fontSize: 30}}>big</Text> word</Text>\n```",
     "options": [
       "'big' рендерится размером 30pt, а окружающий текст — 20pt",
       "Весь текст становится 30pt",
@@ -2553,7 +2555,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "Что визуально отобразится для этого кода?\n<View style={{backgroundColor: 'yellow', width: 50, height: 50}} />",
+    "question": "Что визуально отобразится для этого кода?\n\n```\n<View style={{backgroundColor: 'yellow', width: 50, height: 50}} />\n```",
     "options": [
       "Ничего, потому что у View нет дочерних элементов",
       "Белый прямоугольник, потому что для фона нужен Text",
@@ -5098,6 +5100,3521 @@ export const questions = [
     "docUrl": "https://reactnative.dev/docs/textinput",
     "topics": [
       "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Что меняет свойство horizontal у ScrollView в отношении оси прокрутки?",
+    "options": [
+      "Прокрутка идёт по оси строк, а дочерние элементы располагаются рядом вдоль главной оси",
+      "Оно лишь скрывает индикатор прокрутки",
+      "Оно включает обновление pull-to-refresh вверху",
+      "Оно преобразует ScrollView в FlatList"
+    ],
+    "correctIndex": 0,
+    "explanation": "При horizontal содержимое прокручивается слева направо, а дочерние элементы располагаются вдоль этой оси вместо вертикального стека.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Что делает pagingEnabled на горизонтальном ScrollView?",
+    "options": [
+      "Автоматически разбивает сетевые ответы на страницы",
+      "При прокрутке останавливается на границах страниц размером с ширину ScrollView",
+      "Отключает отскок на концах",
+      "Предзагружает следующую страницу дочерних элементов"
+    ],
+    "correctIndex": 1,
+    "explanation": "pagingEnabled заставляет горизонтальный ScrollView останавливаться на отдельных страницах, обычно шириной в один экран, как пейджер.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "Почему TextInput перерисовывается при каждом нажатии клавиши в контролируемом компоненте?",
+    "options": [
+      "Клавиатура заставляет всё приложение перезагрузиться",
+      "TextInput обходит состояние React",
+      "Каждое нажатие обновляет состояние, а новое значение свойства value передаётся обратно для отображения",
+      "Нажатия клавиш хранятся только в AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "В контролируемом поле ввода onChangeText обновляет состояние, а свойство value его отражает, поэтому компонент перерисовывается с новым текстом.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Для чего нужен contentContainerStyle на ScrollView?",
+    "options": [
+      "Он стилизует только видимую область просмотра",
+      "Он задаёт заголовки HTTPS для удалённого содержимого",
+      "Он применяется к самому прокручиваемому содержимому, в отличие от style на контейнере",
+      "Он заменяет необходимость в FlatList"
+    ],
+    "correctIndex": 2,
+    "explanation": "contentContainerStyle стилизует внутренний контейнер содержимого, а style — саму прокручиваемую область просмотра.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Как maxFontSizeMultiplier на Text ограничивает масштабирование из соображений доступности?",
+    "options": [
+      "Он ограничивает, насколько текст может вырасти из-за системного масштабирования шрифта",
+      "Он не даёт тексту уменьшаться",
+      "Он задаёт минимальный размер шрифта",
+      "Он удваивает размер шрифта"
+    ],
+    "correctIndex": 0,
+    "explanation": "maxFontSizeMultiplier ограничивает рост текста по системной настройке, поэтому крупные настройки доступности слабее влияют на этот текст.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Что даёт ImageBackground по сравнению с обычным Image с абсолютным позиционированием?",
+    "options": [
+      "Автоматическое сетевое кэширование",
+      "Это только контейнер для кнопок",
+      "Отпадает необходимость задавать размер изображения",
+      "Он рендерит изображение фоном позади дочерних компонентов"
+    ],
+    "correctIndex": 3,
+    "explanation": "ImageBackground рендерит изображение позади своих дочерних элементов, поэтому наложения и подписи лежат сверху без ручного абсолютного позиционирования.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "core-components"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Когда onScroll на ScrollView срабатывает по умолчанию относительно инерционной прокрутки?",
+    "options": [
+      "Только один раз, когда прокрутка останавливается",
+      "Непрерывно по мере прокрутки содержимого с учётом scrollEventThrottle",
+      "Только на Android",
+      "Только когда открывается клавиатура"
+    ],
+    "correctIndex": 1,
+    "explanation": "onScroll сообщает позицию прокрутки во время прокрутки; scrollEventThrottle управляет частотой доставки этих событий.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "core-components"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Что контролирует scrollEventThrottle={16} на ScrollView?",
+    "options": [
+      "Максимальную скорость прокрутки",
+      "Сколько элементов рендерится",
+      "Частоту отправки событий onScroll — примерно каждые 16 мс",
+      "Частоту сетевых запросов"
+    ],
+    "correctIndex": 2,
+    "explanation": "scrollEventThrottle ограничивает частоту onScroll; меньшие значения дают более частые обновления ценой больших затрат.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Почему на Android вместо одних лишь теневых свойств используется elevation?",
+    "options": [
+      "Он рисует тень Material на Android, где теневые свойства iOS не применяются",
+      "Он заменяет AsyncStorage",
+      "Он включает аппаратное ускорение для текста",
+      "Он задаёт порядок навигаторов по оси z"
+    ],
+    "correctIndex": 0,
+    "explanation": "На Android для падающих теней используется elevation, а теневые свойства iOS там игнорируются.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "Что настраивают shadowColor, shadowOffset, shadowOpacity и shadowRadius на iOS?",
+    "options": [
+      "Уровни elevation на Android",
+      "Размытие и смещение падающей тени на iOS",
+      "Тень текста внутри TextInput",
+      "Радиус закругления изображений"
+    ],
+    "correctIndex": 1,
+    "explanation": "Эти свойства описывают тень на iOS; на Android вместо неё используется elevation.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Что делает стилевое свойство gap во flex-контейнере?",
+    "options": [
+      "Добавляет отступы между элементами вдоль главной и поперечной осей через свойства gap/rowGap/columnGap",
+      "Создаёт отступы только вокруг контейнера",
+      "Отключает перенос flex-элементов",
+      "Задаёт отступы при прокрутке"
+    ],
+    "correctIndex": 0,
+    "explanation": "gap, rowGap и columnGap вставляют равномерные промежутки между flex-элементами без отступов у каждого элемента.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Что гарантирует aspectRatio в стиле для View или Image?",
+    "options": [
+      "Отношение ширины к высоте остаётся заданным, когда задано одно измерение",
+      "Соотношение сторон ответа fetch",
+      "Ориентация экрана зафиксирована",
+      "Текст масштабируется по размеру"
+    ],
+    "correctIndex": 0,
+    "explanation": "aspectRatio связывает ширину и высоту, позволяя по одному измерению вычислить другое с сохранением пропорций.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "images"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Как transform: [{translateX: 10}, {scale: 2}] влияет на компонент?",
+    "options": [
+      "Он меняет размер в компоновке при flex-вычислениях",
+      "Он применяет преобразования по порядку, не меняя границы компоновки",
+      "Он прокручивает родительский ScrollView",
+      "Он фиксирует компонент на экране"
+    ],
+    "correctIndex": 1,
+    "explanation": "Преобразования носят визуальный характер, применяются в порядке массива и не меняют занимаемое элементом место в компоновке.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "animations"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Для чего на контейнере используется pointerEvents=\"box-none\"?",
+    "options": [
+      "Он отключает все касания в поддереве",
+      "Сам контейнер не получает касания, но его дочерние элементы могут их получать",
+      "Он блокирует только прокрутку",
+      "Он преобразует касания в события мыши"
+    ],
+    "correctIndex": 1,
+    "explanation": "box-none пропускает касания сквозь поверхность самого контейнера, при этом дочерние элементы остаются доступными для касаний.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Почему renderItem у FlatList не должен быть инлайн-анонимной функцией, пересоздаваемой при каждом рендере для огромных списков?",
+    "options": [
+      "Она ломает keyExtractor",
+      "Она заставляет приложение перезагрузиться",
+      "Новая идентичность функции ломает мемоизацию и может заставить все строки перерисоваться",
+      "Она полностью отключает виртуализацию"
+    ],
+    "correctIndex": 2,
+    "explanation": "Пересоздаваемые свойства renderItem меняют идентичность при каждом рендере, подрывая React.memo на строках и добавляя работу.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "Что запускает изменение extraData на FlatList?",
+    "options": [
+      "Перерисовку видимых строк, даже если данные не изменились",
+      "Повторный сетевой запрос",
+      "Перемонтирование навигатора",
+      "Очистку AsyncStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "extraData — ручная зависимость: её изменение заставляет FlatList перерисовать строки, например когда выделение хранится вне данных.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "О чём сообщает onViewableItemsChanged на FlatList?",
+    "options": [
+      "Об элементах, входящих в видимую область или выходящих из неё",
+      "О неудавшихся загрузках изображений",
+      "Об изменениях высоты клавиатуры",
+      "Об изменениях состояния навигатора"
+    ],
+    "correctIndex": 0,
+    "explanation": "Он сообщает, какие элементы стали видимыми или перестали быть видимыми, что полезно для автоплея, аналитики или подсветки активной строки.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Когда maintainVisibleContentPosition полезен на FlatList?",
+    "options": [
+      "Когда новые элементы добавляются в начало и текущая позиция прокрутки должна остаться закреплённой",
+      "Для изменения размера изображений",
+      "Чтобы отключить pull-to-refresh",
+      "Для кэширования ответов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Он сохраняет ранее видимое содержимое стабильным при изменениях данных над ним, например при добавлении новых сообщений в начало.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Что даёт нативный стековый навигатор по сравнению с JS-стековым навигатором?",
+    "options": [
+      "Он использует платформенные переходы между экранами и жесты через нативный код",
+      "Он отменяет необходимость в NavigationContainer",
+      "Он хранит маршруты в AsyncStorage",
+      "Он работает только в вебе"
+    ],
+    "correctIndex": 0,
+    "explanation": "Нативный стек делегирует переходы и жесты платформенным примитивам, что даёт поведение ближе к нативному.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "Что navigation.replace(name) делает иначе, чем navigate?",
+    "options": [
+      "Он добавляет ещё один экран",
+      "Он возвращается к началу",
+      "Он меняет текущий экран на новый, не добавляя его в стек возврата тем же способом",
+      "Он очищает всё сохранённое состояние"
+    ],
+    "correctIndex": 2,
+    "explanation": "replace заменяет текущий маршрут вместо добавления, поэтому кнопка «назад» не возвращает к заменённому экрану.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Что делает useFocusEffect в React Navigation?",
+    "options": [
+      "Запускает эффект, когда экран в фокусе, и очищает его при потере фокуса или размонтировании",
+      "Автоматически ставит фокус на TextInput",
+      "Мемоизирует значение при получении фокуса",
+      "Открывает клавиатуру"
+    ],
+    "correctIndex": 0,
+    "explanation": "useFocusEffect запускает свой колбэк, пока экран в фокусе, в отличие от useEffect, привязанного к монтированию.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Почему параметры маршрута могут устаревать на экране, если читать их только в инициализаторе useState?",
+    "options": [
+      "Параметры не являются реактивным состоянием, которое экран перечитывает при изменениях навигации, если не подписаться на обновления маршрута",
+      "Параметры хранятся в AsyncStorage",
+      "Навигация блокирует перерисовки",
+      "useState заставляет перезагрузиться"
+    ],
+    "correctIndex": 0,
+    "explanation": "Параметры маршрута меняются в течение жизни экрана, поэтому однократное чтение их в состояние пропускает последующие обновления.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Что компонент, рендерящий children, полученные через props, не должен предполагать?",
+    "options": [
+      "Что children всегда являются строками",
+      "Что идентичность children стабильна между рендерами без внимания к мемоизации",
+      "Что props хранятся на диске",
+      "Что children можно свободно изменять"
+    ],
+    "correctIndex": 1,
+    "explanation": "Элементы children пересоздаются родителями, если не мемоизированы, поэтому оптимизация по идентичности должна это учитывать.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Что такое устаревшее замыкание в колбэке useEffect?",
+    "options": [
+      "Эффект читает переменную из более раннего рендера, потому что её не было в массиве зависимостей",
+      "Кэш устаревших изображений",
+      "Маршрут навигации с истёкшим сроком",
+      "Стиль, который был уплощён"
+    ],
+    "correctIndex": 0,
+    "explanation": "Если зависимость опущена, замыкание эффекта сохраняет значение из рендера, в котором было создано.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "Что useImperativeHandle позволяет родителю делать с ref дочернего компонента?",
+    "options": [
+      "Открывать родителю только выбранные императивные методы или значения",
+      "Напрямую изменять состояние дочернего компонента",
+      "Заменять useState",
+      "Сохранять состояние дочернего компонента"
+    ],
+    "correctIndex": 0,
+    "explanation": "useImperativeHandle настраивает, на что указывает ref, открывая узкий API вместо всего экземпляра.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "core-components"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "Что forwardRef позволял делать в более старых паттернах компонентов React Native?",
+    "options": [
+      "Постоянное хранилище для ref",
+      "Автоматическую виртуализацию FlatList",
+      "Он был только для классовых компонентов",
+      "Передавать ref от родителя функциональному дочернему компоненту"
+    ],
+    "correctIndex": 3,
+    "explanation": "forwardRef пробрасывает ref через функциональный компонент, обычно чтобы поставить фокус на лежащий под ним TextInput.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Почему хуки нельзя вызывать внутри циклов или вложенных функций?",
+    "options": [
+      "Они выполнялись бы в другом потоке",
+      "Они работают только на iOS",
+      "Это нарушает стабильный порядок вызовов, на который хуки опираются между рендерами",
+      "Это отключает Hermes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Хуки должны вызываться в одном и том же порядке при каждом рендере; условные вызовы или вызовы в цикле меняют порядок и повреждают состояние.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Что даёт Context такого, чего не даёт пробрасывание через props?",
+    "options": [
+      "Автоматическое сохранение",
+      "Потребители читают значение ближайшего провайдера без промежуточных props",
+      "Рендеринг на GPU",
+      "Доступ к нативным модулям"
+    ],
+    "correctIndex": 1,
+    "explanation": "Context позволяет потомкам напрямую потреблять значение провайдера вместо пробрасывания его через каждый слой.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Почему объект значения Context Provider стоит мемоизировать в часто рендерящемся родителе?",
+    "options": [
+      "Чтобы предотвратить сбой на Android",
+      "Чтобы хранить его в AsyncStorage",
+      "Потому что новая идентичность объекта заставит всех потребителей перерисоваться, даже если поля не изменились",
+      "Потому что провайдеры не могут хранить объекты"
+    ],
+    "correctIndex": 2,
+    "explanation": "Context сравнивает по идентичности, поэтому пересоздание объекта значения при каждом рендере перерисовывает каждого потребителя.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "Что меняет blurOnSubmit={false} на многострочном TextInput?",
+    "options": [
+      "Он сохраняет фокус и вставляет перевод строки вместо отправки",
+      "Он сразу снимает фокус",
+      "Он отключает клавиатуру",
+      "Он очищает текст"
+    ],
+    "correctIndex": 0,
+    "explanation": "Для многострочных полей blurOnSubmit false сохраняет фокус, поэтому Return вставляет перевод строки, а не завершает ввод.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Что показывает clearButtonMode на TextInput?",
+    "options": [
+      "Кнопку очистки (x) внутри поля на iOS во время ввода",
+      "Кнопку очистки AsyncStorage",
+      "Кнопку отправки",
+      "Переключатель показа пароля"
+    ],
+    "correctIndex": 0,
+    "explanation": "clearButtonMode рендерит кнопку очистки в поле на iOS, когда есть текст и условия редактирования это позволяют.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "Что делает enablesReturnKeyAutomatically на TextInput?",
+    "options": [
+      "Автоматически отправляет формы",
+      "Возвращает фокус первому полю",
+      "Автоматически делает Return заглавным",
+      "Отключает клавишу Return, пока нет текста для отправки"
+    ],
+    "correctIndex": 3,
+    "explanation": "Клавиша Return остаётся отключённой, пока нет текста, что предотвращает пустые отправки с клавиатуры.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Чем textContentType=\"emailAddress\" помогает iOS для TextInput?",
+    "options": [
+      "Шифрует значение",
+      "Предлагает автозаполнение и подходящую клавиатуру/подсказки содержимого для email",
+      "Проверяет домен",
+      "Надёжно хранит его"
+    ],
+    "correctIndex": 1,
+    "explanation": "textContentType сообщает iOS семантический тип, включая подсказки автозаполнения и подходящее поведение клавиатуры.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Для чего используется android_ripple на Pressable?",
+    "options": [
+      "Анимация водяной ряби за прокручиваемыми списками",
+      "Эффект фона нажатого состояния Android ripple",
+      "Наложение изображения ряби",
+      "Вибрация при нажатии"
+    ],
+    "correctIndex": 1,
+    "explanation": "android_ripple рисует эффект Material ripple на переднем/заднем плане при нажатиях на Android.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "После чего срабатывает onLongPress на Pressable?",
+    "options": [
+      "Сразу при касании вниз",
+      "Только при отпускании",
+      "После длительности delayLongPress, пока элемент ещё нажат",
+      "Когда прокрутка останавливается"
+    ],
+    "correctIndex": 2,
+    "explanation": "Долгое нажатие срабатывает, когда нажатие удерживалось delayLongPress мс без отпускания.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Почему delayPressIn полезен, когда Pressable находится внутри ScrollView?",
+    "options": [
+      "Он немного ждёт, чтобы жест прокрутки мог победить до срабатывания press-in",
+      "Он объединяет сетевые вызовы в пакеты",
+      "Он задерживает рендеринг",
+      "Он запрещает метки доступности"
+    ],
+    "correctIndex": 0,
+    "explanation": "Задержка press-in позволяет переговорам о прокрутке отменить нажатия, которые на самом деле являются прокруткой.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Что делает Animated.sequence с несколькими анимациями?",
+    "options": [
+      "Запускает их параллельно",
+      "Отменяет все, кроме последней",
+      "Запускает каждую только после завершения предыдущей",
+      "Повторяет их бесконечно"
+    ],
+    "correctIndex": 2,
+    "explanation": "sequence выстраивает анимации в цепочку, так что каждая стартует, когда предыдущая завершается.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Чем Animated.parallel отличается от sequence?",
+    "options": [
+      "Он запускает все заданные анимации одновременно",
+      "Он меняет направление на обратное",
+      "Он анимирует только прозрачность",
+      "Он требует native driver"
+    ],
+    "correctIndex": 0,
+    "explanation": "parallel запускает анимации вместе, а не одну за другой.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "Что делает extrapolation: 'clamp' в интерполяции?",
+    "options": [
+      "Расширяет значения за пределы выходного диапазона",
+      "Останавливает анимацию",
+      "Он ограничивает вывод концами outputRange, когда вход выходит за inputRange",
+      "Он идёт по кругу"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clamp закрепляет вывод на концах вместо линейной экстраполяции за ними; это значение по умолчанию.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Что моделирует Animated.decay?",
+    "options": [
+      "Затухание изображения со временем",
+      "Значение, замедляющееся в зависимости от скорости, как при броске",
+      "Пружинное перерегулирование",
+      "Анимацию компоновки при монтировании"
+    ],
+    "correctIndex": 1,
+    "explanation": "decay анимирует значение со скоростью, которая естественно замедляется, имитируя инерцию.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "Почему useNativeDriver не может анимировать width, height, margin или padding?",
+    "options": [
+      "Эти свойства требуют проходов компоновки с координацией между потоками JS/UI; native driver поддерживает преобразования и прозрачность",
+      "Native driver работает только на iOS",
+      "Width — не числовое значение",
+      "Требуется Hermes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native driver работает вне потока JS и поддерживает только свойства вроде transform и opacity, а не влияющие на компоновку.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Что делает LayoutAnimation.configureNext перед изменением компоновки?",
+    "options": [
+      "Запланирует следующее изменение компоновки с анимацией по заданной конфигурации",
+      "Замораживает интерфейс",
+      "Переходит к следующему экрану",
+      "Предзагружает изображения"
+    ],
+    "correctIndex": 0,
+    "explanation": "configureNext объявляет, как должна анимироваться предстоящее изменение компоновки; само изменение следует как обновление состояния.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Что FormData позволяет fetch отправлять в React Native?",
+    "options": [
+      "Только тела JSON",
+      "Multipart-данные формы, включая файлы, для загрузок",
+      "Подписки GraphQL",
+      "Запросы только с заголовками"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData собирает multipart-тела, чтобы fetch мог загружать файлы вместе с полями.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Зачем явно задавать заголовок Content-Type при отправке JSON через fetch?",
+    "options": [
+      "Иначе fetch по умолчанию выберет тип содержимого формы, который серверы могут неверно прочитать",
+      "React Native его удаляет",
+      "Он обязателен для GET",
+      "Он включает кэширование"
+    ],
+    "correctIndex": 0,
+    "explanation": "Отправка JSON.stringify без application/json может заставить серверы отклонить или неверно разобрать тело.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Что делает AsyncStorage.multiSet?",
+    "options": [
+      "Подключает несколько хранилищ",
+      "Записывает несколько пар ключ-значение одним вызовом",
+      "Возвращает все ключи",
+      "Объединяет только дублирующиеся ключи"
+    ],
+    "correctIndex": 1,
+    "explanation": "multiSet сохраняет несколько ключей сразу, уменьшая число обращений по сравнению с отдельными вызовами setItem.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Что возвращает AsyncStorage.getAllKeys()?",
+    "options": [
+      "Все ключи, хранящиеся сейчас, в виде массива строк",
+      "Каждое значение в хранилище",
+      "Только пользовательские ключи",
+      "Обещание очистить хранилище"
+    ],
+    "correctIndex": 0,
+    "explanation": "getAllKeys разрешается в список сохранённых ключей, что полезно для перечисления и очистки.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Почему значения AsyncStorage всегда являются строками?",
+    "options": [
+      "Мост хранит текст; приложение должно само делать JSON.stringify для объектов",
+      "AsyncStorage зашифрован",
+      "Это JSON-база данных",
+      "Ключи являются числами"
+    ],
+    "correctIndex": 0,
+    "explanation": "AsyncStorage хранит строковые значения, поэтому структурированным данным нужна сериализация перед сохранением и разбор при чтении.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Что useWindowDimensions пересчитывает при повороте устройства?",
+    "options": [
+      "Только состояние навигации",
+      "Он перерисовывается с обновлёнными width/height, чтобы компоновки могли адаптироваться",
+      "Он перезагружает JS-бандл",
+      "Он очищает стили"
+    ],
+    "correctIndex": 1,
+    "explanation": "Он подписывается на изменения размеров и перерисовывается при повороте или изменении размера, в отличие от разового вызова Dimensions.get.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "Что сообщает PixelRatio.getFontScale()?",
+    "options": [
+      "Яркость экрана",
+      "Плотность пикселей устройства для изображений",
+      "Настройку масштаба шрифта пользователя в виде множителя",
+      "Модель GPU"
+    ],
+    "correctIndex": 2,
+    "explanation": "getFontScale возвращает системный коэффициент масштабирования шрифта, это важно при ручном определении размеров текста.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Что Error Boundary в React Native перехватывает во время рендеринга?",
+    "options": [
+      "Сетевые тайм-ауты",
+      "Ошибки AsyncStorage",
+      "Ошибки в нативном коде",
+      "Ошибки рендеринга в своём поддереве, позволяя показать запасной интерфейс вместо пустого экрана"
+    ],
+    "correctIndex": 3,
+    "explanation": "Классовая Error Boundary перехватывает ошибки фазы рендеринга ниже себя и может показать запасной интерфейс, пока приложение живо.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "core-components"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "<ScrollView horizontal pagingEnabled> содержит три страницы шириной 360. Пользователь слегка смахивает. Что происходит при отпускании?",
+    "options": [
+      "Он навсегда останавливается посреди страницы",
+      "Он прокручивается обратно к первой странице",
+      "Он зацикливается на последнюю страницу",
+      "Он прищёлкивается к ближайшей полной границе страницы"
+    ],
+    "correctIndex": 3,
+    "explanation": "pagingEnabled прищёлкивает конечную позицию к границе страницы, вычисленной по ширине ScrollView.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "core-components"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "onScroll логирует e.nativeEvent.contentOffset.x на вертикальном ScrollView. После прокрутки вниз на 200pt значение равно?",
+    "options": [
+      "x равно 200",
+      "x не изменился около 0; y около 200",
+      "Выбрасывается исключение",
+      "x равен высоте страницы"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вертикальная прокрутка меняет contentOffset.y; x меняется только при горизонтальной прокрутке.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "<TextInput value={v} onChangeText={setV} /> начинается с v='ab'. Пользователь набирает 'c'. Что рендерится в поле?",
+    "options": [
+      "'abc', потому что setV('abc') подаёт его в свойство value",
+      "Только 'c'",
+      "Ничего до отправки",
+      "'ab', потому что прямые правки игнорируются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Контролируемый цикл сохраняет 'abc' и передаёт обратно как value, поэтому поле показывает полную строку.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "contentContainerStyle={{padding: 16}} задан на ScrollView со style={{flex: 1}}. Что получает отступ?",
+    "options": [
+      "Только внешняя область просмотра",
+      "Рамка экрана телефона",
+      "Ничего, значение игнорируется",
+      "Внутренние края прокручиваемого содержимого"
+    ],
+    "correctIndex": 3,
+    "explanation": "contentContainerStyle добавляет отступы внутри прокручиваемого содержимого, поэтому первый/последний элементы при прокрутке получают inset.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "<Text maxFontSizeMultiplier={1.2}>Hi</Text> имеет fontSize 10, а пользователь задаёт системный масштаб шрифта 2. Эффективный размер примерно равен?",
+    "options": [
+      "20, без ограничения",
+      "10x2x2 = 40",
+      "Он становится нечитаемым и скрывается",
+      "12, с ограничением 1.2 размера стиля"
+    ],
+    "correctIndex": 3,
+    "explanation": "Множитель ограничивает рост 1.2x базового размера, перекрывая больший системный масштаб.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "<ImageBackground source={img} style={{flex:1}}><Text>Label</Text></ImageBackground> рендерит что?",
+    "options": [
+      "Label поверх фона изображения",
+      "Только изображение, дочерние элементы игнорируются",
+      "Текст позади изображения, скрытый",
+      "Сбой, потому что дочерние элементы не поддерживаются"
+    ],
+    "correctIndex": 0,
+    "explanation": "ImageBackground рисует изображение позади своих дочерних элементов, поэтому подпись появляется сверху.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "core-components"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "scrollEventThrottle={1} на загруженном ScrollView с setState в onScroll. Вероятный результат?",
+    "options": [
+      "Меньше событий, плавнее прокрутка",
+      "Отключает onScroll",
+      "Событие каждый кадр, поэтому частый setState может вызывать рывки прокрутки",
+      "Автоматически делает debounce"
+    ],
+    "correctIndex": 2,
+    "explanation": "Throttle 1 доставляет событие каждый кадр; тяжёлые обработчики затем постоянно выполняются во время прокрутки.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Стиль имеет shadowOpacity 0.5 и elevation 0 на Android. Какая тень показывается на Android?",
+    "options": [
+      "Полная тень в стиле iOS",
+      "Нет видимой тени elevation, потому что Android игнорирует теневые свойства iOS, а elevation равен 0",
+      "Красная тень",
+      "Рендеринг падает"
+    ],
+    "correctIndex": 1,
+    "explanation": "Рендеринг на Android использует elevation; теневые свойства iOS там не действуют.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Ширина контейнера строки 320, gap: 10 и три дочерних элемента шириной 100. Полная занятая ширина равна?",
+    "options": [
+      "300",
+      "310",
+      "330",
+      "Ровно 320 без запаса"
+    ],
+    "correctIndex": 3,
+    "explanation": "Три элемента шириной 100 плюс два промежутка шириной 10 равны 320; gap добавляет место только между элементами.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Блок имеет width 80 и aspectRatio 2. Какую высоту использует компоновка?",
+    "options": [
+      "160",
+      "80",
+      "40, потому что height = width / ratio",
+      "Не задана, поэтому блок схлопывается"
+    ],
+    "correctIndex": 2,
+    "explanation": "aspectRatio — это width/height, поэтому высота вычисляется как 80/2 = 40.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "transform: [{scale: 2}] на блоке 50x50 в строке. Что меняется для компоновки соседей?",
+    "options": [
+      "Соседи раздвигаются на 50pt",
+      "Блок визуально удваивается, но занимаемое место в компоновке остаётся 50x50",
+      "Высота строки удваивается",
+      "Блок обрезается до 100x100 в компоновке"
+    ],
+    "correctIndex": 1,
+    "explanation": "Преобразования только визуальны; flex-компоновка сохраняет исходные границы 50x50.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "animations"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "Полноэкранный View с pointerEvents=\"none\" оборачивает Button. Нажатие там, где кнопка, делает что?",
+    "options": [
+      "Нажимает кнопку",
+      "Показывает только рябь",
+      "Ничего на кнопке; касание проходит сквозь всё поддерево к элементам ниже",
+      "Вызывает сбой на Android"
+    ],
+    "correctIndex": 2,
+    "explanation": "pointerEvents none делает всё поддерево прозрачным для касаний.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "В данные FlatList добавляется один элемент в конец; неизменённые строки мемоизированы. Какие строки перерисовываются?",
+    "options": [
+      "Все строки каждый раз",
+      "Только новая строка (плюс те, у кого изменились props)",
+      "Никакие, FlatList никогда не обновляется",
+      "Только первая строка"
+    ],
+    "correctIndex": 1,
+    "explanation": "При стабильных ключах и мемоизированных строках инкрементные изменения данных перерисовывают только затронутые строки.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Родитель переключает selectedId вне данных FlatList и задаёт extraData={selectedId}. Нажатие строки затем?",
+    "options": [
+      "Видимые строки перерисовываются, чтобы обновилось оформление выделения",
+      "Список перемонтируется и теряет прокрутку",
+      "Данные переписываются на диск",
+      "keyExtractor игнорируется"
+    ],
+    "correctIndex": 0,
+    "explanation": "extraData сигнализирует FlatList, что внешнее состояние изменилось, заставляя строки перерисоваться с новым выделением.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "onViewableItemsChanged срабатывает с viewableItems [index 2]. Ваш обработчик сохраняет активный индекс. Результат?",
+    "options": [
+      "Активный индекс становится 2 для логики вроде автоплея",
+      "Он автоматически прокручивает к индексу 2",
+      "Он удаляет другие элементы",
+      "Он срабатывает только при монтировании"
+    ],
+    "correctIndex": 0,
+    "explanation": "Колбэк сообщает вновь видимые индексы; действовать по ним — дело вашего обработчика.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "Новые сообщения чата добавляются в начало FlatList с maintainVisibleContentPosition. Ожидаемое UX?",
+    "options": [
+      "Прокрутка резко уходит на самый верх",
+      "Видимые сообщения остаются на месте вместо прыжка",
+      "Сообщения загружаются из сети",
+      "Высоты строк становятся нулевыми"
+    ],
+    "correctIndex": 1,
+    "explanation": "Список сохраняет видимую привязку, когда содержимое добавляется над ней.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "createNativeStackNavigator импортирован, но NavigationContainer опущен. Что ломается?",
+    "options": [
+      "Ничего; контейнер необязателен",
+      "Приложение компилируется, но у состояния навигации нет владельца, поэтому экраны не рендерятся/не переходят корректно",
+      "Ломаются только deep links",
+      "Изображения перестают загружаться"
+    ],
+    "correctIndex": 1,
+    "explanation": "NavigationContainer владеет состоянием навигации и контекстом; навигатор без него не может работать.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "С экрана A выполняется navigation.replace('B'). Куда ведёт последующее нажатие «назад»?",
+    "options": [
+      "Назад к A",
+      "Приложение перезагружается",
+      "К предыдущему маршруту перед A, потому что B заменил A в стеке",
+      "Снова открывает B"
+    ],
+    "correctIndex": 2,
+    "explanation": "replace меняет верхний маршрут, поэтому A исчезает из истории.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "useFocusEffect(() => { fetchData(); return () => cancel(); }, []) на экране вкладки. Уход с вкладки делает что?",
+    "options": [
+      "Очистка выполняется, когда экран теряет фокус",
+      "Fetch перезапускается при каждом рендере",
+      "Экран сразу размонтируется",
+      "Он переходит на другую вкладку"
+    ],
+    "correctIndex": 0,
+    "explanation": "Эффекты фокуса очищаются при потере фокуса, что делает их идеальными для подписок или запросов по фокусу.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Экран Details сохраняет route.params.id в useState один раз. Приложение переходит в Details(id=1), затем Details(id=2). Экран показывает?",
+    "options": [
+      "Id 2 автоматически",
+      "Он падает",
+      "Ничего; params — это геттеры",
+      "Id 1, пока вы не прочитаете route.params на последующих рендерах или не выведете состояние правильно"
+    ],
+    "correctIndex": 3,
+    "explanation": "Начальное состояние захватило id 1; последующие изменения параметров нужно читать реактивно, а не копировать один раз.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Родитель перерисовывается и передаёт тот же объектный элемент children каждый раз мемоизированному потомку. Потомок?",
+    "options": [
+      "Всегда перерисовывается, потому что children новые",
+      "Это неопределённое поведение",
+      "Пропускает перерисовку, если все props, включая children, сохраняют идентичность",
+      "Монтируется дважды"
+    ],
+    "correctIndex": 2,
+    "explanation": "Memo сравнивает props по идентичности; идентичный элемент children сохраняет bail-out.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "useEffect(() => { setInterval(() => setTick(t => t+1), 1000); }, []) без очистки, компонент размонтируется. Что происходит?",
+    "options": [
+      "Интервал продолжает срабатывать и обновлять размонтированный компонент, утекая работу",
+      "React автоматически очищает его",
+      "Таймер хранится в AsyncStorage",
+      "Экран остаётся смонтированным"
+    ],
+    "correctIndex": 0,
+    "explanation": "Без возвращённой очистки подписка переживает компонент и продолжает срабатывать.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "ref={inputRef} проброшен через useImperativeHandle, чтобы открыть focus(). Родитель вызывает ref.current.focus(). Что запускается?",
+    "options": [
+      "Сеттер состояния потомка",
+      "Открытый метод focus на лежащем под ним поле ввода",
+      "Действие навигации",
+      "AsyncStorage getItem"
+    ],
+    "correctIndex": 1,
+    "explanation": "Дескриптор открывает только focus(), который родитель вызывает через ref.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "Хук вызывает useState внутри if (ready), а ready сначала false, затем true. Результат на рендере, где значение меняется?",
+    "options": [
+      "Работает молча",
+      "Сбрасывается только состояние",
+      "React выбрасывает ошибку, потому что порядок хуков изменился между рендерами",
+      "Он автоматически перемещает хук наверх"
+    ],
+    "correctIndex": 2,
+    "explanation": "Условные хуки меняют порядок вызовов, что React обнаруживает и выдаёт ошибку.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "ThemeContext.Provider value={{dark}} пересоздаётся при каждом рендере родителя. Потребители испытывают?",
+    "options": [
+      "Никогда не перерисовываются",
+      "Перерисовку при каждом рендере провайдера, потому что идентичность value изменилась",
+      "Они читают устаревший AsyncStorage",
+      "Они размонтируются"
+    ],
+    "correctIndex": 1,
+    "explanation": "Потребители перерисовываются, когда меняется идентичность объекта value, даже если dark не изменился.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "Многострочный TextInput с blurOnSubmit={false}: нажатие Return делает что?",
+    "options": [
+      "Отправляет и снимает фокус",
+      "Очищает текст",
+      "Открывает следующий экран",
+      "Вставляет перевод строки и сохраняет фокус"
+    ],
+    "correctIndex": 3,
+    "explanation": "При blurOnSubmit false Return вставляет перевод строки в многострочных полях вместо завершения редактирования.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "TextInput clearButtonMode=\"while-editing\" с текстом на iOS. Что появляется?",
+    "options": [
+      "Кнопка очистки в поле во время ввода",
+      "Стрелка отправки",
+      "Спиннер",
+      "Ничего, это только для Android"
+    ],
+    "correctIndex": 0,
+    "explanation": "While-editing показывает кнопку очистки (x) на iOS, когда в поле есть содержимое.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "enablesReturnKeyAutomatically на поле email с пустым текстом. Клавиша Return?",
+    "options": [
+      "Всегда включена",
+      "Включается только после ввода текста",
+      "Удаляется с клавиатуры",
+      "Отправляет всё равно"
+    ],
+    "correctIndex": 1,
+    "explanation": "Клавиша Return отключена, пока поле пусто, затем включается, когда текст появляется.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "textContentType=\"oneTimeCode\" на поле кода из SMS. Что предлагает iOS?",
+    "options": [
+      "Менеджер паролей",
+      "Сканер камеры",
+      "Автозаполнение полученного кода",
+      "Шифрование кода"
+    ],
+    "correctIndex": 2,
+    "explanation": "Тип одноразового кода позволяет iOS предложить автозаполнить код из SMS в поле.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "Pressable с android_ripple={{color:'#ccc'}} нажат на Android. Что видно?",
+    "options": [
+      "Только синяя вспышка",
+      "Нативная рябь распространяется от точки касания",
+      "Экран вибрирует",
+      "Открывается Dev Menu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Эффект ripple на переднем/заднем плане анимируется от точки нажатия на Android.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "delayLongPress={600}; пользователь удерживает 700 мс, затем отпускает. Какие события срабатывают?",
+    "options": [
+      "onLongPress на 600 мс, затем события press-out/release",
+      "onPress сразу",
+      "Только onPress",
+      "Ничего, нажатие отменяется"
+    ],
+    "correctIndex": 0,
+    "explanation": "Удержание дольше 600 мс запускает долгое нажатие до того, как отпускание запустит обычную последовательность press-out.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "Строка Pressable в ScrollView перехватывает нажатия, задуманные как прокрутка. Добавление delayPressIn={100} в основном помогает тем, что?",
+    "options": [
+      "Блокирует прокрутку",
+      "Кэширует строку",
+      "Даёт жесту прокрутки победить до фиксации press-in",
+      "Увеличивает hitSlop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Задержка press-in даёт распознавателю прокрутки время присвоить жест.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "Animated.sequence([timing(a,500), timing(b,500)]).start() запускает b когда?",
+    "options": [
+      "Сразу вместе с a",
+      "После завершения a примерно через 500 мс",
+      "Никогда",
+      "Только при размонтировании"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sequence запускает каждую анимацию только после завершения предыдущей.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "Animated.parallel([timing(a), timing(b)]) с длительностями 300 мс и 600 мс. Когда завершается группа?",
+    "options": [
+      "На 300 мс",
+      "На 900 мс",
+      "Когда экран размонтируется",
+      "Когда завершается самая длинная — примерно 600 мс"
+    ],
+    "correctIndex": 3,
+    "explanation": "Параллельные анимации идут вместе, поэтому завершение ждёт самую медленную.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "interpolate inputRange [0,1] в [0,100] с extrapolate 'clamp'; вход равен 2. Вывод равен?",
+    "options": [
+      "200",
+      "Ошибка",
+      "100, ограничено концом outputRange",
+      "50"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clamp закрепляет вывод на конце диапазона для входов за пределами inputRange.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "Animated.decay(v, {velocity: 0.8, deceleration: 0.99}).start() моделирует значение, которое?",
+    "options": [
+      "Пружинит за свою цель",
+      "Мгновенно прыгает",
+      "Зацикливается навсегда",
+      "Скользит и постепенно замедляется до остановки"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decay применяет скорость с замедлением, как бросок, приходящий к покою.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "useNativeDriver:true при анимировании height от 0 до 100. Что происходит?",
+    "options": [
+      "Он предупреждает и откатывается; анимация height требует JS-управляемой компоновки",
+      "Он плавно анимирует на native driver",
+      "Приложение падает",
+      "Он преобразует height в opacity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native driver не может анимировать свойства компоновки вроде height, поэтому предупреждает/откатывается.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut), затем setState меняет высоту строки. Результат?",
+    "options": [
+      "Происходит навигация",
+      "Изменение высоты игнорируется",
+      "AsyncStorage очищается",
+      "Изменение компоновки анимируется пресетом"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пресет настраивает следующее изменение компоновки, а последующее обновление состояния анимируется соответственно.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "fetch(url, {method:'POST', body: formData}), где в formData есть файловая часть. Что уходит по сети?",
+    "options": [
+      "Строка JSON",
+      "Multipart form-data с полями и файлом",
+      "Строка запроса GET",
+      "Только заголовки"
+    ],
+    "correctIndex": 1,
+    "explanation": "FormData сериализуется как multipart/form-data, неся и текстовые поля, и файловые части.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "POST JSON.stringify({a:1}) без Content-Type; сервер ожидает application/json и возвращает 415. Исправление?",
+    "options": [
+      "Добавить заголовок 'Content-Type': 'application/json'",
+      "Переключиться на AsyncStorage",
+      "Отключить fetch",
+      "Отправить как GET"
+    ],
+    "correctIndex": 0,
+    "explanation": "Объявление JSON-типа содержимого позволяет серверу правильно разобрать тело.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "await AsyncStorage.multiSet([['a','1'],['b','2']]); затем getItem('a') возвращает?",
+    "options": [
+      "['a','1']",
+      "2",
+      "undefined",
+      "'1'"
+    ],
+    "correctIndex": 3,
+    "explanation": "multiSet записывает обе пары; getItem для 'a' разрешается в сохранённую строку '1'.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "После setItem('temp','x') getAllKeys() включает что?",
+    "options": [
+      "'temp' среди сохранённых ключей",
+      "Только значения",
+      "Дубликаты temp",
+      "Никогда ничего"
+    ],
+    "correctIndex": 0,
+    "explanation": "getAllKeys перечисляет сохранённые ключи из хранилища, включая только что записанный 'temp'.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "setItem('obj', {a:1} as any) без сериализации. Чтение обратно даёт?",
+    "options": [
+      "Тот же объект",
+      "Нативный сбой на каждой платформе",
+      "Объект через неявное преобразование",
+      "Строку '[object Object]', потому что значения должны быть строками"
+    ],
+    "correctIndex": 3,
+    "explanation": "AsyncStorage хранит строки; передача объекта бесполезно преобразуется, поэтому сначала делайте stringify.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "networking"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "useWindowDimensions в телефоне в ландшафтной ориентации (800x360). width/height равны?",
+    "options": [
+      "width 800, height 360, обновляются при повороте",
+      "width всегда 360",
+      "Высота равна ширине",
+      "Оба нуля в релизе"
+    ],
+    "correctIndex": 0,
+    "explanation": "Хук сообщает текущие размеры окна и перерисовывается, когда поворот их меняет.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "PixelRatio.getFontScale() возвращает 1.3 при увеличенном системном тексте. Значение?",
+    "options": [
+      "Экран в 1.3 раза ярче",
+      "Текст размером fontSize 10 по умолчанию масштабируется примерно до 13pt",
+      "Плотность равна 1.3",
+      "Масштаб навигации равен 1.3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Масштаб шрифта умножает базовые размеры шрифта, поэтому 10 превращается примерно в 13 при настройке 1.3.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "Ошибка рендеринга в дочернем экране перехвачена Error Boundary над навигатором. Пользователь видит?",
+    "options": [
+      "Принудительное завершение приложения",
+      "Запасной интерфейс от boundary вместо пустого/красного экрана",
+      "Содержимое AsyncStorage",
+      "Предыдущий скриншот"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boundary подменяет упавшее поддерево запасным интерфейсом, а остальное приложение может продолжать работу.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "core-components"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "<Switch value={on} onValueChange={setOn} /> пользователь переключает его. Что верно?",
+    "options": [
+      "Переключатель сам переключается без состояния",
+      "setOn получает новое булево значение, и value его отражает",
+      "Switch сохраняет на диск",
+      "Он осуществляет навигацию"
+    ],
+    "correctIndex": 1,
+    "explanation": "onValueChange сообщает новое булево значение; контролируемое value нужно обновить, чтобы его отобразить.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "<Modal visible={false} transparent><Text>Hi</Text></Modal> рендерит что на экране?",
+    "options": [
+      "Hi на весь экран",
+      "Ничего видимого; содержимое модального окна скрыто",
+      "Hi позади приложения",
+      "Сбой, потому что transparent требует animationType"
+    ],
+    "correctIndex": 1,
+    "explanation": "visible false скрывает поддерево модального окна независимо от дочерних элементов.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "<ActivityIndicator animating={false} /> показывает?",
+    "options": [
+      "Вращающийся индикатор",
+      "Статичную подпись размера",
+      "Он всё равно вращается, потому что animating игнорируется",
+      "Ничего; animating false скрывает его"
+    ],
+    "correctIndex": 3,
+    "explanation": "animating false останавливает и скрывает индикатор.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "networking"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "RefreshControl refreshing={loading} onRefresh={load} во время pull-to-refresh. Когда load завершается и выполняется setLoading(false), спиннер?",
+    "options": [
+      "Остаётся навсегда",
+      "Исчезает, потому что refreshing стал равен false",
+      "Вызывает сбой",
+      "Запускает ещё одно обновление"
+    ],
+    "correctIndex": 1,
+    "explanation": "Спиннер управляется refreshing; сброс loading после запроса убирает его.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "Что генерирует спецификация TurboModule на TypeScript или Flow?",
+    "options": [
+      "StyleSheet",
+      "Состояние навигации",
+      "Нативный код интерфейсов и привязки типов, используемые при сборке",
+      "Схему AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Codegen читает спецификацию и генерирует нативную прослойку, чтобы вызовы JS соответствовали объявленным типам.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Почему TurboModules избегают очереди сообщений устаревшего bridge?",
+    "options": [
+      "Они кэшируют данные в AsyncStorage",
+      "Они работают только в вебе",
+      "JSI вызывает нативные методы напрямую и синхронно, где нужно",
+      "Они отменяют необходимость в нативном коде"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSI позволяет JS напрямую вызывать нативные модули вместо пакетных асинхронных сообщений bridge.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Что такое ленивая загрузка TurboModule в New Architecture?",
+    "options": [
+      "Кэширование в AsyncStorage",
+      "Ленивая загрузка изображений",
+      "Откладывание навигации",
+      "Загрузка только при первом обращении, а не жадно при запуске"
+    ],
+    "correctIndex": 3,
+    "explanation": "TurboModules могут инициализироваться по требованию, снижая затраты на запуск по сравнению с жадными устаревшими модулями.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Что EAS Build делает для проекта Expo?",
+    "options": [
+      "Запускает юнит-тесты в браузере",
+      "Редактирует файлы StyleSheet",
+      "Компилирует нативные бинарники в облаке для магазинов/устройств",
+      "Запускает Metro"
+    ],
+    "correctIndex": 2,
+    "explanation": "EAS Build создаёт бинарники Android/iOS удалённо, чтобы разработчикам не нужно было компилировать локально.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Что EAS Update доставляет установленным приложениям?",
+    "options": [
+      "Новый нативный бинарник",
+      "Данные AsyncStorage",
+      "Обновления JavaScript/ресурсов по воздуху без пересборки для магазина приложений",
+      "Только новый AndroidManifest"
+    ],
+    "correctIndex": 2,
+    "explanation": "EAS Update отправляет изменения JS-бандла и ресурсов OTA с учётом ограничений нативного кода.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Что app.config.js в проекте Expo даёт по сравнению со статичным app.json?",
+    "options": [
+      "Автоматические переводы",
+      "Только иконки",
+      "Скрипты сборки для Linux",
+      "Динамическую вычисляемую конфигурацию на JavaScript"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.config.js — это выполняемый JavaScript, поэтому значения могут различаться по окружению или переменным окружения.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Для чего в приложении Expo используется expo-constants?",
+    "options": [
+      "Для хранения паролей",
+      "Для компиляции нативного кода",
+      "Для чтения конфигурации Expo и платформенных констант, таких как значения манифеста приложения",
+      "Для маршрутизации"
+    ],
+    "correctIndex": 2,
+    "explanation": "expo-constants открывает конфигурацию и константы времени выполнения из манифеста/конфигурации Expo.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "Что позволяет пользователям делать selectable на Text на поддерживаемых платформах?",
+    "options": [
+      "Отправить текст как форму",
+      "Изменить размер шрифта",
+      "Выделить и скопировать текст",
+      "Перейти по нему"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectable делает Text выделяемым/копируемым, как нативные текстовые элементы управления.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Что контролирует selectionColor на TextInput (где поддерживается)?",
+    "options": [
+      "Тему клавиатуры",
+      "Цвет заглушки",
+      "Цвет подсветки выделенного текста",
+      "Только частоту мигания курсора"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectionColor окрашивает подсветку, показанную поверх выделенного текста в поле ввода.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "text"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Что выбирает resizeMethod на Image для локальных ресурсов?",
+    "options": [
+      "Политику кэширования",
+      "Только обрезку вместо растяжения",
+      "Преобразование формата",
+      "Стратегии декодирования 'auto' против 'scale' или 'resize'"
+    ],
+    "correctIndex": 3,
+    "explanation": "resizeMethod выбирает, как изображение изменяется/декодируется (auto, scale, resize), влияя на качество и память.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Зачем передавать headers в объекте uri источника Image для защищённого удалённого изображения?",
+    "options": [
+      "Чтобы сжать его",
+      "Чтобы изменить его размер",
+      "Чтобы отправить заголовки авторизации, нужные запросу изображения",
+      "Чтобы хранить его в AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Объекты uri источника могут нести заголовки, позволяя загружаться аутентифицированным удалённым изображениям.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "networking"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Что играет defaultSource, пока удалённое Image загружается?",
+    "options": [
+      "Это финальное изображение",
+      "Кэшированная копия в AsyncStorage",
+      "Вариант с более высоким разрешением",
+      "Заполнитель, показываемый до загрузки настоящего источника"
+    ],
+    "correctIndex": 3,
+    "explanation": "defaultSource отображается во время загрузки, чтобы слот не был пустым, пока приходит сетевое изображение.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Что StyleSheet.hairlineWidth даёт толщине границы?",
+    "options": [
+      "Всегда 2px",
+      "Ширину тени",
+      "Ровно один dp везде",
+      "Самую тонкую линию, которую экран может чётко нарисовать"
+    ],
+    "correctIndex": 3,
+    "explanation": "hairlineWidth — самая тонкая видимая линия платформы, полезна для волосяных разделителей.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Что StyleSheet.flatten делает с массивом стилей?",
+    "options": [
+      "Проверяет в релизе",
+      "Преобразует в CSS",
+      "Кэширует на диск",
+      "Объединяет их в один объект стиля, где более поздние записи побеждают"
+    ],
+    "correctIndex": 3,
+    "explanation": "flatten разрешает массивы стилей/зарегистрированные стили в один объект, где более поздние значения перекрывают ранние.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "Зачем держать объекты StyleSheet.create на уровне модуля для строк списка?",
+    "options": [
+      "Metro этого требует",
+      "Это включает навигацию",
+      "Это сохраняет на диск",
+      "Зарегистрированные стили переиспользуются и не пересоздают объекты при каждом рендере"
+    ],
+    "correctIndex": 3,
+    "explanation": "Стили на уровне модуля создаются один раз и переиспользуются, сокращая churn аллокаций в горячих строках.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Что zIndex делает для перекрывающихся соседних элементов в React Native?",
+    "options": [
+      "Меняет приоритет сети",
+      "Ставит фокус на элемент",
+      "Задаёт elevation на iOS только как тень",
+      "Упорядочивает рендеринг перекрывающихся соседей/абсолютных элементов"
+    ],
+    "correctIndex": 3,
+    "explanation": "zIndex управляет порядком отрисовки перекрывающихся вьюх, дополняя порядок в документе.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "С чем связано руководство по области касания около 44pt?",
+    "options": [
+      "С минимумами размера шрифта",
+      "Со скоростью прокрутки",
+      "С DPI изображений",
+      "С минимальной удобной областью нажатия для надёжного касания"
+    ],
+    "correctIndex": 3,
+    "explanation": "Платформенные руководства рекомендуют около 44pt области, чтобы пальцы надёжно попадали в элементы управления.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Что importantForAccessibility делает на View?",
+    "options": [
+      "Включает касания",
+      "Задаёт accessibilityLabel",
+      "Скрывает от скриншотов",
+      "Приоритет в порядке фокуса при обходе VoiceOver/TalkBack, включая различия auto/yes/no"
+    ],
+    "correctIndex": 3,
+    "explanation": "Он управляет тем, важен ли элемент (и потомки) для обхода доступности и включён ли в него.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Зачем тестировать производительность на релизной сборке на слабом устройстве?",
+    "options": [
+      "Иначе профилирование невозможно",
+      "Dev-сборки быстрее",
+      "Слабые устройства всегда совпадают с dev",
+      "Релизные сборки убирают отладочные средства и показывают реальные затраты Hermes/натива при ограничениях"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dev-сборки включают предупреждения, дополнительные слои и без минимизации, поэтому неверно представляют поставляемую производительность.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Что Hermes улучшает по сравнению со старой конфигурацией JSC в типичных RN-приложениях?",
+    "options": [
+      "Он заменяет FlatList",
+      "Он отменяет необходимость в нативных модулях",
+      "Он автоматически переводит строки",
+      "Более быстрый запуск и меньше памяти для JS в продакшн-сборках"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hermes предкомпилирует JS в байткод, улучшая время запуска и память в релизных сборках.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Для чего в конфигурации Metro используются inline requires (циклы require / ленивые require)?",
+    "options": [
+      "Для маршрутизации",
+      "Для кэширования изображений",
+      "Для шифрования хранилища",
+      "Чтобы откладывать выполнение модуля до первого использования и ускорить запуск"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ленивые/встроенные require откладывают выполнение модуля до необходимости, сокращая работу холодного запуска.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Что исходная карта (source map) позволяет отладчику делать с ошибкой минимизированного бандла?",
+    "options": [
+      "Заменить dev-сервер",
+      "Хранить бандл в AsyncStorage",
+      "Подписать приложение",
+      "Отобразить кадры стека обратно к исходным позициям в коде"
+    ],
+    "correctIndex": 3,
+    "explanation": "Source maps переводят минимизированные кадры в исходные файлы/строки для читаемой отладки.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Чем рискует LogBox.ignoreAllLogs(true) в разработке?",
+    "options": [
+      "Он скрывает полезные предупреждения, которые могут понадобиться в разработке",
+      "Он роняет Metro",
+      "Он очищает AsyncStorage",
+      "Он отключает касания"
+    ],
+    "correctIndex": 0,
+    "explanation": "Подавление всех логов также скрывает настоящие баги; подавляйте только известные шумные сообщения.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Почему блокировка потока JS длинным синхронным циклом ощущается как зависшие касания?",
+    "options": [
+      "Жесты и рендеры ждут освобождения потока JS",
+      "Нативный код останавливается",
+      "Изображения не декодируются",
+      "Навигация навсегда ставится на паузу"
+    ],
+    "correctIndex": 0,
+    "explanation": "Касания, обновления состояния и рендеры обрабатываются в потоке JS; занятый цикл задерживает их все.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Что помогает проверить инспектор элементов эпохи React Native DevTools/Flipper?",
+    "options": [
+      "Только сетевые заголовки",
+      "Подпись хранилища",
+      "Только содержимое AsyncStorage",
+      "Дерево компонентов, props/state и границы компоновки работающего приложения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Инспекторы показывают живую иерархию компонентов и props/компоновку выбранного элемента.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Что fetch делает с URL, содержащим вручную собранные параметры запроса?",
+    "options": [
+      "Автоматически кодирует пробелы и отбрасывает запрос",
+      "Отклоняет URL с ? в них",
+      "Отправляет этот URL как есть на сервер",
+      "Хранит их в AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "fetch отправляет заданный URL включая строку запроса; кодирование динамических значений самостоятельно избегает сломанных запросов.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "Зачем оборачивать fetch в пользовательский хук с очисткой в эффекте экрана?",
+    "options": [
+      "Чтобы кэшировать изображения",
+      "Чтобы включить native driver",
+      "Чтобы изменить HTTP-метод",
+      "Чтобы не задавать состояние после размонтирования и отменять устаревшую работу"
+    ],
+    "correctIndex": 3,
+    "explanation": "Очистка отменяет или игнорирует поздние ответы, предотвращая обновления состояния на размонтированных экранах.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "hooks"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "Что ответ 429 от API обычно предписывает мобильному клиенту сделать?",
+    "options": [
+      "Повторять сразу в плотном цикле",
+      "Очистить AsyncStorage",
+      "Сменить навигатор",
+      "Отступить и повторить позже вместо того, чтобы долбить API"
+    ],
+    "correctIndex": 3,
+    "explanation": "429 означает ограничение частоты; экспоненциальный backoff уважает лимит вместо его усугубления.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "performance"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Почему базовый URL API не стоит жёстко прописывать в каждом компоненте?",
+    "options": [
+      "Это ломает StyleSheet",
+      "Это только для веба",
+      "Копии по компонентам расходятся и нельзя централизованно сменить окружение",
+      "Fetch запрещает константы"
+    ],
+    "correctIndex": 2,
+    "explanation": "Единый модуль конфигурации держит URL dev/staging/prod согласованными во всём приложении.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Что AsyncStorage НЕ подходит хранить, несмотря на постоянство?",
+    "options": [
+      "Маленький флаг настройки",
+      "Профиль пользователя в JSON",
+      "Большие блобы, такие как видео или многие мегабайты данных",
+      "Строку токена сессии"
+    ],
+    "correctIndex": 2,
+    "explanation": "AsyncStorage подходит для небольших данных ключ-значение; крупное медиа принадлежит файлам или специальному хранилищу.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Что removeItem в AsyncStorage делает с другими ключами?",
+    "options": [
+      "Очищает всё",
+      "Объединяет оставшиеся ключи",
+      "Удаляет только ключи с тем же префиксом",
+      "Удаляет только этот ключ и оставляет остальные"
+    ],
+    "correctIndex": 3,
+    "explanation": "removeItem удаляет один ключ; clear() — операция, стирающая все ключи.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Зачем чтение сохранённого JSON оборачивать в try/catch?",
+    "options": [
+      "Разбор обычно выбрасывает при каждом чтении",
+      "JSON.parse нужен network",
+      "AsyncStorage возвращает объекты",
+      "Сохранённые данные могут быть повреждены или от старой схемы, поэтому ошибки разбора не должны ронять запуск"
+    ],
+    "correctIndex": 3,
+    "explanation": "Защитный разбор трактует отсутствующие/повреждённые/устаревшие данные как отсутствующие, а не как сбой.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Что указывает I18nManager.isRTL в React Native?",
+    "options": [
+      "Локаль устройства использует направление компоновки справа налево",
+      "Сеть зеркалится",
+      "Изображения перевёрнуты",
+      "Клавиатура RTL"
+    ],
+    "correctIndex": 0,
+    "explanation": "isRTL отражает текущее направление компоновки, позволяя стилям учитывать RTL-интерфейсы.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "text"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Чем Dimensions.get('screen') отличается от 'window'?",
+    "options": [
+      "Ничем на современных телефонах",
+      "Window только для Android",
+      "Screen зафиксирован по повороту",
+      "Screen включает области вроде строки состояния, window — окно приложения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Размеры экрана покрывают всю область дисплея; window покрывает окно приложения, что обычно и нужно компоновкам.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Почему оформление StatusBar важно на полупрозрачных панелях Android?",
+    "options": [
+      "Оно меняет иконку приложения",
+      "Фиксирует поворот",
+      "Включает сеть",
+      "Содержимое рисуется под панелью, поэтому оформление панели влияет на читаемость"
+    ],
+    "correctIndex": 3,
+    "explanation": "При полупрозрачных панелях содержимое находится под областью состояния, поэтому фон панели влияет на контраст.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Что расширение .native.js выбирает при разрешении импортов в Metro?",
+    "options": [
+      "Только Android",
+      "Только iOS",
+      "И iOS, и Android нативные сборки, в приоритет перед вебом или общими запасными вариантами",
+      "Только эмуляторы"
+    ],
+    "correctIndex": 2,
+    "explanation": ".native.js выбирается для нативных платформ (iOS/Android) раньше общих файлов, но позади платформенно-специфичных.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "За определение чего отвечает спецификация хост-компонента Fabric?",
+    "options": [
+      "Props и событий, которые нативная вьюха открывает JS, обеспечиваемых codegen",
+      "Иконки приложения",
+      "Маршрутов навигации",
+      "Ключей хранилища"
+    ],
+    "correctIndex": 0,
+    "explanation": "Спецификация объявляет props/события, чтобы codegen мог сгенерировать контракт JS-натив для компонентов Fabric.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "Почему TurboModuleRegistry.get может вернуть null для имени эпохи легаси, не связанного?",
+    "options": [
+      "TurboModules должны регистрироваться при запуске под именем/спецификацией New Architecture",
+      "Ему нужен AsyncStorage",
+      "Ему нужен NavigationContainer",
+      "Registry работает только в релизе"
+    ],
+    "correctIndex": 0,
+    "explanation": "Модули New Architecture разрешаются через TurboModuleRegistry по их зарегистрированному имени спецификации.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Что expo-router концептуально добавляет в проект Expo?",
+    "options": [
+      "Файловую маршрутизацию, где файлы в app/ становятся маршрутами",
+      "Замену для StyleSheet",
+      "Синхронизацию AsyncStorage",
+      "Codegen нативных модулей"
+    ],
+    "correctIndex": 0,
+    "explanation": "Expo Router автоматически отображает структуру директории app/ в маршруты навигации.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "navigation"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Что expo-doctor проверяет в проекте Expo?",
+    "options": [
+      "Только размеры иконок",
+      "Значения AsyncStorage",
+      "Цвета скриншотов",
+      "Распространённые ошибки конфигурации и проблемы зависимостей/версий в проекте"
+    ],
+    "correctIndex": 3,
+    "explanation": "expo-doctor диагностирует проблемы настройки, такие как несоответствие пакетов SDK и невалидная конфигурация.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Зачем пользователю экранного диктора нужен accessibilityRole на пользовательском нажимаемом View?",
+    "options": [
+      "Он окрашивает вьюху",
+      "Он задаёт шрифт",
+      "Без него элемент вообще может не объявляться как кнопка/элемент управления",
+      "Он включает прокрутку"
+    ],
+    "correctIndex": 2,
+    "explanation": "Роль передаёт тип элемента управления (кнопка, ссылка и т. д.), чтобы вспомогательные технологии объявляли, как взаимодействовать.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Что accessibilityState checked сообщает такого, чего одна лишь метка не сообщает?",
+    "options": [
+      "Цвет",
+      "Статус сети",
+      "Размер шрифта",
+      "Состояние переключателя/раскрытия/выбора элемента управления"
+    ],
+    "correctIndex": 3,
+    "explanation": "Свойства состояния передают вспомогательным технологиям динамические атрибуты вроде checked, disabled или selected.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Зачем в сообщении об ошибке для доступности сочетать цвет с текстом/иконкой?",
+    "options": [
+      "Один лишь цвет не работает при дальтонизме и в градациях серого",
+      "Текст замедляет интерфейс",
+      "Иконки нельзя окрашивать",
+      "Красный зарезервирован ОС"
+    ],
+    "correctIndex": 0,
+    "explanation": "Смысл не должен опираться только на цвет; избыточные текст или иконка сохраняют ошибки различимыми.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Что разрешение системного масштабирования шрифта (не отключение) даёт слабовидящим пользователям?",
+    "options": [
+      "Ничего",
+      "Оно уменьшает весь текст",
+      "Фиксирует компоновку",
+      "Уважает их предпочтение крупного текста, чтобы содержимое оставалось читаемым"
+    ],
+    "correctIndex": 3,
+    "explanation": "Уважение масштабирования шрифта позволяет увеличивать текст; компоновки должны это выдерживать, а не подавлять.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "От чего разрешается ширина в процентах вроде '50%' в flex-компоновке React Native?",
+    "options": [
+      "От ширины экрана",
+      "От DPI устройства",
+      "От ширины соседа",
+      "От ширины родительского контейнера"
+    ],
+    "correctIndex": 3,
+    "explanation": "Процентные размеры разрешаются относительно соответствующего размера родителя.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Что делает alignContent такого, чего не делает justifyContent, в строке с переносом?",
+    "options": [
+      "Задаёт выравнивание текста",
+      "Задаёт цвета элементов",
+      "Меняет направление прокрутки",
+      "Управляет отступами перенесённых строк вдоль поперечной оси при наличии лишнего места"
+    ],
+    "correctIndex": 3,
+    "explanation": "alignContent распределяет целые перенесённые строки; justifyContent распределяет элементы внутри строки.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "Что flexShrink позволяет элементу делать при переполнении?",
+    "options": [
+      "Расти сверх flex",
+      "Стать абсолютно позиционированным",
+      "Переноситься на новую строку",
+      "Сжиматься ниже размера содержимого пропорционально при переполнении соседями"
+    ],
+    "correctIndex": 3,
+    "explanation": "flexShrink позволяет элементам сжиматься (по умолчанию 0 во многих случаях RN), чтобы строка помещалась.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Что minHeight на самом деле предотвращает на flex-дочернем элементе?",
+    "options": [
+      "Прокрутку",
+      "Фиксирует ширину",
+      "Ограничивает рост",
+      "Не даёт дочернему элементу сжаться ниже этой высоты даже под давлением сжатия"
+    ],
+    "correctIndex": 3,
+    "explanation": "minHeight задаёт пол размера, перекрывая попытки сжатия ниже этого пола.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Чем SectionList рендерит разделители между секциями иначе, чем FlatList?",
+    "options": [
+      "Ничем, он не может",
+      "Он отключает липкие заголовки",
+      "Он объединяет секции в один массив",
+      "Разделители/заголовки секций — первоклассные через renderSectionHeader и данные секции"
+    ],
+    "correctIndex": 3,
+    "explanation": "SectionList нативно моделирует сгруппированные данные с заголовками/подвалами секций и разделителями.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Что меняет stickySectionHeadersEnabled={false} на SectionList?",
+    "options": [
+      "Полностью отключает заголовки секций",
+      "Заголовки секций прокручиваются прочь, а не липнут к верху",
+      "Объединяет все секции",
+      "Сортирует секции по алфавиту"
+    ],
+    "correctIndex": 1,
+    "explanation": "Отключение липких заголовков позволяет им прокручиваться вместе с содержимым, а true закрепляет текущий заголовок секции.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "Спецификация TurboModule объявляет syncNumber(): number. JS вызывает TurboModules.X.syncNumber(). Что возвращается?",
+    "options": [
+      "Promise<number>, разрешающийся позже",
+      "Число синхронно через JSI",
+      "Строка AsyncStorage",
+      "Действие навигации"
+    ],
+    "correctIndex": 1,
+    "explanation": "Синхронный метод TurboModule возвращает значение напрямую через JSI без прыжка через promise.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "TurboModuleRegistry.get('Missing') возвращает null в приложении New Architecture. Вызов метода на нём делает что?",
+    "options": [
+      "Откатывается к AsyncStorage",
+      "Молча возвращает 0",
+      "Выбрасывает, потому что нет экземпляра модуля для вызова",
+      "Переходит домой"
+    ],
+    "correctIndex": 2,
+    "explanation": "Null означает отсутствие зарегистрированного модуля; разыменование его падает, а не молча использует значение по умолчанию.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "eas build --platform android завершается. Какой артефакт вы получаете?",
+    "options": [
+      "Только JS-бандл",
+      "OTA-обновление",
+      "StyleSheet",
+      "Устанавливаемый бинарник Android (AAB/APK по профилю)"
+    ],
+    "correctIndex": 3,
+    "explanation": "EAS Build компилирует и подписывает нативный артефакт Android, готовый к распространению/тестированию.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "app.config.js экспортирует ({extra}) => ({...}) с использованием process.env.API_URL. Зачем?",
+    "options": [
+      "Чтобы изменять размер изображений",
+      "Чтобы безопасно встраивать секреты в JS",
+      "Чтобы вычислять конфигурацию по окружению во время сборки/конфигурации",
+      "Чтобы заменить Metro"
+    ],
+    "correctIndex": 2,
+    "explanation": "Динамическая конфигурация читает переменные окружения, чтобы значения dev/staging/prod различались без правки app.json.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "Constants.expoConfig?.extra?.apiUrl читается в приложении Expo. Откуда берётся extra?",
+    "options": [
+      "Из AsyncStorage",
+      "Из поля extra конфигурации expo",
+      "Из нативного модуля",
+      "Из данных FlatList"
+    ],
+    "correctIndex": 1,
+    "explanation": "expo-constants открывает значения конфигурации вроде extra.apiUrl, определённого в конфигурации приложения.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "networking"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "<Text selectable> длинный абзац, пользователь долго нажимает слово на iOS. Что становится возможно?",
+    "options": [
+      "Приложение осуществляет навигацию",
+      "Абзац удаляется",
+      "Появляются маркеры выделения, чтобы текст можно было скопировать",
+      "Шрифт удваивается"
+    ],
+    "correctIndex": 2,
+    "explanation": "selectable включает нативные возможности выделения/копирования текста на Text.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "TextInput с selectionColor=\"#f00\" на поддерживаемых платформах. Выделенный текст показывает?",
+    "options": [
+      "Всегда синюю подсветку",
+      "Только зелёный курсор",
+      "Очищает выделение",
+      "Подсветку выделения с красным оттенком"
+    ],
+    "correctIndex": 3,
+    "explanation": "selectionColor окрашивает подсветку поверх выбранного текста.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "text"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "Image resizeMethod=\"resize\" против \"scale\" для большого локального PNG на Android. В целом resize?",
+    "options": [
+      "Пере-декодирует под целевой размер, меняя CPU на память/качество иначе, чем scale",
+      "Влияет только на сеть",
+      "Удаляет файл",
+      "Меняет соотношение сторон"
+    ],
+    "correctIndex": 0,
+    "explanation": "resize декодирует/изменяет размер битмапа, а scale рисует масштабированным; режимы различаются компромиссами качества и памяти.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Удалённый Image source={{uri, headers:{Authorization:'Bearer t'}}} возвращает 401 без объекта заголовков. С ним запрос?",
+    "options": [
+      "Отправляет заголовок Authorization и может преуспеть",
+      "Игнорирует заголовки",
+      "Хранит изображение в AsyncStorage",
+      "Вместо этого отправляет форму"
+    ],
+    "correctIndex": 0,
+    "explanation": "Объекты источника uri несут заголовки, поэтому аутентифицированные конечные точки изображений получают токен.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "networking"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "defaultSource — серый пиксель 1x1; удалённое изображение грузится медленно. До завершения загрузки слот показывает?",
+    "options": [
+      "Сбой",
+      "Серый заполнитель",
+      "Финальное изображение с низкой непрозрачностью",
+      "Ничего, компоновка схлопывается"
+    ],
+    "correctIndex": 1,
+    "explanation": "defaultSource заполняет слот до прибытия удалённого источника, избегая пустой дыры.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "borderBottomWidth: StyleSheet.hairlineWidth на телефоне с высокой плотностью. Разделитель равен?",
+    "options": [
+      "Всегда невидим",
+      "Всегда толщиной 3dp",
+      "Самой тонкой чёткой линии, которую дисплей может нарисовать",
+      "Тени"
+    ],
+    "correctIndex": 2,
+    "explanation": "hairlineWidth адаптируется к плотности, рисуя волосяную линию в один пиксель устройства.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "StyleSheet.flatten([styles.a, {opacity: 0.2}, styles.b]), где у b нет opacity. Итоговая opacity?",
+    "options": [
+      "0.2 из инлайн-объекта, поскольку b её не перекрывает",
+      "1",
+      "Выбрасывается ошибка",
+      "opacity из styles.a"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flatten объединяет по порядку, где более поздние определённые свойства побеждают; b опускает opacity, поэтому 0.2 остаётся.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "Стили, созданные внутри render для списка из 1000 строк, пересоздаются при каждом рендере. По сравнению с уровнем модуля это вызывает?",
+    "options": [
+      "Меньше аллокаций",
+      "Автоматическое сохранение",
+      "Больше churn объектов и переобработку стилей при каждом рендере",
+      "Более быструю прокрутку"
+    ],
+    "correctIndex": 2,
+    "explanation": "Пересоздание объектов стилей при каждом рендере постоянно аллоцирует; регистрация на уровне модуля их переиспользует.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Два абсолютных соседа перекрываются; более поздний имеет zIndex 1, ранний — zIndex 5. Какой рисуется сверху?",
+    "options": [
+      "Более поздний всегда побеждает",
+      "Более ранний в JSX всегда побеждает",
+      "Решает hit testing",
+      "Сосед с zIndex 5 рисуется выше"
+    ],
+    "correctIndex": 3,
+    "explanation": "Больший zIndex рисуется выше меньших значений среди перекрывающихся соседей.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "styling-and-flexbox",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Pressable только с иконкой 20x20 без метки и без расширенной области нажатия. Проблема доступности/удобства?",
+    "options": [
+      "Везде совершенно нормально",
+      "Слишком мал для надёжного нажатия, ниже платформенного руководства по целям",
+      "Прокручивает список",
+      "Ломает FlatList"
+    ],
+    "correctIndex": 1,
+    "explanation": "Крошечные цели не соответствуют руководству по касаниям и их трудно точно нажать, особенно пользователям с моторными нарушениями.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "View с importantForAccessibility=\"no-hide-descendants\" оборачивает кнопку. Обход экранным диктором?",
+    "options": [
+      "Кнопка объявляется первой",
+      "Поддерево скрыто от обхода доступности",
+      "Кнопка получает фокус дважды",
+      "Она становится ссылкой"
+    ],
+    "correctIndex": 1,
+    "explanation": "no-hide-descendants исключает вьюху и её потомков из доступности.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Релизная сборка прокручивается на 60 fps, а dev-сборка на том же устройстве дёргается. Наиболее вероятное объяснение?",
+    "options": [
+      "Hermes сломан",
+      "Устройство изменилось",
+      "Предупреждения/оверлеи dev и неминифицированный код добавляют накладные расходы, отсутствующие в релизе",
+      "Релиз отключает изображения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dev-сборки несут диагностику и неоптимизированный JS, поэтому плавность поставляемой версии судите по релизу.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Запуск приложения ускоряется после включения Hermes в релизе. Почему?",
+    "options": [
+      "Hermes предкомпилирует JS в байткод, ускоряя разбор/запуск",
+      "Он удаляет нативные модули",
+      "Он кэширует в AsyncStorage",
+      "Он минимизирует изображения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Байткод убирает время разбора из запуска, улучшая холодный старт в продакшн-сборках.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Конфигурация Metro включает inline requires, и запуск улучшается. Что изменилось?",
+    "options": [
+      "Модули выполняются лениво при первом require, а не все сразу",
+      "Изображения предзагружаются",
+      "Стили уплощаются",
+      "Навигация предрендерится"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ленивое выполнение откладывает инициализацию модулей до действительной необходимости.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Минимизированный продакшн-стек показывает bundle line 1 col 99999. С загруженной исходной картой отладчик показывает?",
+    "options": [
+      "Только hex-дампы",
+      "Ничего полезного",
+      "Исходный файл и строку, где произошло исключение",
+      "Ключи AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Source maps переводят сгенерированные позиции обратно в исходный код для диагностики.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "LogBox.ignoreAllLogs(true) оставлен включённым в разработке. Появляется новое настоящее предупреждение. Вы?",
+    "options": [
+      "Видите его только в релизе",
+      "Оно громко печатается в stderr",
+      "Никогда его не видите, потому что все предупреждения LogBox подавлены",
+      "Оно роняет приложение"
+    ],
+    "correctIndex": 2,
+    "explanation": "Игнорирование всех логов скрывает каждое предупреждение, включая настоящие новые баги.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "400-мс синхронная сортировка выполняется в onPress. Касания ощущаются зависшими, потому что?",
+    "options": [
+      "Поток JS заблокирован, задерживая работу касаний/состояния/рендера",
+      "GPU отключён",
+      "AsyncStorage заблокирован",
+      "Навигация навсегда на паузе"
+    ],
+    "correctIndex": 0,
+    "explanation": "Тяжёлый синхронный JS блокирует поток, обрабатывающий нажатия и рендеры, поэтому ввод ощущается зависшим.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "Инспектор элементов показывает границы строки шире её видимой карточки. Что вы проверяете?",
+    "options": [
+      "Только тайминги сети",
+      "Не делает ли переполнение/отступы область касания/компоновки больше визуальной карточки",
+      "Форматы изображений",
+      "Ключи хранилища"
+    ],
+    "correctIndex": 1,
+    "explanation": "Границы компоновки в инспекторе выявляют несоответствие между областью нажатия/компоновки и нарисованной визуальной частью.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "fetch(url + '?q=' + encodeURIComponent(userQuery)) с userQuery 'a b&c'. Какой запрос отправляется?",
+    "options": [
+      "Сырой 'a b&c', портящий параметры",
+      "Тело POST формы",
+      "Выбрасывает до отправки",
+      "Правильно закодированный, поэтому пробелы и & не ломают запрос"
+    ],
+    "correctIndex": 3,
+    "explanation": "encodeURIComponent экранирует пробелы и амперсанды, сохраняя один параметр запроса целым.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "Очистка в хуке загрузки данных отменяет контроллер при размонтировании. Поздний ответ, прибывающий после этого?",
+    "options": [
+      "Всё равно полностью задаёт состояние",
+      "Уводит навигацией прочь",
+      "Отменяется/игнорируется, поэтому нет setState на размонтированном экране",
+      "Роняет фетчер"
+    ],
+    "correctIndex": 2,
+    "explanation": "Отмена через AbortSignal останавливает летящую работу, а защита предотвращает устаревшие обновления состояния.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "hooks"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "API возвращает 429 во время цикла повторов без задержки. Правильное поведение клиента?",
+    "options": [
+      "Повторять мгновенно бесконечно",
+      "Очистить локальное хранилище",
+      "Отступить с нарастающей задержкой перед повтором",
+      "Сменить экран"
+    ],
+    "correctIndex": 2,
+    "explanation": "Backoff уважает ограничения частоты; долбление эндпойнта на 429 лишь продлевает троттлинг.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Модуль конфигурации экспортирует API_URL из окружения; три экрана его импортируют. Переход staging->prod требует?",
+    "options": [
+      "Правки каждого экрана",
+      "Пересборки нативного кода",
+      "Ничего, он переключается автоматически",
+      "Изменения единственного значения/источника конфигурации"
+    ],
+    "correctIndex": 3,
+    "explanation": "Центральная конфигурация означает одно место изменения на окружение вместо разбросанных литералов.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "Вы храните base64-строку видео на 40 МБ в AsyncStorage, а чтения замедляются. Что пошло не так?",
+    "options": [
+      "Ключи были слишком короткими",
+      "AsyncStorage подходит для маленьких строк, а не крупных медиа-блобов",
+      "JSON.parse запрещён",
+      "Видео нужен был заголовок"
+    ],
+    "correctIndex": 1,
+    "explanation": "Крупные блобы принадлежат файловой системе или медиа-библиотекам; AsyncStorage — для небольших пар ключ-значение.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "После выхода вы делаете removeItem('session'), но оставляете 'prefs'. Чтение prefs после этого?",
+    "options": [
+      "Тоже очищено",
+      "Невозможно узнать",
+      "Всё ещё возвращает сохранённую строку prefs",
+      "Возвращает объект"
+    ],
+    "correctIndex": 2,
+    "explanation": "removeItem удаляет только свой ключ; другие ключи остаются читаемыми.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Сохранённое значение 'not-json{' разбирается при запуске с try/catch и откатом к значениям по умолчанию. Результат?",
+    "options": [
+      "Приложение падает при разборе",
+      "Используются значения по умолчанию вместо сбоя",
+      "Оно чинит строку",
+      "Оно всегда ведёт на логин"
+    ],
+    "correctIndex": 1,
+    "explanation": "Перехват ошибок разбора и откат не дают повреждённым/устаревшим данным блокировать запуск.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "Устройство в RTL (арабская локаль). I18nManager.isRTL равен true, поэтому компоновка строки с flexDirection row?",
+    "options": [
+      "Строки переворачиваются в визуальный порядок справа налево",
+      "Строки становятся вертикальными",
+      "Текст исчезает",
+      "Изображения инвертируются"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTL автоматически переворачивает направление строки; проектирование на flex уважает зеркальную компоновку.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "StatusBar с barStyle=\"light-content\" поверх тёмного фото-заголовка. Результат?",
+    "options": [
+      "Тёмные иконки на тёмном фото",
+      "Светлые иконки состояния читаемы на тёмном заголовке",
+      "Панель полностью скрыта",
+      "Часы меняют цвет"
+    ],
+    "correctIndex": 1,
+    "explanation": "Light-content подходит для тёмных фонов, чтобы системные иконки оставались читаемыми.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Существуют и Widget.native.js, и Widget.js; сборка для Android выбирает?",
+    "options": [
+      "Всегда Widget.js",
+      "Widget.web.js",
+      "Файл .native.js для нативных платформ",
+      "Ни один, возникает ошибка"
+    ],
+    "correctIndex": 2,
+    "explanation": "Нативное разрешение предпочитает .native.js общему файлу для бандлов iOS/Android.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "Существует app/(tabs)/settings.tsx в Expo Router. Его маршрут?",
+    "options": [
+      "/settings",
+      "Маршрут settings.js",
+      "Он не маршрутизируется",
+      "(tabs) буквально в URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сегменты в скобках группируют маршруты, не появляясь в пути URL.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "navigation"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "expo-doctor помечает несоответствие версий пакета после обновления SDK. Следующий шаг?",
+    "options": [
+      "Игнорировать навсегда",
+      "Править node_modules вручную",
+      "Привести пакет к версии SDK (например, через expo install)",
+      "Удалить app.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "Doctor сообщает о расхождении; установка версии, совместимой с SDK, правильно его решает.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "Пользовательский переключающий View имеет onPress, но нет accessibilityRole. VoiceOver объявляет его как?",
+    "options": [
+      "Кнопку автоматически, потому что он нажимаемый",
+      "Только текст, без семантики кнопки",
+      "Ссылку",
+      "Слайдер"
+    ],
+    "correctIndex": 1,
+    "explanation": "Без роли вспомогательные технологии не знают, что это интерактивный элемент управления, подобный кнопке.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Switch получает accessibilityState={{checked:true}}. Экранный диктор передаёт?",
+    "options": [
+      "Состояние checked/on",
+      "Размер шрифта",
+      "Цвет",
+      "Только состояние expanded"
+    ],
+    "correctIndex": 0,
+    "explanation": "Состояние checked объявляется для переключающих элементов управления.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "core-components"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Текст ошибки только красный, без изменения сообщения. Пользователи с дальтонизмом получают?",
+    "options": [
+      "Полный смысл ошибки",
+      "Ничего",
+      "Только вибрацию",
+      "Автоматически больший шрифт"
+    ],
+    "correctIndex": 1,
+    "explanation": "Один лишь цвет не передаёт ошибку; нужна избыточность текста/иконки.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Пользователь задаёт системный масштаб шрифта 1.6; у вашего Text нет maxFontSizeMultiplier, а компоновка плохо переносится. Причина?",
+    "options": [
+      "Баг Hermes",
+      "Повреждение AsyncStorage",
+      "Текст увеличился в масштабе, переполнив фиксированные контейнеры",
+      "Состояние навигации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Неограниченное масштабирование увеличивает текст по замыслу; гибкие компоновки должны его выдерживать.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "Ширина родителя 200, ширина потомка '50%'. Ширина потомка в компоновке равна?",
+    "options": [
+      "50",
+      "200",
+      "100 — половина родителя",
+      "Не задана"
+    ],
+    "correctIndex": 2,
+    "explanation": "Проценты разрешаются относительно размера родителя, поэтому 50% от 200 равно 100.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "Строка с переносом: alignContent 'space-between' при лишнем поперечном месте. Что раздвигается?",
+    "options": [
+      "Только элементы внутри каждой строки",
+      "Сами перенесённые строки",
+      "Только колонки",
+      "Индикаторы прокрутки"
+    ],
+    "correctIndex": 1,
+    "explanation": "alignContent распределяет строки вдоль поперечной оси, когда перенос оставляет свободное место.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "Дочерние элементы строки переполняются; у одного flexShrink 1, у остальных 0 (значение RN по умолчанию). Что происходит?",
+    "options": [
+      "Все сжимаются одинаково",
+      "Сжимаемый потомок сжимается, а остальные сохраняют размер",
+      "Строка переносится",
+      "Потомки исчезают"
+    ],
+    "correctIndex": 1,
+    "explanation": "Только элементы со сжатием отдают место под давлением переполнения.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "Потомок с minHeight 60 сжат flex-соседями. Его высота остаётся минимум?",
+    "options": [
+      "0",
+      "60",
+      "Высоте соседа",
+      "100"
+    ],
+    "correctIndex": 1,
+    "explanation": "minHeight задаёт пол высоты независимо от давления сжатия.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "Данные SectionList содержат секции A (2 элемента) и B (1). renderSectionHeader для B показывается когда?",
+    "options": [
+      "Всегда вверху",
+      "Никогда",
+      "Когда прокрутка достигает расположения секции B (липко, если включено)",
+      "Только на Android"
+    ],
+    "correctIndex": 2,
+    "explanation": "Заголовки секций рендерятся на границе своей секции и липнут, пока эта секция прокручивается.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "stickySectionHeadersEnabled={false} на SectionList: прокрутка за заголовок секции A делает что?",
+    "options": [
+      "Заголовок липнет навсегда",
+      "Заголовок прокручивается прочь вместе с содержимым",
+      "Следующая секция объединяется",
+      "Список перестаёт прокручиваться"
+    ],
+    "correctIndex": 1,
+    "explanation": "Не-липкие заголовки уходят вместе со списком вместо закрепления.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Спецификация Fabric добавляет новое событийное свойство onCopy. Что codegen перегенерирует для JS/натива?",
+    "options": [
+      "Только иконки приложения",
+      "Типизированную проводку prop/событий между JS и нативной вьюхой",
+      "Маршруты навигации",
+      "Миграции хранилища"
+    ],
+    "correctIndex": 1,
+    "explanation": "Codegen обновляет сгенерированные интерфейсы, чтобы новое событие безопасно проходило между слоями.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Вызов JS метода TurboModule возвращается до завершения нативной работы (async-спецификация). Вызывающий использует?",
+    "options": [
+      "Немедленное возвращаемое значение",
+      "await от возвращённого promise",
+      "Аргумент колбэка никогда",
+      "Опрос AsyncStorage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Async-методы TurboModule возвращают promise, разрешающиеся результатом натива.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "networking"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "KeyBoardAvoidingView с behavior=\"padding\" на iOS с открытой клавиатурой. Содержимое делает что?",
+    "options": [
+      "Вспыхивает зум",
+      "Добавляет нижний отступ, равный высоте клавиатуры, чтобы поля оставались видимыми",
+      "Уходит назад навигацией",
+      "Навсегда скрывает панель вкладок"
+    ],
+    "correctIndex": 1,
+    "explanation": "Поведение padding поднимает содержимое на высоту клавиатуры, сохраняя сфокусированные поля видимыми.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Modal с animationType=\"slide\": visible меняется на true. Что анимируется?",
+    "options": [
+      "Только лежащий под ним список",
+      "Ничего, модальные окна никогда не анимируются",
+      "Модальное окно въезжает поверх приложения",
+      "Записи в AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "animationType управляет тем, как модальное окно входит/выходит; slide двигает его вертикально.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "animations"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "SectionList с onEndReachedThreshold={0} срабатывает слишком поздно, чтобы предзагружать при медленных сетях. Поднятие его до 0.5?",
+    "options": [
+      "Отключает пагинацию",
+      "Срабатывает, когда до конца осталась половина вьюпорта, раньше",
+      "Очищает секции",
+      "Сортирует секции"
+    ],
+    "correctIndex": 1,
+    "explanation": "Порог — в единицах длины вьюпорта от конца; большие значения раньше запускают загрузку.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "networking"
     ]
   }
 ];
