@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'react-native-test-game-question-mode',
   questionTopics: 'react-native-test-game-question-topics',
   gameMode: 'react-native-test-game-game-mode',
+  timer: 'react-native-test-game-timer',
 };
 
 export function readStoredValue(key) {
