@@ -8615,5 +8615,7137 @@ export const questions = [
       "lists-and-scrolling",
       "networking"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "When does a View's onLayout callback fire?",
+    "options": [
+      "After layout is measured and positioned, including size or position changes",
+      "Only once, when the component mounts",
+      "Before every JavaScript render, synchronously",
+      "Only when a child is tapped"
+    ],
+    "correctIndex": 0,
+    "explanation": "onLayout is a layout notification from the native side, so it reports final measuredX, measuredY, width and height after positioning rather than predicting them during render.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "What is testID on a View intended for?",
+    "options": [
+      "As a stable identifier for automated UI tests",
+      "As the screen-reader label",
+      "As a CSS class for styling library",
+      "As the native view tag used for layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "testID is a test-only hook so automation can find the element reliably; it is not announced by assistive technology, unlike accessibilityLabel.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "What does nativeID do on a React Native View?",
+    "options": [
+      "It sets the id used by native accessibility traversal and platform view lookup",
+      "It replaces keyExtractor for lists",
+      "It stores the component in AsyncStorage",
+      "It makes the View focusable by keyboard"
+    ],
+    "correctIndex": 0,
+    "explanation": "nativeID is propagated to the underlying native view, which platforms and automation can use to identify that specific native instance.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Why does setting color or fontSize in a View's style not restyle nested Text?",
+    "options": [
+      "Text color and fontSize must be set on Text itself; View is not a text container for style inheritance",
+      "View styles are rejected at runtime",
+      "The values are rounded by the layout engine",
+      "Only StyleSheet.create can set text properties"
+    ],
+    "correctIndex": 0,
+    "explanation": "Text styling belongs to Text elements. A View lays out children on the web-like box tree but does not pass font or color down to Text the way inherited CSS text styles would.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "text"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "What is the default overflow behaviour of a View in React Native?",
+    "options": [
+      "Children are clipped to the parent bounds automatically",
+      "'scroll' so content can be scrolled inside",
+      "Overflow is removed from layout entirely",
+      "Children may overflow visibly unless overflow is set to 'hidden'"
+    ],
+    "correctIndex": 3,
+    "explanation": "RN Views default to visible overflow; clipping only happens when a parent sets overflow: 'hidden', which is why badges and shadows can spill outside their parent.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "An empty View has no size style, no flex, and no children. What is its laid-out size?",
+    "options": [
+      "It expands to fill its parent",
+      "It defaults to 44 by 44 points",
+      "It collapses to zero height and width in the column flow",
+      "It takes the size of its nearest Text sibling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without content, flex, or explicit dimensions there is nothing to size the box, so Yoga lays it out with zero width and height.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "How does display: 'none' on a View differ from opacity: 0?",
+    "options": [
+      "opacity removes layout space; display keeps it",
+      "Both remove the element and its children from the tree",
+      "display removes layout space; opacity keeps the space but hides painting",
+      "display only works on Text, opacity only on View"
+    ],
+    "correctIndex": 2,
+    "explanation": "display: 'none' takes the box out of layout so siblings move up, while opacity leaves geometry untouched and merely makes the rendered pixels transparent.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Is overflow: 'scroll' a valid overflow value for a plain View?",
+    "options": [
+      "Yes, it makes the View scrollable like ScrollView",
+      "Yes, on Android only",
+      "No, RN View overflow accepts 'visible' and 'hidden'; scrolling needs a ScrollView",
+      "No, overflow itself is unsupported on View"
+    ],
+    "correctIndex": 2,
+    "explanation": "View overflow is only visible or hidden for clipping; scrollable behaviour is provided by ScrollView or a list, not by an overflow mode.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "What does pointerEvents='box-only' do on a container View?",
+    "options": [
+      "Neither the view nor its children receive touches",
+      "Children receive touches but the view itself does not",
+      "The view itself can receive touches but its children cannot",
+      "Touches pass through to elements below the whole subtree"
+    ],
+    "correctIndex": 2,
+    "explanation": "box-only inverts box-none: the container participates in the responder system while its subtree is skipped, useful for a tappable backdrop that blocks its content.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Why can two overlapping sibling Views not rely on DOM-like stacking contexts in React Native?",
+    "options": [
+      "Views have no paint order at all",
+      "The later sibling is always behind the earlier one",
+      "Only native modules can overlap Views",
+      "Paint order follows sibling order and zIndex, not CSS stacking-context rules with transforms creating layers"
+    ],
+    "correctIndex": 3,
+    "explanation": "RN paints in tree order adjusted by zIndex/elevation without the full CSS stacking-context model, so overlapping badges must be ordered deliberately rather than assumed.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Why does textAlign: 'center' on Text appear to do nothing in a narrow auto-width Text?",
+    "options": [
+      "Alignment acts within the Text box, so the box must be given width or flex alignment to centre within",
+      "Text alignment is unsupported in RN",
+      "center only works with numberOfLines={1}",
+      "The parent View must be a ScrollView"
+    ],
+    "correctIndex": 0,
+    "explanation": "textAlign positions glyphs inside the laid-out Text box; if the box hugs the text there is no slack to align, so width, alignSelf: 'stretch', or parent centring is needed first.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "What does textAlign: 'justify' do to multi-line Text in React Native?",
+    "options": [
+      "It stretches lines except the last so both edges align",
+      "It justifies every line including the last",
+      "It right-aligns all lines like RTL text",
+      "It is silently treated as 'left'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Justified text distributes inter-word space so lines align on both sides, leaving the final line left-aligned as in normal typesetting.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "What does suppressHighlighting={true} on selectable iOS Text control?",
+    "options": [
+      "Whether the text can be copied",
+      "The grey selection highlight shown while selecting",
+      "Whether links inside the text are tappable",
+      "Text truncation when lines overflow"
+    ],
+    "correctIndex": 1,
+    "explanation": "On iOS, suppressHighlighting hides the default highlight background during selection long-press, while selectable still permits copying.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "Can a nested Text span handle its own tap with an onPress prop?",
+    "options": [
+      "No, only Pressable can respond to taps",
+      "Only if the outer Text is also Pressable",
+      "Yes, Text supports onPress for spans such as inline links",
+      "Only on Android"
+    ],
+    "correctIndex": 2,
+    "explanation": "Text itself is pressable, so a nested span can act as an inline link with its own onPress without wrapping the whole sentence in a button.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Why can a small lineHeight clip descenders or make multi-size nested Text overlap?",
+    "options": [
+      "lineHeight multiplies fontSize by PixelRatio",
+      "Nested Text ignores lineHeight entirely",
+      "Lines are laid out in boxes of lineHeight, so tight values crop glyphs that exceed the box",
+      "lineHeight only applies to the first line"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each line box is lineHeight tall; when that is smaller than the glyphs (especially a larger nested span), ascenders and descenders overflow or collide.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "What does letterSpacing add to a Text style?",
+    "options": [
+      "Space between lines",
+      "Extra tracking between characters, widening the text",
+      "Space before the first character only on web",
+      "Kerning pairs defined by the font"
+    ],
+    "correctIndex": 1,
+    "explanation": "letterSpacing inserts uniform tracking after glyphs, which widens the measured text and can push it to wrap earlier.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "What is fontVariant used for on React Native Text?",
+    "options": [
+      "Choosing a fallback font family list",
+      "Enabling OpenType features such as tabular numbers",
+      "Switching between bold and italic synthesis",
+      "Setting the font scale multiplier"
+    ],
+    "correctIndex": 1,
+    "explanation": "fontVariant selects OpenType numeric and stylistic features (for example tabular-nums) that the underlying font must actually provide.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "What does dataDetectorType='link' on iOS Text enable?",
+    "options": [
+      "Loading data URIs as images",
+      "Spell-checking of the text content",
+      "Automatic detection that makes URLs and phone numbers tappable in the text",
+      "VoiceOver rotor actions for links"
+    ],
+    "correctIndex": 2,
+    "explanation": "iOS data detectors scan plain Text for links, phone numbers and similar patterns and make them interactive without explicit nested spans.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "How does a nested Text span with a different fontSize affect the parent line's height?",
+    "options": [
+      "The largest span contributes to the line box, so mixed sizes raise or stretch the line",
+      "The parent height is fixed by the outer fontSize only",
+      "Nested fontSize is ignored during layout",
+      "Each span gets its own separate line automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inline layout uses the tallest glyphs on the line for its box height, which is why a big nested word makes the whole line taller.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Why should long user-facing strings avoid relying on automatic text truncation without numberOfLines?",
+    "options": [
+      "Truncation always happens after two lines by default",
+      "Grow is limited by the parent regardless of content",
+      "Text never truncates without numberOfLines, so layouts can grow unbounded",
+      "iOS and Android truncate identically by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without numberOfLines the Text simply wraps and grows, so a long title can push siblings off screen instead of ellipsising.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "How does Metro choose between logo.png, logo@2x.png and logo@3x.png for a require?",
+    "options": [
+      "It always picks the first file alphabetically",
+      "The developer must branch with Platform.OS",
+      "It picks the asset scale closest to the device PixelRatio",
+      "It merges all three into one bitmap"
+    ],
+    "correctIndex": 2,
+    "explanation": "Metro resolves @2x/@3x variants by device scale so a 3x phone gets the sharper asset without code changes.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "What do onLoadStart, onLoad and onError on Image report?",
+    "options": [
+      "Frame rate of an animated image",
+      "Scroll position of a parent list",
+      "Decoding progress of every bundled asset",
+      "The lifecycle of loading a particular source"
+    ],
+    "correctIndex": 3,
+    "explanation": "These callbacks bracket one source load: start begins it, load signals success with dimensions, and error signals failure for that source.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "debugging"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "When does onLoadEnd fire on Image?",
+    "options": [
+      "Only after a successful load",
+      "When the image is removed from the tree",
+      "When loading finishes whether it succeeded or failed",
+      "Before onLoadStart"
+    ],
+    "correctIndex": 2,
+    "explanation": "onLoadEnd is the symmetric completion signal, so spinners tied to start should be cleared there to cover both success and error paths.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "What does resizeMode='repeat' do that 'cover' and 'contain' do not?",
+    "options": [
+      "It tiles the image at its natural size to fill the box",
+      "It stretches the image non-uniformly",
+      "It crops the centre of the image",
+      "It mirrors the image horizontally"
+    ],
+    "correctIndex": 0,
+    "explanation": "repeat tiles the bitmap at intrinsic size across the bounds, which suits patterns but produces seams for photos.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Why do remote Images usually need explicit width and height in style?",
+    "options": [
+      "Style dimensions are required by TypeScript for uri sources",
+      "Headers can only be sent when size is fixed",
+      "Without them the image is treated as a GIF",
+      "Remote images have no intrinsic size until downloaded and decoded"
+    ],
+    "correctIndex": 3,
+    "explanation": "The layout engine cannot know a remote bitmap's aspect before it loads, so explicit dimensions reserve space and prevent jumps when it arrives.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "What does the priority prop on Image influence (where supported)?",
+    "options": [
+      "How eagerly the image is fetched/decoded relative to others",
+      "Z-order among overlapping images",
+      "Which resizeMode is applied",
+      "The cache eviction order"
+    ],
+    "correctIndex": 0,
+    "explanation": "priority hints that a hero image should load early while low-priority thumbnails defer, reducing contention on slow networks.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "An Image is purely decorative beside a labelled button. What is good practice?",
+    "options": [
+      "Give it the same label as the button",
+      "Set resizeMode='contain' as an accessibility fix",
+      "Wrap it in a Pressable with no label",
+      "Hide it from accessibility with accessibilityElementsHidden/importantForAccessibility as appropriate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decorative images should not add noise to screen-reader traversal; hiding them (platform-appropriately) while the control keeps its label avoids duplicate announcements.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "What happens if source is changed from one uri to another on a mounted Image?",
+    "options": [
+      "The old bitmap stays until the component remounts",
+      "It throws because source is immutable",
+      "Only the headers of the new source are applied",
+      "The new source starts loading and replaces the displayed image when ready"
+    ],
+    "correctIndex": 3,
+    "explanation": "Image reacts to source prop changes by loading the new uri and swapping the rendered bitmap once available.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "Why can supplying width and height inside a remote source object help layout?",
+    "options": [
+      "It avoids needing any style at all",
+      "It forces the server to return that size",
+      "It advertises aspect ratio before bytes arrive so space can be reserved",
+      "It disables caching for that image"
+    ],
+    "correctIndex": 2,
+    "explanation": "Known intrinsic dimensions let layout reserve the correct aspect box immediately, reducing scroll jumps when the bytes arrive (though style sizing still wins for display).",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "What is onProgress on Image used for on platforms that support it?",
+    "options": [
+      "Reporting animation progress of GIFs",
+      "Reporting bytes downloaded while a remote image loads",
+      "Reporting list scroll progress",
+      "Reporting upload progress for POSTed images"
+    ],
+    "correctIndex": 1,
+    "explanation": "onProgress streams partial download events for large remote images so a determinate indicator can be shown; support varies by platform, so it cannot be the only feedback.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "What does flexBasis set on a flex child?",
+    "options": [
+      "Its cross-axis size",
+      "Its main-axis base size before grow/shrink distribution",
+      "Its margin from the parent edge",
+      "Its minimum size that can never shrink"
+    ],
+    "correctIndex": 1,
+    "explanation": "flexBasis is the starting main-axis size that flexGrow and flexShrink then adjust; it replaces auto/content sizing when set.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "What does the flex shorthand flex: 1 expand to in React Native (Yoga)?",
+    "options": [
+      "flexGrow: 1, flexShrink: 0, flexBasis: auto",
+      "flexGrow: 1, flexShrink: 1, flexBasis: 0",
+      "flexGrow: 0, flexShrink: 1, flexBasis: auto",
+      "Only flexGrow: 1 with no shrink behaviour"
+    ],
+    "correctIndex": 1,
+    "explanation": "flex: 1 means grow into free space and shrink when overfull starting from basis 0, which is why equal flex:1 siblings split space evenly.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "What does the order style change on flex children?",
+    "options": [
+      "Paint/accessibility order and visual order both legally reorder everywhere",
+      "Visual placement order along the axis, without changing tree order",
+      "Which child receives focus first for screen readers",
+      "The zIndex of the child"
+    ],
+    "correctIndex": 1,
+    "explanation": "order reorders boxes visually for layout, but the component tree order (and thus typical accessibility traversal) is unchanged, so it must not be used to fix reading order.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "What is the default alignItems behaviour for a flex child with no cross-axis size?",
+    "options": [
+      "'flex-start' so it keeps intrinsic size",
+      "'center' in every container",
+      "'stretch' so it fills the container cross axis",
+      "'baseline' by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yoga defaults alignItems to stretch; a child without an explicit cross size is stretched, while an explicit size opts out of stretching.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "How does alignSelf: 'auto' differ from other alignSelf values?",
+    "options": [
+      "It defers to the parent's alignItems value",
+      "It centers the child",
+      "It stretches regardless of parent settings",
+      "It removes the child from flow"
+    ],
+    "correctIndex": 0,
+    "explanation": "auto means inherit the container's alignItems for that child; explicit values override it for that one item only.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Why is margin: 'auto' not a reliable centring technique in React Native?",
+    "options": [
+      "Margins cannot be negative",
+      "Auto margins only work inside ScrollView",
+      "Yoga does not distribute auto margins like CSS web layout for centring",
+      "They require StyleSheet.create"
+    ],
+    "correctIndex": 2,
+    "explanation": "Free-space distribution is done with justifyContent/alignItems and flex in RN; auto margins do not provide the web CSS centring behaviour developers may expect.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "What do rowGap and columnGap add beyond the gap shorthand?",
+    "options": [
+      "Gaps only between wrapped lines, not within a line",
+      "Padding inside each child",
+      "Independent spacing for the row and column axes in wrapped layouts",
+      "Absolute positioning offsets"
+    ],
+    "correctIndex": 2,
+    "explanation": "gap sets both axes at once; rowGap/columnGap tune line spacing and item spacing separately, which matters in wrapped grids.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "How is an absolutely-positioned flex child placed when top/left are omitted?",
+    "options": [
+      "At the parent's top-left corner always",
+      "At its static position as dictated by justifyContent/alignItems alignment",
+      "Centered in the parent automatically",
+      "It cannot be placed without offsets and collapses"
+    ],
+    "correctIndex": 1,
+    "explanation": "Absolute children participate in alignment via their static position, so alignItems/justifyContent can position a badge without explicit offsets.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "When a relatively-positioned child sets top: 10, what happens to siblings in flow?",
+    "options": [
+      "The child is painted 10 lower but layout positions of siblings are unchanged",
+      "Siblings shift down 10 as well",
+      "The parent grows by 10",
+      "The child leaves flow like absolute"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relative offsets move only the painted box; Yoga reserves the original flow space, so neighbours do not reflow.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "What does alignItems: 'baseline' align in a row of Text children?",
+    "options": [
+      "Bottom edges of the boxes",
+      "Their text baselines so glyphs line up typographically",
+      "The centres of the boxes",
+      "Top edges regardless of font size"
+    ],
+    "correctIndex": 1,
+    "explanation": "Baseline alignment lines up the invisible text baseline across differently sized fonts, which box-edge alignment cannot achieve.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "text"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "What does StyleSheet.create return for each named style in development builds?",
+    "options": [
+      "A plain object you may freely mutate",
+      "A CSS class name string",
+      "A native View instance",
+      "A registered style reference validated against known properties"
+    ],
+    "correctIndex": 3,
+    "explanation": "create validates keys in development and registers the style so the renderer can resolve a stable reference instead of re-sending object contents every render.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "debugging"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Why is mutating a StyleSheet.create result object (styles.card.opacity = 1) unreliable?",
+    "options": [
+      "Registered styles are frozen/resolved by reference, so mutation may not be picked up or warned about",
+      "Opacity cannot be set after creation by platform rule",
+      "Mutation only works in TypeScript",
+      "It requires a new NavigationContainer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Once registered, the renderer resolves the original definition; editing the JS object afterwards does not reliably update the registered style, so create a new style or use an array override.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "What happens to unknown style property names passed to StyleSheet.create in development?",
+    "options": [
+      "They are silently forwarded to native",
+      "They become accessibility props",
+      "They warn/error because create validates against supported properties",
+      "They are converted to percentages"
+    ],
+    "correctIndex": 2,
+    "explanation": "Development validation catches typos like margnTop early; in production unknown keys are much less visible, which is why create at module scope is safer than ad-hoc objects.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "debugging"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "How does StyleSheet.flatten treat nested arrays and falsey entries?",
+    "options": [
+      "It keeps only the first entry",
+      "It recursively flattens arrays, ignores false/undefined/null, later properties win",
+      "It throws on falsey entries",
+      "It concatenates values for numeric properties"
+    ],
+    "correctIndex": 1,
+    "explanation": "flatten is the tool that resolves style arrays (including conditional false entries) into one object, with later entries overriding earlier ones.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Why prefer a shared styles object for many identical list rows over building equivalent inline objects?",
+    "options": [
+      "Inline styles cannot be used in lists",
+      "Shared registered references stay identical across renders, helping memoised rows skip work",
+      "Inline objects are illegal in FlatList renderItem",
+      "Shared styles automatically add keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stable style references preserve referential equality so React.memo rows are not invalidated by a freshly allocated style object on every render.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "What is the semantic difference between elevation on Android and shadow props on iOS?",
+    "options": [
+      "They are aliases set by StyleSheet.create",
+      "elevation works on iOS, shadows on Android",
+      "Both are ignored in the New Architecture",
+      "elevation drives Android shadow/height ordering; iOS uses shadowColor/Offset/Opacity/Radius"
+    ],
+    "correctIndex": 3,
+    "explanation": "Android has no iOS shadow model, so elevation synthesizes a shadow and influences overlap order; iOS needs the four shadow props and ignores elevation.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Why can spreading a StyleSheet object into an inline style ({...styles.card}) defeat its benefits?",
+    "options": [
+      "Spread is unsupported in style props",
+      "It converts colors to percentages",
+      "It de-registers the style into a new plain object each render, losing stable identity and validation",
+      "It forces a re-render of the whole app"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spreading copies values into a fresh object every render, giving up registration and referential stability that memoised descendants rely on.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "What does StyleSheet.absoluteFillObject provide?",
+    "options": [
+      "A style that fills the screen width only",
+      "A style pinning a child to all parent edges (position absolute with 0 offsets)",
+      "A registered style named absoluteFill",
+      "Flex: 1 shorthand"
+    ],
+    "correctIndex": 1,
+    "explanation": "absoluteFillObject is the plain-object form of absoluteFill for composing into arrays, useful for overlays that must cover their parent.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Why keep dynamic colour overrides as a trailing array entry instead of editing the base style?",
+    "options": [
+      "Base styles cannot be shared",
+      "Editing base would mutate every row",
+      "Later array entries win, so {[styles.base, {color}]} layers a per-instance override on a stable base",
+      "Trailing objects are processed natively only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Array resolution order makes the dynamic trailing object override only color while the registered base stays shared and stable across rows.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "What does StyleSheet.hairlineWidth resolve to and why use it for dividers?",
+    "options": [
+      "Exactly 1dp on every device",
+      "The width of the thinnest font stroke",
+      "The thinnest line the device can draw, avoiding blurry 1px dividers on high-density screens",
+      "A width that scales with font size"
+    ],
+    "correctIndex": 2,
+    "explanation": "hairlineWidth adapts to PixelRatio so a separator stays crisp instead of rendering as a faded or doubled line on retina-class displays.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "What does windowSize control on FlatList?",
+    "options": [
+      "How many viewports of items are kept rendered around the visible area",
+      "The phone window size in dp",
+      "The scroll speed during momentum",
+      "The number of columns in a grid"
+    ],
+    "correctIndex": 0,
+    "explanation": "windowSize (in viewport lengths) bounds the rendered window so far-off rows are unmounted, trading a small blank risk during fast flings for bounded memory.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "What does maxToRenderPerBatch limit on FlatList?",
+    "options": [
+      "Items rendered in each incremental batch after the initial render",
+      "Items fetched per network request",
+      "Columns per row in numColumns mode",
+      "Distance the list can scroll per gesture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Capping per-batch renders spreads mounting work across frames so an initial large list does not block the JS thread in one pass.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Why does getItemLayout need a fixed row height to be correct?",
+    "options": [
+      "It is only a hint and any height works",
+      "FlatList uses it to compute offsets without measuring, so wrong heights misplace scroll targets",
+      "It sets the row height itself",
+      "It applies only to SectionList"
+    ],
+    "correctIndex": 1,
+    "explanation": "With getItemLayout the list can scrollToIndex instantly and size its content without measuring cells; inaccurate lengths corrupt that arithmetic.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "What does numColumns={3} on FlatList change about layout and keys?",
+    "options": [
+      "It renders three lists side by side",
+      "It disables virtualisation",
+      "It requires SectionList data",
+      "It creates a grid by wrapping items into rows of three, still needing unique keys per item"
+    ],
+    "correctIndex": 3,
+    "explanation": "numColumns lays items into a grid through the same virtualised renderer; row wrapping is handled internally while keyExtractor still identifies items.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "What does ListEmptyComponent render and when?",
+    "options": [
+      "While data is loading from the network",
+      "After the last item as a footer",
+      "Only when onEndReached fires",
+      "When data has length zero, replacing the item area"
+    ],
+    "correctIndex": 3,
+    "explanation": "ListEmptyComponent is the zero-data placeholder (message plus CTA), distinct from header/footer slots that render once around content.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Why must onEndReached handlers guard against concurrent fetches?",
+    "options": [
+      "FlatList fires it once per app session",
+      "It only fires on momentum end",
+      "Guarding is only for SectionList",
+      "It can fire repeatedly while content is within threshold during a fetch, causing duplicate page requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "Threshold-based firing is not edge-triggered per page, so an in-flight flag (or checking hasNextPage) is required to avoid fetching the same page twice.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "networking"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "What does scrollToIndex require when getItemLayout is not supplied?",
+    "options": [
+      "Nothing, it always works instantly",
+      "The list must be inverted",
+      "A SectionList instead",
+      "FlatList must already have rendered/measured up to that index or it fails and asks via onScrollToIndexFailed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without known offsets the list cannot jump to an unrendered index; the failure callback lets the app retry after rendering, or getItemLayout removes the problem.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "What does horizontal={true} change on FlatList beyond direction?",
+    "options": [
+      "It swaps the scroll axis and inverts item layout expectations",
+      "It disables windowSize",
+      "It makes it a SectionList",
+      "It removes the need for keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "Horizontal mode scrolls sideways and lays items in a row, so widths and getItemLayout lengths refer to the horizontal axis.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Why is CellComponent rarely needed on FlatList?",
+    "options": [
+      "It is deprecated entirely",
+      "It replaces data prop",
+      "It lets you wrap each cell (e.g. for measurement or gestures), but key/layout logic usually belongs in renderItem rows",
+      "It only works on web"
+    ],
+    "correctIndex": 2,
+    "explanation": "CellComponent customises the virtualised cell wrapper; most row behaviour is simpler inside renderItem, so CellComponent is reserved for measurement or per-cell native needs.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "What does legacyInvertedDefault do in newer FlatList versions (where present)?",
+    "options": [
+      "It enables inverted rendering by default for chat-style lists",
+      "It sorts data descending automatically",
+      "It changes the historic default of inverted, so check version defaults before assuming chat orientation",
+      "It disables maintainVisibleContentPosition"
+    ],
+    "correctIndex": 2,
+    "explanation": "The prop exists because inverted's historic default changed across versions; relying on chat flipping without checking the default produces upside-down lists.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "What distinguishes navigate from push in a stack navigator?",
+    "options": [
+      "push pops back to an existing screen",
+      "navigate goes to an existing screen in the stack if present (merging params) or pushes it; push always adds a new instance",
+      "navigate is only for tabs",
+      "push is only for modals"
+    ],
+    "correctIndex": 1,
+    "explanation": "navigate deduplicates by screen name and merges params into the existing route, while push deliberately stacks another copy (e.g. detail-to-detail).",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Why must navigation state live inside NavigationContainer rather than in a component useState?",
+    "options": [
+      "Container owns linking, deep-link handling and state restoration integration for all navigators inside it",
+      "useState cannot hold screens",
+      "It improves FlatList performance",
+      "It is required only for TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "The container is the single integration point for linking config, persisted state and theme; duplicating that logic in screens breaks deep links and restoration.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "What does a linking configuration map in React Navigation?",
+    "options": [
+      "URL paths to navigation state/screen names for deep links",
+      "StyleSheet names to routes",
+      "API endpoints to fetch calls",
+      "Tab icons to labels"
+    ],
+    "correctIndex": 0,
+    "explanation": "Linking config translates incoming URLs (and generated paths) to screens and params, enabling external links and notifications to open the right route.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "What does route.key uniquely identify about a screen instance?",
+    "options": [
+      "That particular mounted route instance, even among duplicates of the same screen",
+      "Its screen name",
+      "Its tab index",
+      "Its deep-link prefix"
+    ],
+    "correctIndex": 0,
+    "explanation": "Two stacked copies of Details share a name but have different keys, which is the correct identity for per-instance state and focus effects.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Why prefer params for small serializable screen arguments over passing whole objects non-serializably?",
+    "options": [
+      "Params are stored in AsyncStorage automatically",
+      "Objects cannot be passed at all",
+      "Navigation state should remain serializable for persistence, restoration and deep linking",
+      "Params are encrypted"
+    ],
+    "correctIndex": 2,
+    "explanation": "Serializable params survive state rehydration and can be encoded into deep links; functions or class instances in params break restoration.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "storage"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "What does a tab navigator preserve when switching tabs by default (mobile tabs)?",
+    "options": [
+      "Nothing, screens unmount and lose scroll/state",
+      "Only the first tab keeps state",
+      "Mounted screens keep state/scroll while the active tab changes",
+      "It resets the stack of every tab"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tab screens stay mounted (lazyMounting aside) so switching back restores scroll and local state, unlike a stack pop which unmounts the screen.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "What is the role of a root (parent) navigator in a large React Navigation app?",
+    "options": [
+      "It renders all screens itself without children",
+      "It replaces NavigationContainer",
+      "It stores data in AsyncStorage",
+      "It composes feature stacks/tabs and gates flows such as auth vs app"
+    ],
+    "correctIndex": 3,
+    "explanation": "A root navigator conditionally mounts the auth stack or the main app by state, keeping feature navigators nested and independently structured.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Why does navigation.setParams merge instead of replace route params?",
+    "options": [
+      "To avoid re-renders",
+      "Because params are immutable",
+      "Only web supports merging",
+      "So a screen can update one param (current filter) without resending and losing others"
+    ],
+    "correctIndex": 3,
+    "explanation": "Merging lets a screen patch its own params incrementally; replacing would force every writer to know the full param set.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "What does detachInactiveScreens do in a native stack on Android?",
+    "options": [
+      "Uninstalls inactive screens",
+      "Detaches inactive native screens from the window to save memory while preserving navigation state",
+      "Removes them from the stack history",
+      "Only applies to iOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Detaching frees native view resources for covered screens without destroying JS navigation state, reducing memory pressure on low-end Android devices.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "performance",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Why should screen options that depend on route params be set via navigation.setOptions inside the screen?",
+    "options": [
+      "Static options cannot be used at all",
+      "Per-route values like a dynamic title are only known from params/state inside the screen",
+      "Header config must live in AsyncStorage",
+      "It avoids NavigationContainer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Static navigator options cannot see a specific route's params, so screens use setOptions (often in layout effect) for titles derived from their own data.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "What is a controlled props contract in a React Native leaf component?",
+    "options": [
+      "The child owns state and ignores props",
+      "Parent owns the value, child renders it and reports changes via callbacks",
+      "Props are read once at mount only",
+      "Context replaces callbacks entirely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Controlled means the parent is the source of truth: the child displays props.value and calls back on change, so two sources never diverge.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "When is copying a prop into state legitimate rather than an anti-pattern?",
+    "options": [
+      "Whenever the prop might change later",
+      "Never, copies are always wrong",
+      "When the copy is an editable draft seeded once by design (and reset on identity change)",
+      "Only for numbers, not objects"
+    ],
+    "correctIndex": 2,
+    "explanation": "Local draft state seeded from props is fine if the component intentionally lets the user edit a copy and defines when it re-seeds (key change or explicit reset).",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Why should list state be updated immutably (new arrays/objects) instead of mutating?",
+    "options": [
+      "Mutation is slower on Hermes specifically",
+      "Change detection and memoisation rely on new references; mutation hides changes from React",
+      "RN forbids push/splice at runtime",
+      "Immutable updates are thread-safe only"
+    ],
+    "correctIndex": 1,
+    "explanation": "React compares references, so mutating in place yields the same reference and memoised children/state bail-outs skip the update.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "What does rendering children as props patterns (e.g. renderItem-style callbacks) move?",
+    "options": [
+      "State into AsyncStorage",
+      "Layout/render decisions up to the parent while data/state stay where they belong",
+      "Navigation into props",
+      "Styles into native code"
+    ],
+    "correctIndex": 1,
+    "explanation": "Render callbacks let the defining component control presentation without owning the child's data, separating who renders from who holds state.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Why is derived state (recomputing counts from lists) preferred over storing both list and count in state?",
+    "options": [
+      "Counts cannot be stored",
+      "Derived state is cached in AsyncStorage",
+      "It avoids lift-state-up",
+      "Derived values cannot drift out of sync with their source when computed during render"
+    ],
+    "correctIndex": 3,
+    "explanation": "Computing during render from props/state guarantees the count always matches the list; a stored copy needs manual syncing at every mutation site.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "What does a key change on a component guarantee in React?",
+    "options": [
+      "It re-renders with new props but keeps local state",
+      "It only changes animation",
+      "It remounts the component, resetting local state to initial values",
+      "It moves state to the parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "A different key is a different identity, so React unmounts the old instance and mounts a fresh one; this is the idiomatic reset for seeded draft state.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "When should state be lifted to a common ancestor versus kept local?",
+    "options": [
+      "Always lift everything globally",
+      "Never lift, use Context instead",
+      "Lift only when siblings (or a parent) must read/change the same value; otherwise keep it colocated",
+      "Lift when a value exceeds 100 characters"
+    ],
+    "correctIndex": 2,
+    "explanation": "Colocation minimises re-renders and coupling; lifting is justified only by shared ownership, not by habit.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "What risk comes from passing a whole store object as a prop to many leaves?",
+    "options": [
+      "Leaves cannot read it",
+      "Props must be serializable to native",
+      "Any store change re-renders every leaf receiving the object, even if its slice is unchanged",
+      "It breaks NavigationContainer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Broad props widen the re-render blast radius; passing narrow slices (or memoising selectors) keeps unrelated updates from propagating.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Why are function props stable callbacks preferable to inline arrows for memoised children?",
+    "options": [
+      "A stable useCallback identity lets memo skip re-render when other props are unchanged",
+      "Inline arrows cannot close over values",
+      "Inline arrows run on native thread",
+      "Callbacks must be stored in state"
+    ],
+    "correctIndex": 0,
+    "explanation": "Memoisation is reference-based for props too, so a new arrow each render looks like a change even when behaviour is identical.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "What does treating props as read-only protect in concurrent/StrictMode renders?",
+    "options": [
+      "It stops TypeScript errors",
+      "It makes props serializable",
+      "It keeps renders pure and repeatable, so double-rendering or discarded renders cannot corrupt data",
+      "It prevents navigation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Props are inputs owned by the parent; mutating them makes render impure and breaks under double-invocation, batching and discarded concurrent work.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "What does useLayoutEffect differ from useEffect in React Native timing?",
+    "options": [
+      "It runs before paint/layout on web semantics, synchronously after DOM (native view) mutations before next frame",
+      "It only runs on mount",
+      "It replaces the need for cleanup",
+      "It runs on the native thread"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layout effects run after view mutations but before the browser paints (analogously before the next frame presentation), so measurements read in them avoid a visible flicker; ordinary effects run after paint.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Why must effect dependencies include values read inside the effect?",
+    "options": [
+      "React requires exhaustive lists for performance",
+      "Deps are only a lint suggestion with no runtime effect",
+      "Including deps causes double subscriptions",
+      "Missing deps capture stale values, so the effect may act on old data"
+    ],
+    "correctIndex": 3,
+    "explanation": "The closure captures the render's values; incomplete deps mean the effect keeps running with the captured (stale) copy until a listed dep changes.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "What does the functional updater form setCount(c => c + 1) guarantee over setCount(count + 1)?",
+    "options": [
+      "It batches automatically even outside React",
+      "It writes to AsyncStorage",
+      "It skips re-rendering",
+      "It receives the latest queued state, safe when multiple updates happen in one handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Functional updates chain on the newest pending value, whereas count+1 snapshots the render-time value and can lose increments within one batch.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "When is mutating ref.current the correct tool instead of state?",
+    "options": [
+      "For values that must trigger re-render",
+      "For form field values displayed on screen",
+      "For fast-changing values (timers, scroll position, animation values) that should not re-render",
+      "For navigation params"
+    ],
+    "correctIndex": 2,
+    "explanation": "Refs hold mutable values invisible to rendering, ideal for handles/timers/positions where a state update would cause wasteful or janky re-renders.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "What problem does useCallback solve that useMemo on the function alone does not fully?",
+    "options": [
+      "It memoises the callback identity so memoised children see a stable prop across renders",
+      "It makes functions run natively",
+      "It debounces calls",
+      "It persists callbacks"
+    ],
+    "correctIndex": 0,
+    "explanation": "useCallback memoises identity (deps permitting), which is exactly what React.memo compares; a plain inline arrow is a new reference every render.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "What does useContext do when no Provider exists above the component?",
+    "options": [
+      "It returns the context's default value",
+      "It throws immediately",
+      "It returns undefined always",
+      "It creates an implicit provider"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without a provider the hook falls back to createContext(defaultValue), which is why defaults should be safe placeholders rather than assuming a provider.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Why does a reducer with action objects scale better than many boolean useState flags?",
+    "options": [
+      "Reducers run on native thread",
+      "Flags cannot be three or more",
+      "Actions are stored in AsyncStorage",
+      "Transitions are explicit state-machine-like rules in one pure function, reducing impossible flag combinations"
+    ],
+    "correctIndex": 3,
+    "explanation": "A reducer centralises allowed transitions, so invalid combos (loading and error simultaneously via stray flags) become unrepresentable.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "What does useDeferredValue help with in a heavy filter on every keystroke?",
+    "options": [
+      "It stores the query persistently",
+      "It removes the need for memoisation",
+      "It moves filtering to native code",
+      "It lets urgent input render immediately while the expensive list lags on the deferred value"
+    ],
+    "correctIndex": 3,
+    "explanation": "The deferred copy updates off the urgent path, keeping the TextInput responsive while React re-renders the list when it catches up.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "What contract must a custom hook follow to be a hook (not a plain function)?",
+    "options": [
+      "It must return JSX",
+      "It must accept props",
+      "It must use useState",
+      "It must call only hooks unconditionally at top level and be named useX"
+    ],
+    "correctIndex": 3,
+    "explanation": "Custom hooks are hooks by following the Rules of Hooks and naming; lint and React's dispatcher enforce the unconditional top-level call pattern.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Why can reading ref.current during render be wrong even though it holds a value?",
+    "options": [
+      "Refs are empty during render in RN",
+      "Refs only hold DOM nodes",
+      "Reading refs requires an effect by TypeScript law",
+      "Render may be discarded/repeated concurrently, and ref writes during render are ordering-dependent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Concurrent rendering can discard renders, so side-effectful ref mutation/reading during render makes output depend on work that may never commit.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "What does inputMode (where supported) add beyond keyboardType on TextInput?",
+    "options": [
+      "It sets the placeholder colour",
+      "It disables autocorrect",
+      "It hints the semantic input type to platform keyboards/autofill beyond raw key layout",
+      "It submits the form"
+    ],
+    "correctIndex": 2,
+    "explanation": "keyboardType picks keys; inputMode/textContentType together give platform intent (email, numeric, search) that also drives autofill and accessory affordances.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Why validate form fields on submit in addition to onChangeText?",
+    "options": [
+      "onChangeText never fires for validation",
+      "Submit validation replaces controlled state",
+      "RN has no onChangeText validation support",
+      "Change-time checks can be premature (mid-typing) and bypassed; submit is the authoritative gate before using data"
+    ],
+    "correctIndex": 3,
+    "explanation": "Live hints improve UX, but only submit-time validation sees complete values and covers programmatic/pasted input paths consistently.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "What does contextMenuHidden / menuItems style props on TextInput control (where supported)?",
+    "options": [
+      "Whether the long-press cut/copy/select menu appears and which items it contains",
+      "Keyboard height",
+      "Placeholder text",
+      "Return key label"
+    ],
+    "correctIndex": 0,
+    "explanation": "Platform edit menus can be hidden or customised per field, e.g. removing paste on a code field, without affecting value handling.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Why does an uncontrolled TextInput (defaultValue, no onChangeText sync) complicate multi-field submit?",
+    "options": [
+      "It cannot be submitted",
+      "Uncontrolled inputs lose focus",
+      "The parent must read values via refs/onSubmitEditing instead of state, scattering the source of truth",
+      "They ignore keyboardType"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without controlled state the values live only in the native field, so gathering/validating many fields needs ref plumbing instead of one state object.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "hooks"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "What does onFocus/onBlur on TextInput enable in forms?",
+    "options": [
+      "Tracking touched fields and showing/hiding errors only after interaction",
+      "Submitting forms automatically",
+      "Scrolling the keyboard away",
+      "Setting keyboardType dynamically per field is impossible otherwise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Focus/blur tracking implements touched-state UX (don't shout errors before the user leaves a field) and progress indicators.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Why pass autoComplete/textContentType for one-time-code fields?",
+    "options": [
+      "To style the digits",
+      "So iOS/Android offer SMS code autofill into the field",
+      "To enable secureTextEntry",
+      "To disable autocorrect"
+    ],
+    "correctIndex": 1,
+    "explanation": "Declaring one-time-code intent lets the OS surface the received code as a suggestion, removing manual transcription errors.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "What does placeholderTextColor control that placeholder does not?",
+    "options": [
+      "The hint string content",
+      "Text colour after typing",
+      "Selection colour",
+      "Only the colour of the hint when the field is empty"
+    ],
+    "correctIndex": 3,
+    "explanation": "placeholder supplies the string; placeholderTextColor styles that empty-state hint independently of the entered text colour.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Why is storing every keystroke's whole form in AsyncStorage usually wrong?",
+    "options": [
+      "AsyncStorage cannot store strings",
+      "It is async disk I/O per keystroke and leaks drafts users never submitted; persist on blur/submit instead",
+      "State cannot hold form data",
+      "Keyboards write there automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Per-keystroke persistence wastes I/O and preserves abandoned/bad drafts; debounce or persist at meaningful boundaries.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "storage"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "What does multiline TextInput need for internal scrolling when text exceeds its height?",
+    "options": [
+      "It scrolls inside its bounds when height is bounded (scrollEnabled considerations aside)",
+      "It never scrolls, it grows the screen",
+      "onScroll must be supplied",
+      "It requires a ScrollView parent always"
+    ],
+    "correctIndex": 0,
+    "explanation": "A height-bounded multiline field scrolls its content internally; unbounded growth happens when parents let it size to content inside an outer scroller.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Why disable the submit button while a form request is in flight?",
+    "options": [
+      "To stop duplicate submissions from double-taps while the async call completes",
+      "To prevent styling flicker",
+      "Because onSubmitEditing cannot fire twice",
+      "To satisfy TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mobile taps are cheap and networks slow; without an in-flight guard the same order/payment can be sent twice.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "networking"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "What does onPressRetainOffset do on Pressable?",
+    "options": [
+      "Keeps the element offset after layout",
+      "Retains the pressed visual state if the finger slides outside hit bounds within the offset keeping onPress alive",
+      "Prevents long-press",
+      "Delays onPress by a fixed amount"
+    ],
+    "correctIndex": 1,
+    "explanation": "Small repositioning tolerance keeps a press valid when the finger drifts slightly outside, matching native button forgiveness.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Why does onResponderGrant on a parent View let children still receive touches by default?",
+    "options": [
+      "Capture/bubble negotiation decides: children get first chance in bubble phase unless capture claims",
+      "Responder events are broadcast to all",
+      "Children always win on Android only",
+      "Grant is only for PanResponder"
+    ],
+    "correctIndex": 0,
+    "explanation": "The responder system negotiates capture (root-to-leaf) then target/bubble; a parent grant does not automatically block children that claim the touch.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "What does onStartShouldSetResponderCapture intercept?",
+    "options": [
+      "Touches during the capture phase before descending to children",
+      "Scroll events before they reach children",
+      "Only long-presses",
+      "Keyboard events"
+    ],
+    "correctIndex": 0,
+    "explanation": "Capture-phase hooks run ancestors first, enabling a container to claim a gesture (e.g. a drawer edge) before children see it.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Why does a Pressable need a minimum touch target even if its icon is small?",
+    "options": [
+      "RN enforces 44pt at runtime by throwing",
+      "Motor precision and platform guidance make sub-~44pt targets error-prone; hitSlop or padding expands the tappable area",
+      "Small targets break FlatList recycling",
+      "Pressable scales small icons automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Visual size and hit size are separable: padding/hitSlop grow the touch area to a usable target without enlarging the glyph.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "What does the gestureState.numberActiveTouches report in PanResponder?",
+    "options": [
+      "How many touches are currently active in this gesture (for pinch/multitouch logic)",
+      "Total gestures in the app",
+      "Scroll velocity",
+      "Child count of the view"
+    ],
+    "correctIndex": 0,
+    "explanation": "Active-touch count distinguishes one-finger pans from two-finger pinch beginnings, though robust multitouch usually needs a gesture library.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Why can simultaneous gestures (scroll list while pressing a row) conflict without explicit handling?",
+    "options": [
+      "Row press and list scroll compete for the responder; delayPressIn/negotiation decides which wins",
+      "RN allows only one gesture per screen ever",
+      "ScrollView cancels all child touches",
+      "Pressable disables scrolling while mounted"
+    ],
+    "correctIndex": 0,
+    "explanation": "One touch can only have one responder outcome; deliberate delays or responder termination requests resolve press-vs-scroll contention.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "What does onResponderTerminationRequest on a child communicate?",
+    "options": [
+      "It terminates the app",
+      "It is the same as onRelease",
+      "It only fires for mouse events",
+      "It requests termination by a parent (e.g. ScrollView taking over), return false to refuse where allowed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ancestors can ask the current responder to yield the touch (scroll taking over a drag); the responder may refuse, shaping nested-gesture behaviour.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "What is the role of delayPressOut on Pressable?",
+    "options": [
+      "Delaying scroll events",
+      "Delaying the press visual release callback to give feedback time before navigation",
+      "Preventing onLongPress",
+      "Increasing hitSlop over time"
+    ],
+    "correctIndex": 1,
+    "explanation": "delayPressOut holds the pressed state/callback briefly so fast taps still flash feedback before the screen transitions.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Why do opaque overlay Views block touches to elements beneath even without handlers?",
+    "options": [
+      "They are always on top in window order",
+      "With pointerEvents auto they participate and claim touches in hit-testing",
+      "RN blocks all covered elements globally",
+      "Only Modal blocks touches"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hit-testing starts at the topmost auto view; an overlay container claims touches even if it has no onPress, acting as a shield.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "What does accessibilityRole='button' require of a custom Pressable in gesture terms?",
+    "options": [
+      "Nothing about touch size",
+      "It disables hitSlop",
+      "It forces android_ripple",
+      "It announces button semantics, so it must actually be operable by touch/assistive activation like a button"
+    ],
+    "correctIndex": 3,
+    "explanation": "Role is a promise to assistive tech; a view labelled button but not activatable (or tiny) misleads switch/voice users.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "What does Animated.event typically extract from a gesture handler?",
+    "options": [
+      "Navigation params",
+      "Network responses",
+      "Values like gestureState.dx/dy mapped onto Animated values",
+      "StyleSheet definitions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Animated.event(touchHandler, {useNativeDriver}) binds native gesture fields directly to Animated.ValueXY so dragging updates without JS setState per move.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Why is animating transform: translateX preferred over left for a sliding drawer?",
+    "options": [
+      "transforms can run on the native driver/compositor while layout properties force re-measure and reflow each frame",
+      "left is unsupported",
+      "translateX is serializable",
+      "left triggers navigation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layout properties invalidate Yoga layout every frame; transforms move the rendered layer, which is cheaper and jank-free especially with useNativeDriver.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "What does bounciness/tension control in Animated.spring?",
+    "options": [
+      "Spring stiffness/damping feel governing overshoot and settle speed",
+      "Duration directly in milliseconds",
+      "Interpolation output range",
+      "Number of loops"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spring physics parameters shape overshoot and settling; duration emerges from them, unlike timing's explicit duration.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "What does Animated.Value.stopAnimation() do mid-flight?",
+    "options": [
+      "It jumps to toValue",
+      "It freezes the value at its current position and stops the running animation",
+      "It restarts from zero",
+      "It removes listeners automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stopping halts progression where the value is, enabling interruptible gestures to take over from the current visual position.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "How does interpolation with inputRange [0, 0.5, 1] to [0, 100, 50] behave at 0.75?",
+    "options": [
+      "It clamps to 50",
+      "It piecewise-interpolates between 100 and 50, yielding 75",
+      "It throws for multi-stop ranges",
+      "It always returns an average of outputs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multi-stop interpolation is piecewise linear between adjacent stops, so 0.75 sits halfway between the 0.5 and 1.0 outputs.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "What does removing an Animated listener (removeListener/removeAllListeners) prevent?",
+    "options": [
+      "Navigation updates",
+      "Layout",
+      "Stale callbacks firing after unmount or after reassignment (leaks/double updates)",
+      "Style resolution"
+    ],
+    "correctIndex": 2,
+    "explanation": "Listeners keep firing on value changes; without removal they leak and can setState on unmounted components, hence cleanup in effects.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Why should LayoutAnimation be enabled (UIManager.setLayoutAnimationEnabledExperimental) on Android in legacy setups?",
+    "options": [
+      "It is a no-op flag",
+      "Android needs the experimental opt-in for layout animations to run at all",
+      "It enables springs",
+      "It is required for useNativeDriver"
+    ],
+    "correctIndex": 1,
+    "explanation": "Historically Android gated LayoutAnimation behind an experimental UIManager flag; without it configureNext silently does nothing there.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "What does reduceMotion / accessibility reduce-motion handling require of animations?",
+    "options": [
+      "Nothing, OS settings are ignored in RN",
+      "Disable all state changes",
+      "Respect reduced-motion preferences by shortening/disabling non-essential movement",
+      "Only affects web"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vestibular-sensitive users need essential transitions kept but large slides/parallax reduced; checking platform reduce-motion state avoids motion sickness.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "What does Animated.divide and derived values (add/multiply) buy over manual listeners?",
+    "options": [
+      "Thread priority",
+      "Native module calls",
+      "Declarative derived Animated nodes that update without setState churn",
+      "AsyncStorage persistence"
+    ],
+    "correctIndex": 2,
+    "explanation": "Derived nodes compose values in the animation graph, so dependent transforms update at animation speed without JS re-renders.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Why can a JS-driven (non-native-driver) animation jank during a busy list scroll?",
+    "options": [
+      "Animated values are stored natively only",
+      "Springs require JS",
+      "Each frame crosses back to the JS thread by bridge, competing with scroll/render work",
+      "Native driver cannot animate opacity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without useNativeDriver every frame is computed in JS and shipped across the bridge, contending with list work and dropping frames.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Why does fetch resolve (not reject) for HTTP 404 responses in React Native?",
+    "options": [
+      "RN fetch treats 404 as success",
+      "404s are converted to 200 by the platform",
+      "The polyfill swallows errors",
+      "fetch rejects only on network failure; HTTP status must be checked via response.ok/status"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fetch semantics separate transport failure (reject) from HTTP failure (resolved response with ok=false), so status handling is mandatory.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "debugging"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "What does response.json() do if the body is empty (e.g. 204 No Content)?",
+    "options": [
+      "Returns null",
+      "Rejects/throws a parse error because there is no JSON text to parse",
+      "Returns an empty object automatically",
+      "Waits for more bytes indefinitely"
+    ],
+    "correctIndex": 1,
+    "explanation": "204 responses have no body, so json() parsing fails; code must branch on status/content-length before parsing.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "debugging"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Why is a timeout needed in addition to AbortController signal wiring?",
+    "options": [
+      "AbortController cannot cancel fetch",
+      "Signal only aborts when the caller aborts; a timer is still needed to impose a deadline",
+      "Timeouts speed up DNS",
+      "Fetch has no default timeout in RN so hung requests can block UI flows"
+    ],
+    "correctIndex": 3,
+    "explanation": "Two distinct fixes: signal gives cancellation capability, a timer (AbortSignal.timeout or manual setTimeout+abort) gives the policy of when to give up.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "What does credentials/include or cookie handling depend on in React Native fetch?",
+    "options": [
+      "Metro bundler settings",
+      "StyleSheet",
+      "Platform cookie stores and explicit credentials mode; RN does not share browser cookie behaviour automatically",
+      "NavigationContainer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mobile fetch cookie behaviour is platform-specific and opt-in via credentials; assuming web session cookies just work causes mysterious 401s.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Why should query strings be built with URLSearchParams/encodeURIComponent rather than concatenation?",
+    "options": [
+      "Concatenation is unsupported",
+      "Servers reject plus signs",
+      "RN fetch strips query strings",
+      "User values containing &, = or spaces corrupt parameter boundaries without encoding"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encoding preserves one logical parameter per value; raw concatenation lets a value like 'a& administered=true' split or spoof parameters.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "What is optimistic updating's risk when the server later rejects the mutation?",
+    "options": [
+      "None, the UI is already correct",
+      "It disables fetch",
+      "It requires WebSockets",
+      "Client shows unconfirmed data and must roll back/reconcile on failure, including dependent caches"
+    ],
+    "correctIndex": 3,
+    "explanation": "Optimism trades latency for reconciliation complexity: failures must undo local changes and any records derived from them.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Why retry only idempotent requests (GET/PUT/DELETE semantics) automatically?",
+    "options": [
+      "POSTs cannot be retried technically",
+      "Retrying a non-idempotent POST after an ambiguous failure can duplicate charges/orders",
+      "Servers block retries",
+      "RN fetch forbids POST retries"
+    ],
+    "correctIndex": 1,
+    "explanation": "If the first POST actually landed but the response was lost, a blind retry creates a second record; idempotent operations are safe to repeat.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "storage"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "What does an Authorization: Bearer header require the client to protect?",
+    "options": [
+      "The header name only",
+      "The token itself: store it securely (not AsyncStorage/plain logs) and never commit it",
+      "The server URL",
+      "The Content-Type"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bearer tokens are credentials; plaintext storage or logging leaks account access, so secure storage and redacted logs are required.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "storage"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Why prefer a central API client over per-screen fetch boilerplate?",
+    "options": [
+      "Per-screen fetch is banned",
+      "It adds navigation",
+      "It removes the need for status checks",
+      "Centralising headers, base URL, retry, timeout and error mapping keeps behaviour consistent across screens"
+    ],
+    "correctIndex": 3,
+    "explanation": "One client enforces auth injection, refresh-on-401, logging policy and error shapes uniformly instead of drifting per screen.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "What does a 401 with a refresh-token flow require the client to do before retrying?",
+    "options": [
+      "Nothing, retry immediately forever",
+      "Clear AsyncStorage",
+      "Exchange the refresh token once (deduplicated), update stored access token, then retry the original request once",
+      "Restart the app"
+    ],
+    "correctIndex": 2,
+    "explanation": "Coordinated single-flight refresh prevents a stampede of refresh calls and infinite retry loops when many requests 401 simultaneously.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "storage"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "What does AsyncStorage.flush() (where available/legacy) historically relate to?",
+    "options": [
+      "Flushing RAM cache to state",
+      "Clearing navigation state",
+      "Emptying the JS bundle",
+      "Ensuring queued writes are persisted to disk before proceeding"
+    ],
+    "correctIndex": 3,
+    "explanation": "Writes were queued through a native batch; flush forced durability ordering, a reminder that setItem promises are the modern completion signal rather than assuming instant disk writes.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Why namespace AsyncStorage keys (e.g. 'user:prefs:theme')?",
+    "options": [
+      "Keys have a global length limit requiring prefixes",
+      "Native code requires colons",
+      "It encrypts the keys",
+      "Namespacing prevents collisions between features/libraries sharing one flat store and enables scoped clears"
+    ],
+    "correctIndex": 3,
+    "explanation": "AsyncStorage is one flat string map for the whole app (and libraries); prefixes prevent a library's 'session' colliding with yours and let logout clear a subtree.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "What happens to AsyncStorage data on app uninstall/reinstall?",
+    "options": [
+      "It is removed with the app sandbox on uninstall",
+      "It migrates to the new install",
+      "It is uploaded to the server",
+      "Only iOS deletes it"
+    ],
+    "correctIndex": 0,
+    "explanation": "Local storage lives in the app sandbox, so uninstall deletes it; anything that must survive reinstall needs a server account, not device storage.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Why can AsyncStorage reads be slow for very large numbers of keys?",
+    "options": [
+      "It is replicated to cloud",
+      "Keys are hashed to disk sectors",
+      "getAllKeys/multiGet load and bridge large string maps; it is designed for small key-value data, not databases",
+      "JS strings are compressed poorly"
+    ],
+    "correctIndex": 2,
+    "explanation": "A flat string store with whole-key reads degrades with volume; structured/queryable persistence belongs in a database (SQLite/Watermelon-style) instead.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "performance"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "What transactional guarantee does AsyncStorage NOT provide across multiple keys?",
+    "options": [
+      "Durability of a single setItem after its promise resolves",
+      "String return types",
+      "Persistence across restarts",
+      "Atomic all-or-nothing commits across a multiSet group if the app dies mid-write"
+    ],
+    "correctIndex": 3,
+    "explanation": "multiSet reduces calls but is not a transaction; a crash mid-batch can leave a mix of old and new values, so multi-key invariants need versioning or a real database.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Why store a schema/version field inside persisted JSON blobs?",
+    "options": [
+      "To encrypt them",
+      "To compress them",
+      "So getAllKeys works",
+      "So reads can migrate old shapes forward instead of crashing on unexpected structure after an app update"
+    ],
+    "correctIndex": 3,
+    "explanation": "Persisted data outlives code versions; a version field lets launch code upgrade/migrate or discard stale shapes safely.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "What is the difference between removeItem and leaving a key set to null/'null'?",
+    "options": [
+      "No difference",
+      "removeItem deletes the key so getItem resolves null-as-absent; a stored 'null' string reads back as the four characters",
+      "removeItem clears all keys",
+      "Stored 'null' is parsed back to null automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Absence and the literal string differ for key iteration and parsing; using removeItem keeps getAllKeys and existence checks honest.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Why must sensitive tokens use secure storage (Keychain/Keystore) rather than AsyncStorage?",
+    "options": [
+      "AsyncStorage has a 1MB secret limit",
+      "AsyncStorage is world-readable on the device and backed up in plaintext",
+      "Secure storage is faster",
+      "AsyncStorage cannot store tokens longer than 64 chars"
+    ],
+    "correctIndex": 1,
+    "explanation": "AsyncStorage contents are plain files in the app sandbox (and may enter backups/debug dumps); platform keystores encrypt secrets at rest with OS protection.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "networking"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "What should happen when stored JSON parses but has the wrong shape after an update?",
+    "options": [
+      "Crash to surface the bug in production",
+      "Validate shape, fall back to defaults/migrate, and overwrite the bad value",
+      "Re-stringify and continue",
+      "Send it to the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shape validation at the storage boundary contains corruption/version skew to a defaults fallback instead of propagating undefined fields into rendering.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Why batch related writes with multiSet instead of sequential setItem awaits in a loop?",
+    "options": [
+      "setItem forbids loops",
+      "It compresses values",
+      "It makes keys sorted",
+      "One batched native call reduces bridge round-trips and the window where a crash leaves a half-updated group"
+    ],
+    "correctIndex": 3,
+    "explanation": "Batching cuts async overhead per key and narrows (though does not eliminate) partial-write windows when persisting a prefs group at logout/login.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "performance"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "What does Platform.select return when the specific OS key and default are both absent?",
+    "options": [
+      "The first defined value in the object",
+      "undefined",
+      "An empty View",
+      "It throws in development only"
+    ],
+    "correctIndex": 1,
+    "explanation": "select falls through OS key, then native/default, else undefined; code consuming the result must handle absence or supply a default.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "What does the '.web.js' extension resolution target under Metro on web?",
+    "options": [
+      "iOS Safari only",
+      "Android WebView only",
+      "Web bundling, picked before generic/native fallbacks for web targets",
+      "Nothing, it is ignored"
+    ],
+    "correctIndex": 2,
+    "explanation": "Metro platform extensions (ios/android/web/native) let one import resolve per target; web builds prefer .web.js variants.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Why prefer Platform.select over scattered Platform.OS ternaries for style values?",
+    "options": [
+      "Ternaries are unsupported in styles",
+      "select runs natively",
+      "Ternaries break StyleSheet.create",
+      "select centralises per-OS values in one typed map, reducing repeated branching and typos"
+    ],
+    "correctIndex": 3,
+    "explanation": "A single select map declares all platform values together, making missing platforms and defaults auditable at a glance.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "What does Dimensions.get('window') exclude compared to 'screen' on Android?",
+    "options": [
+      "Nothing, they are identical everywhere",
+      "Window excludes the notch only",
+      "Window is the app-usable area; screen includes system bars such as status/navigation bars",
+      "Screen is in physical pixels"
+    ],
+    "correctIndex": 2,
+    "explanation": "On Android 'screen' is the full display while 'window' is the application window area; sizing overlays from screen can overflow under system bars.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "core-components"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "What does PixelRatio.roundToNearestPixel do?",
+    "options": [
+      "Converts dp to px by multiplying by scale",
+      "Snaps scroll position",
+      "Rounds a dp value to a whole physical pixel boundary for crisp hairlines",
+      "Rounds font size to integers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Snapping sizes (especially hairlines/borders) to physical pixels prevents blurry half-pixel rendering on high-density displays.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet",
+      "performance"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Why does I18nManager.allowRTL/forceRTL require an app restart to take effect?",
+    "options": [
+      "It is a Metro setting",
+      "RTL only applies in Arabic locales loaded at boot",
+      "Layout direction is baked into the native view hierarchy at startup; flipping needs relaunch to rebuild",
+      "It updates on next render automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Native layout direction is established when the hierarchy is created, so toggling RTL at runtime does not mirror existing views until restart.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "What does StatusBar.setHidden / translucent props interplay control on Android?",
+    "options": [
+      "Whether content draws under a translucent status bar and its inset handling",
+      "App icon visibility",
+      "Keyboard type",
+      "Battery saver mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Translucent bars let content extend behind them, shifting responsibility for top insets (SafeAreaView) onto the app.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "core-components"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Why test platform-specific files on both OSes even when logic looks identical?",
+    "options": [
+      "Metro differs only in filename case",
+      "TypeScript requires both",
+      "Bugs cannot exist cross-platform",
+      "Default fallbacks, gesture arbitration and native rendering differ subtly, so an iOS-only check misses Android behaviour"
+    ],
+    "correctIndex": 3,
+    "explanation": "Extension resolution, shadow-vs-elevation, and touch constants diverge per OS; shared JS hides divergent native outcomes until exercised.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "debugging"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "What does useColorScheme return and why subscribe rather than read once?",
+    "options": [
+      "A fixed string set at install",
+      "Current light/dark scheme that updates when the OS setting changes, if components re-render on it",
+      "Only 'dark' on Android",
+      "The app theme chosen in app.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "The hook subscribes to Appearance changes, so themed styles follow an OS toggle without restart when colours derive from it.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "What is .native.js the fallback for under Metro resolution?",
+    "options": [
+      "Both iOS and Android when no OS-specific file exists, before the plain .js fallback chain per resolver rules",
+      "Web only",
+      "Desktop Electron",
+      "TV platforms only"
+    ],
+    "correctIndex": 0,
+    "explanation": ".native.js is shared native code for phones/tablets; Metro tries platform-specific first, then .native.js, then plain .js.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "What does a Fabric component's props spec (codegen) define?",
+    "options": [
+      "Typed props/events the native component accepts, generating glue on both sides",
+      "JS navigation routes",
+      "AsyncStorage keys",
+      "Metro resolver rules"
+    ],
+    "correctIndex": 0,
+    "explanation": "The spec is the contract codegen compiles into JS and native (C++/platform) interfaces, so prop types cannot drift between layers.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Why does JSI remove the need for serialising every TurboModule call through the bridge queue?",
+    "options": [
+      "It compresses JSON",
+      "It stores calls in AsyncStorage",
+      "It uses WebSockets",
+      "JSI values/host objects let JS and C++ share references and call directly in-process"
+    ],
+    "correctIndex": 3,
+    "explanation": "Direct in-process calls avoid copy/serialise/enqueue overhead that made legacy bridge calls async and latency-bound.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "What does codegen verification at build time catch in a TurboModule spec?",
+    "options": [
+      "Slow networks",
+      "Missing images",
+      "Style typos",
+      "Type mismatches between declared spec and native implementation signature"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because both sides are generated from one spec, a native method with a wrong signature fails compilation instead of failing silently at runtime.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "What is a synchronous TurboModule method allowed to do that an async bridge module could not?",
+    "options": [
+      "Write files on the JS thread",
+      "Navigate screens",
+      "Return objects by reference and block JS briefly for genuinely cheap work",
+      "Replace StyleSheet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sync JSI calls return values immediately, suitable only for fast operations; heavy work must still be async to avoid freezing the JS thread.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Why do Fabric components interop with legacy view managers during migration?",
+    "options": [
+      "To avoid codegen",
+      "For backwards-compatible rendering while parts of the tree are still old-architecture",
+      "To enable JSON parsing",
+      "For AsyncStorage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interop layers let new Fabric screens embed/harness legacy components (and vice versa) so apps migrate incrementally instead of big-bang.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "What does TurboModuleRegistry.getEnforcing do differently from get?",
+    "options": [
+      "It throws an invariant when the module is not registered, failing fast at startup",
+      "It creates the module if missing",
+      "It returns a cached null",
+      "It loads from AsyncStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enforcing variant turns silent undefined into an early crash with a clear message, preferable during development for mislinked modules.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Why must native module event subscriptions be removed (addListener/removeListeners) on the JS side?",
+    "options": [
+      "Unremoved listeners leak and fire into unmounted screens, like other effect cleanups",
+      "Native modules cannot emit after unsubscribe APIs exist unused",
+      "It is required by TypeScript only",
+      "Listeners auto-remove on navigation"
+    ],
+    "correctIndex": 0,
+    "explanation": "The native emitter holds JS callbacks; without removal they accumulate and deliver events to dead components, so cleanup mirrors useEffect teardown.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "hooks"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "What does a Fabric event's nativeEvent payload contain?",
+    "options": [
+      "The whole navigation state",
+      "AsyncStorage contents",
+      "A Promise",
+      "Platform event details (e.g. text, coordinates) declared by that event in the spec"
+    ],
+    "correctIndex": 3,
+    "explanation": "Events carry a spec-defined payload mirroring native event data, typed so handlers read text/position without casting guesses.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Why is writing a TurboModule for a trivial synchronous calculation often a smell?",
+    "options": [
+      "Bridge/JSI crossing cost and thread concerns usually exceed doing cheap work in JS; native is for platform capability",
+      "TurboModules cannot do maths",
+      "Math must stay in StyleSheet",
+      "Sync modules are banned"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native modules earn their cost for hardware/OS APIs and heavy native work; trivial JS-computable logic adds linking and threading risk for no gain.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "What does enabling the New Architecture at the app level change for library authors?",
+    "options": [
+      "Libraries need no codegen ever",
+      "Only app.json changes",
+      "JSX syntax changes",
+      "Libraries must provide specs/codegen-compatible implementations or interop shims to work under Fabric/TurboModules"
+    ],
+    "correctIndex": 3,
+    "explanation": "The new renderer/module system expects spec-driven implementations; legacy-only libraries need interop or updates, which is why linking failures surface after enabling it.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Why does profiling in a release build on a low-end device matter more than dev numbers?",
+    "options": [
+      "Dev builds are faster so they understate problems",
+      "Release builds cannot jank",
+      "Dev overhead (red box, Fast Refresh, unminified JS) distorts timing; the shipped artefact on weak hardware is the real budget",
+      "Low-end devices skip Hermes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Development tooling adds substantial overhead and changes optimisation, so only release profiles on representative hardware predict user-perceived frame times.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "What is the JS thread's share of responsibility in a janky scroll?",
+    "options": [
+      "Only network fetching",
+      "Storing images",
+      "OS scheduling",
+      "Rendering lists, handling events and running animations not on the native driver, all contending for frame budget"
+    ],
+    "correctIndex": 3,
+    "explanation": "Frames are produced cooperatively: when JS work overruns its slice, animations and scroll-linked updates drop frames even if the native side is idle.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Why does downscaling oversized images before rendering help scroll performance?",
+    "options": [
+      "Decoding a 4000px bitmap into a 100dp row wastes CPU/memory bandwidth per cell during flings",
+      "It changes colour depth",
+      "Small images skip caching",
+      "Lists cannot handle large images"
+    ],
+    "correctIndex": 0,
+    "explanation": "Decode and resize cost scales with source pixels; thumbnails sized near display size decode fast and keep more cells resident.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "images",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "What does React.memo not protect against?",
+    "options": [
+      "Prop changes generally",
+      "Context changes and parent-driven children updates (new element identities), which still re-render memoised subtrees",
+      "State changes inside the component itself",
+      "Nothing, memo blocks all renders"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memo bails out only on shallow-equal props; context propagation and fresh children elements bypass it, so it is not a blanket freeze.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Why is measuring (onLayout) then setting state during scroll a thrash risk?",
+    "options": [
+      "onLayout is on native thread",
+      "State cannot be set on scroll",
+      "Measure->setState->layout->measure loops consume the frame and can cascade through the tree each scroll tick",
+      "Measurements are always stale"
+    ],
+    "correctIndex": 2,
+    "explanation": "Synchronous measure/setState cycles in a scroll handler monopolise frames; prefer native-driver values or throttled/ref-based reads.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "What does reducing bridge traffic (fewer, larger native calls) improve?",
+    "options": [
+      "Type safety",
+      "Latency and thread contention, since every serialised crossing costs JS-thread time",
+      "Navigation animations",
+      "Image contrast"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each bridge message is serialised work on constrained threads; batching native calls (new architecture/JSI) or fewer calls directly frees frame budget.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Why avoid JSON.parse of megabyte responses on the tap/navigation path?",
+    "options": [
+      "Parsing is done natively",
+      "Synchronous parsing blocks the JS thread for the whole parse duration, freezing touches and transitions",
+      "Parsed data cannot be listed",
+      "It requires AsyncStorage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Large synchronous parses are classic ANR/jank sources; chunk, defer past navigation, or move parsing off the critical path.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "networking"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "What does an inline-requires Metro optimisation change about module loading?",
+    "options": [
+      "It inlines all CSS",
+      "It defers most require() execution until actually used, cutting cold-start module evaluation",
+      "It removes the bundle",
+      "It forces eager loading"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy require execution means startup does not evaluate every transitively imported module up front, measurably improving time-to-interactive.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Why can a stable keyExtractor improve perceived list performance beyond correctness?",
+    "options": [
+      "Stable identity lets FlatList reuse cells and skip re-measuring unchanged rows when data updates",
+      "Keys compress data",
+      "Keys enable native driver",
+      "It disables windowSize"
+    ],
+    "correctIndex": 0,
+    "explanation": "Identity stability is what cell recycling and memoisation key on; unstable keys force remount/re-measure churn indistinguishable from slow rendering.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "What is the first diagnostic step for an unexplained release-build jank?",
+    "options": [
+      "Rewrite the screen",
+      "Profile with the official perf tooling on device (JS thread, frames) to locate the long task before optimising blindly",
+      "Increase windowSize",
+      "Enable Hermes if not already"
+    ],
+    "correctIndex": 1,
+    "explanation": "Measurement distinguishes JS blockage, native rendering and image decode causes; guessing fixes often target the wrong thread.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "What does the yellow-box/LogBox warning count tell a developer?",
+    "options": [
+      "How often a warning fired, collapsing repeats so a render-loop warning is visible as a growing count",
+      "Number of users affected",
+      "Battery usage",
+      "Bundle size"
+    ],
+    "correctIndex": 0,
+    "explanation": "LogBox aggregates identical warnings; a rising count flags code executing per-render (e.g. a warning inside a row) rather than once.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Why can Fast Refresh mask a state bug that appears on cold start?",
+    "options": [
+      "It disables errors",
+      "It runs production code",
+      "It preserves state across edits, so initialisation bugs (bad seed state, missing effect on mount) are hidden until reload",
+      "It clears AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "State preservation is a dev convenience that skips mount initialisers; a full reload is required to reproduce fresh-user behaviour.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "What does an error boundary not catch in React Native?",
+    "options": [
+      "Errors in event handlers, async callbacks and the boundary itself, which propagate normally",
+      "Render errors in children",
+      "Navigation errors inside children",
+      "Errors in nested screens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Boundaries catch render/lifecycle failures in their subtree during React's commit phase; imperative handlers and promises need their own try/catch.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Why upload source maps for production crashes?",
+    "options": [
+      "To shrink the bundle",
+      "To enable Fast Refresh in prod",
+      "So minified stack traces map back to original files/lines/functions for triage",
+      "For OTA updates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without symbols a crash reports bundle line 1 across vendors; source maps restore actionable locations, usually via the crash-reporting service.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "What does ignoring a LogBox warning with ignoreLogs actually do?",
+    "options": [
+      "Fixes the underlying issue",
+      "Suppresses matching messages in development only, hiding the symptom while the code path still runs",
+      "Removes the library emitting it",
+      "Applies to production crash reports"
+    ],
+    "correctIndex": 1,
+    "explanation": "ignoreLogs filters display patterns (fragile string substrings); it is a noise tool, and over-broad patterns hide real warnings behind it.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Why inspect the component tree for a stale-value bug before adding logs everywhere?",
+    "options": [
+      "Logs cannot show values",
+      "Tree inspection fixes bugs automatically",
+      "Props/state/hooks playback in DevTools shows exactly which render carried the stale value and where it originated",
+      "Logs alter timing too much to ever use"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seeing the props each component actually received pinpoints whether staleness originates in the parent state, memoisation, or a closure/deps issue.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "What does reloading from the dev menu reset that Fast Refresh does not?",
+    "options": [
+      "The whole JS context: global state, module singletons and entered navigation state return to initial",
+      "Nothing",
+      "Native code",
+      "Installed packages"
+    ],
+    "correctIndex": 0,
+    "explanation": "A reload re-executes the bundle from scratch, reproducing cold-start initialisation that Fast Refresh deliberately preserves.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Why treat a production-only crash (works in dev) as a linking/bundling suspicion first?",
+    "options": [
+      "Prod crashes are always native",
+      "Differences between dev and prod are build config, minification, __DEV__ branches and native linking, all of which surface only in release",
+      "Dev builds hide errors",
+      "Hermes removes stack traces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Release-only failures usually trace to dead-code/__DEV__ divergence, missing native linkage in the release variant, or minifier-sensitive code.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "What information does a useful bug report for a native crash need beyond the stack?",
+    "options": [
+      "Only the device colour",
+      "The user's password",
+      "Device/OS, build variant/architecture, app version and reproduction steps, since native frames alone rarely identify the JS trigger",
+      "Bundle size only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Native crashes need environmental context (ABI, OS, build number) plus JS-side reproduction to map a symbol to a feature path.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Why wrap AsyncStorage JSON.parse in try/catch at the read boundary?",
+    "options": [
+      "Parse can never fail on strings you wrote",
+      "JSON parse is async",
+      "Corrupt/partial/migrated values must degrade to defaults instead of crashing launch, since storage outlives versions",
+      "Native crashes on bad JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "Persisted bytes can be truncated or from an older schema; guarded parsing converts corruption into a recoverable fallback path.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "storage"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "What is Continuous Native Generation (CNG) in Expo?",
+    "options": [
+      "Native ios/android folders are generated from config on demand and not committed hand-edited",
+      "Generating JS bundles in CI",
+      "Continuous deployment to stores",
+      "A camera feature"
+    ],
+    "correctIndex": 0,
+    "explanation": "CNG treats committed config/plugins as source of truth and regenerates native projects at build time, preventing drift from manual native edits.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "What does eas update (EAS Update) deliver that a store rebuild does not?",
+    "options": [
+      "New native binaries",
+      "New app icons",
+      "Android permissions",
+      "Over-the-air JS/asset updates to already-installed apps on the same native runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "OTA updates swap the JS bundle/asset payload, so bug fixes ship instantly without store review, but native changes still need a rebuild.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "What does an Expo config plugin do during prebuild?",
+    "options": [
+      "Runs the dev server",
+      "Signs the app",
+      "Hosts images",
+      "Modifies generated native projects programmatically from JS config (permissions, manifests, plists)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Plugins are reproducible code transformations applied to generated native files, replacing hand edits that prebuild would otherwise erase.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "What does a development build (expo-dev-client) provide over Expo Go?",
+    "options": [
+      "Store listing",
+      "Automatic OTA",
+      "A custom native binary containing your config plugins/libs, connectable to Metro for Fast Refresh",
+      "Web deployment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dev builds embed arbitrary native code while Expo Go is a fixed runtime; the dev client restores Fast Refresh for apps that outgrew Expo Go.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Why pin SDK-matched package versions (expo install) rather than latest npm?",
+    "options": [
+      "Latest is always broken",
+      "npm registry blocks expo packages",
+      "Expo SDKs ship compatible native/JS pairs; mismatched versions cause native linking and runtime skew",
+      "Version numbers are cosmetic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Native binaries and JS are version-locked per SDK; expo install resolves the tested combination instead of arbitrary latest releases.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "What does app.config.js returning a function enable over static app.json?",
+    "options": [
+      "Nothing",
+      "Faster bundling",
+      "Dynamic/env-dependent config computed at build/start time (e.g. per-channel API URLs)",
+      "Native code generation in JS files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Function config can read process.env and profiles to emit different manifests per environment, which a static JSON file cannot express.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "What does eas.json configure?",
+    "options": [
+      "Component styles",
+      "EAS Build/Update/Submit profiles: platforms, distribution, channels and env per profile",
+      "Metro port",
+      "Jest coverage"
+    ],
+    "correctIndex": 1,
+    "explanation": "eas.json separates build profiles (development/preview/production) from app config so CI and local builds share reproducible settings.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Why does Expo Go reject apps using arbitrary native modules?",
+    "options": [
+      "It is outdated software",
+      "Native modules are banned by Apple",
+      "Expo Go is a prebuilt fixed runtime; unknown native code cannot be injected without a custom dev build",
+      "The QR scanner blocks them"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Go app ships a fixed set of native modules for the SDK; anything beyond it requires building your own binary with those modules linked.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "What does `npx expo-doctor` verify in a project?",
+    "options": [
+      "Known project issues: SDK/package compatibility, config correctness and common misconfigurations",
+      "App Store ranking",
+      "Translation quality",
+      "Image optimisation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Doctor runs Expo's diagnostic checks (versions, config schema, native setup) so common upgrade breakages are caught before building.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "What does runtimeVersion protect in an EAS Update rollout?",
+    "options": [
+      "Battery life",
+      "API keys",
+      "That OTA JS only reaches installs whose native runtime is compatible with that bundle",
+      "Screen brightness"
+    ],
+    "correctIndex": 2,
+    "explanation": "If native code changed, old JS must not be delivered to new binaries (or vice versa); the runtime version gates update compatibility.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "What does accessibilityState={{expanded: true}} communicate that a label cannot?",
+    "options": [
+      "The element's text content",
+      "Its colour",
+      "Its position on screen",
+      "Whether a disclosure/accordion control is currently expanded to assistive technology"
+    ],
+    "correctIndex": 3,
+    "explanation": "State props convey dynamic attributes (expanded, selected, busy) separately from the static label, so screen readers announce changes in state, not just names.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Why must interactive elements expose an accessibilityRole instead of relying on onPress alone?",
+    "options": [
+      "Roles restyle the element",
+      "Roles enable hitSlop",
+      "VoiceOver/TalkBack announce the role (button, link, switch); a plain tappable view is often read as inert text",
+      "Only web needs roles"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without a role the user hears text but not that it acts, nor how to activate it; the role plus label forms the control's spoken identity.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "What does importantForAccessibility='no' (Android) do to a decorative section?",
+    "options": [
+      "Hides it visually",
+      "Excludes it from accessibility traversal while keeping it on screen",
+      "Disables its touches",
+      "Makes it focusable first"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Android prop prunes subtrees from the screen-reader order without visual change, the counterpart of iOS accessibilityElementsHidden.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Why support Dynamic Type / font scaling up to large accessibility sizes?",
+    "options": [
+      "For app-store screenshots",
+      "It reduces bundle size",
+      "Fonts render faster enlarged",
+      "Low-vision users enlarge text system-wide; layouts must wrap/grow instead of clipping"
+    ],
+    "correctIndex": 3,
+    "explanation": "Respecting OS text scale (not capping it away) is an accessibility requirement; responsive wrapping prevents truncated labels at 200%+ sizes.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "What does contrast guidance (approx 4.5:1 for normal text) protect?",
+    "options": [
+      "Readability for low-vision and ageing-eye users and in bright sunlight",
+      "Battery",
+      "Colour branding",
+      "Dark-mode parity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sufficient luminance contrast between text and background is the baseline that keeps body copy legible across vision levels and lighting.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Why pair colour with an icon/text in error states?",
+    "options": [
+      "For decoration",
+      "Colour alone is allowed by WCAG if saturated",
+      "Colour-vision deficiencies delete hue-only signals; redundant text/icon coding keeps the meaning",
+      "Icons speed up the GPU"
+    ],
+    "correctIndex": 2,
+    "explanation": "Red/green-only errors vanish for colour-blind users (and in grayscale screenshots); a message plus icon survives every channel.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "What does accessible={true} on a container achieve for grouped controls?",
+    "options": [
+      "It makes every child separately focusable",
+      "It merges the subtree into one accessibility element announced as a unit",
+      "It disables child touches",
+      "It sets dark mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grouping makes a composite widget (star rating, custom slider) one stop in traversal with a single label/value instead of many meaningless stops.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "core-components"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Why should focus order follow visual/reading order without relying on order style tricks?",
+    "options": [
+      "Focus order is alphabetical",
+      "Flex order changes tree order automatically",
+      "Screen-reader and keyboard traversal reads the tree; visual-only reordering (flex order) desyncs spoken order from sighted order",
+      "Only web has focus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Changing layout order does not reorder the accessibility tree, producing confusing jumps; DOM/tree order must itself be logical.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "What does accessibilityValue (min/max/now/text) suit?",
+    "options": [
+      "Static headings",
+      "Buttons",
+      "Sliders/progress indicators whose numeric state a screen reader should announce",
+      "Images"
+    ],
+    "correctIndex": 2,
+    "explanation": "Value complements state for adjustable/range controls, letting VoiceOver speak 'Volume, 70 percent' as the thumb moves.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Why announce async results (saved, error) accessibly instead of only changing colour/checkmarks?",
+    "options": [
+      "Colour is enough for everyone",
+      "Announcements speed network",
+      "Only iOS has live regions",
+      "Screen-reader users get no visual change; live-region/status text makes outcomes perceivable non-visually"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding/updating status text (or an accessibility announcement) is what makes success/failure perceivable without sight, the non-visual equivalent of the checkmark.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "networking"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "Scenario: A callback logs onLayout and the View is laid out at x=10, y=20, width=200, height=50. What does e.nativeEvent.layout contain?",
+    "options": [
+      "{pageX: 10, pageY: 20, width: 0, height: 0}",
+      "Only width/height, never positions",
+      "The window size regardless of the View",
+      "{x: 10, y: 20, width: 200, height: 50} relative to its parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "layout reports the view's own geometry in parent coordinates, which is what collision/anchoring code consumes.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<View style={{display: 'none'}}><Text>Ad</Text></View><Text>Content</Text>\n```\n\nwith the first omitted by display none. How does Content position?",
+    "options": [
+      "Immediately at top, since the sibling takes no layout space",
+      "After a blank Ad-height gap",
+      "Overlapping the hidden Ad",
+      "It also disappears"
+    ],
+    "correctIndex": 0,
+    "explanation": "display: 'none' removes the box from flow entirely, unlike opacity which would reserve the Ad's height.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```\n<View style={{width: 100, height: 100, overflow: 'hidden'}}>\n  <View style={{width: 200, height: 50, backgroundColor: 'red'}} />\n</View>\n``` What renders?",
+    "options": [
+      "Red bar 200 wide overflowing the parent",
+      "Red bar clipped to the parent's 100 width",
+      "An error: children cannot exceed parents",
+      "The parent grows to 200 wide"
+    ],
+    "correctIndex": 1,
+    "explanation": "overflow: 'hidden' clips descendants to the parent bounds, so only the first 100dp of the child paints.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "Scenario: An E2E test does screen.getByTestId('checkout') for <Pressable testID='checkout' accessibilityLabel='Pay'>. Why is testID preferred here over label?",
+    "options": [
+      "Labels change with localisation; testID is a stable, non-user-facing hook",
+      "testID is announced by VoiceOver",
+      "Labels cannot be queried",
+      "testID also styles the button"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tests should bind to an identifier that product copy changes cannot break, while the label remains the human-facing name.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```\n<View>\n  <View />\n  <Text>Below</Text>\n</View>\n``` The empty inner View has no style. Where is 'Below'?",
+    "options": [
+      "50dp below the top",
+      "Below currently never renders",
+      "Immediately below the top, the empty View is 0 tall",
+      "Centred vertically"
+    ],
+    "correctIndex": 2,
+    "explanation": "An unsized empty View collapses to zero height, so the next sibling follows directly.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "Scenario: Two absolute sibling Views overlap (red first, blue second), neither has zIndex. Which colour is visible on top in the overlap?",
+    "options": [
+      "Red, first sibling wins",
+      "Blend of red and blue",
+      "Neither, overlap is an error",
+      "Blue, later siblings paint over earlier ones by default"
+    ],
+    "correctIndex": 3,
+    "explanation": "Paint order follows sibling order without zIndex, so the second (blue) covers the first in the intersection.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```\n<View style={{color: 'red', fontSize: 30}}>\n  <Text>Price</Text>\n</View>\n``` What colour/size is 'Price'?",
+    "options": [
+      "Default text colour/size, View text styles do not cascade into Text",
+      "Red, 30pt",
+      "Red but default size",
+      "It fails to render due to invalid View style"
+    ],
+    "correctIndex": 0,
+    "explanation": "Font/colour props on View are inert for nested Text in RN; the style must go on the Text element itself.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "text"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "Scenario: A container has pointerEvents='box-only' and contains a Button. Tapping the Button does what?",
+    "options": [
+      "Button does not receive the touch; the container claims it",
+      "Button fires normally",
+      "Both fire",
+      "The app crashes on box-only with children"
+    ],
+    "correctIndex": 0,
+    "explanation": "box-only makes the container itself the touch target and excludes its subtree from hit-testing.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "Scenario: a card's onLayout logs width 360 on portrait; user rotates the phone and the card becomes width 740. What happens to the logs and why?",
+    "options": [
+      "No new log, onLayout is mount-only",
+      "Log repeats with the old 360 value",
+      "The component remounts with fresh state",
+      "onLayout fires again with the new geometry because layout changed"
+    ],
+    "correctIndex": 3,
+    "explanation": "onLayout is a change notification, so rotation- or resize-driven geometry updates re-fire it with measured values.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```\n<View style={{flex: 1}}>\n  <View style={{flex: 1, backgroundColor: 'blue'}} />\n</View>\n``` on a 700-tall screen. Blue area height?",
+    "options": [
+      "700 minus safe-area/system bars, since nested flex:1 chain fills the screen",
+      "0, flex only works on rows",
+      "Half the screen (350)",
+      "Content height of the empty blue View = 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "flex: 1 propagates through the column chain: outer fills the screen and inner fills the outer, regardless of content.",
+    "docUrl": "https://reactnative.dev/docs/view",
+    "topics": [
+      "core-components",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```\n<Text style={{color: 'blue'}}>Total: <Text style={{color: 'green'}}>42</Text></Text>\n``` Which colours render?",
+    "options": [
+      "All blue",
+      "'Total: ' blue, '42' green (nested override wins for its span)",
+      "All green",
+      "Black and blue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nested Text inherits unset properties but an explicitly set colour on the span replaces the inherited one locally.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<Text numberOfLines={2} ellipsizeMode='clip'>A very long headline indeed</Text>\n```\n\noverflows. What displays at the cut?",
+    "options": [
+      "Middle ellipsis",
+      "Text simply cut off at the second line with no ellipsis",
+      "Tail ellipsis by default",
+      "It wraps to three lines"
+    ],
+    "correctIndex": 1,
+    "explanation": "ellipsizeMode 'clip' truncates silently without inserting an ellipsis marker.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```\n<Text>Read the <Text onPress={openTerms} style={{textDecorationLine: 'underline'}}>terms</Text> now</Text>\n``` Tapping 'terms' does what?",
+    "options": [
+      "Nothing, Text onPress is unsupported",
+      "Calls openTerms and selects the paragraph",
+      "Triggers the parent ScrollView scroll",
+      "Calls openTerms; trailing text is inert"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nested Text with onPress behaves as an inline link region, so only that span's handler fires.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "Scenario: a heading\n\n```\n<Text style={{letterSpacing: 4, fontSize: 16}}>SALE</Text>\n```\n\nsits in a 200dp-wide row. Compared with letterSpacing 0, the heading is?",
+    "options": [
+      "Same measured width",
+      "Shorter because tracking compresses runs",
+      "Centred automatically",
+      "Wider by roughly 4dp per inter-character gap, possibly wrapping sooner"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tracking adds space after glyphs, increasing measured width and advancing the wrap point.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<Text style={{textAlign: 'justify', width: 200}}>long paragraph spanning several lines</Text>\n```\n\nHow do interior lines align?",
+    "options": [
+      "Stretched so both edges align, last line left-aligned",
+      "Left ragged like default",
+      "Centred each line",
+      "Right-aligned"
+    ],
+    "correctIndex": 0,
+    "explanation": "Justify distributes word spacing on all but the last line within the fixed-width text box.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "Scenario: On iOS, <Text selectable suppressHighlighting> is long-pressed. What happens?",
+    "options": [
+      "Selection handles appear with the grey highlight permanently",
+      "The text becomes selectable/copyable without the default highlight background",
+      "Nothing, suppressHighlighting disables selection",
+      "The app crashes on iOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "suppressHighlighting only removes the highlight backdrop during selection; copying remains available.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<Text dataDetectorType='link'>(555) 010-2030</Text>\n```\n\non iOS. Tapping the number does what?",
+    "options": [
+      "Nothing, detectors only underline",
+      "Copies it to AsyncStorage",
+      "Navigates to a route named 'link'",
+      "Opens the phone/call UI for the detected number"
+    ],
+    "correctIndex": 3,
+    "explanation": "iOS data detectors turn recognised phone patterns into tappable actions without explicit link spans.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```\n<Text style={{fontSize: 24, lineHeight: 14}}>Tall glyphs</Text>\n``` Likely visual result?",
+    "options": [
+      "Perfectly spaced three-line paragraph",
+      "Font shrinks to fit 14",
+      "An error at build time",
+      "Cramped/clipped lines because the line box (14) is far smaller than glyphs (24)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Line boxes shorter than the glyphs overlap or clip ascenders/descenders, a classic tight-leading artefact.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<Text style={{fontStyle: 'italic'}}>a <Text style={{fontStyle: 'normal'}}>plain</Text> b</Text>\n```\n\nWhich words are italic?",
+    "options": [
+      "Only 'a' and 'b'; the nested normal span overrides slant",
+      "All of them",
+      "Only 'plain'",
+      "None, fontStyle does not inherit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inheritance fills unset style slots; an explicit fontStyle on the span replaces the parent's italic for that span only.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```\n<Text>Items: {0}</Text>\n``` What renders?",
+    "options": [
+      "Nothing after the colon, 0 is falsy and skipped",
+      "An error, numbers need String()",
+      "Only '0' without the label",
+      "The text 'Items: 0'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inside Text, numeric children (including zero) are stringified and rendered; falsy-skipping applies to conditional patterns outside text content, not numeric text.",
+    "docUrl": "https://reactnative.dev/docs/text",
+    "topics": [
+      "text"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "Scenario: assets icon.png, icon@2x.png, icon@3x.png exist and the phone scale is 3. require('./icon.png') loads which file?",
+    "options": [
+      "icon@3x.png, the scale matching the device",
+      "icon.png always",
+      "All three blended",
+      "icon@2x.png as the middle default"
+    ],
+    "correctIndex": 0,
+    "explanation": "Metro picks the asset variant for the device PixelRatio, giving a 3x display the @3x bitmap.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "Scenario: A remote uri returns 404. Which callbacks fire (with onLoadStart/onLoad/onError/onLoadEnd attached)?",
+    "options": [
+      "onLoadStart, onLoad",
+      "onLoadStart, onError, onLoadEnd — onLoad does not fire",
+      "onLoad only",
+      "None, failures are silent in RN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Error completes the load without success, so the lifecycle is start -> error -> end, which spinners must handle on both branches.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "debugging"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```\n<Image source={tile} style={{width: 120, height: 60}} resizeMode='repeat' />\n``` tile is intrinsically 30x30. What fills the box?",
+    "options": [
+      "One stretched 120x60 copy",
+      "One centred 30x30 image with empty borders only (no tiling)",
+      "A 4-by-2 grid of 30x30 tiles",
+      "A cropped centre region"
+    ],
+    "correctIndex": 2,
+    "explanation": "'repeat' tiles at natural size across the bounds, so a 30px pattern repeats four across and two down.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "Scenario: resizeMode='center' on a 200x200 photo inside a 100x100 style box. What is shown?",
+    "options": [
+      "The photo scaled up to fill",
+      "A stretched 100x100 photo",
+      "Nothing until onLoad",
+      "The photo at natural size centred, excess cropped (or letterboxed if smaller)"
+    ],
+    "correctIndex": 3,
+    "explanation": "center places the image unscaled at the middle, cropping overflow rather than scaling to fit.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "Scenario: onLoadStart={() => setLoading(true)} and onLoadEnd={() => setLoading(false)} on a slow remote image. Spinner behaviour on a 404?",
+    "options": [
+      "Stays spinning forever",
+      "Never starts on error",
+      "Crashes with two terminals",
+      "Stops when onLoadEnd fires even though the load failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "onLoadEnd fires for success and error alike, which is precisely why it is the safe spinner-off hook.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "debugging"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```\n<Image source={require('./photo.png')} />\n``` photo.png is intrinsically 300x150 and no style size is set. Laid-out size?",
+    "options": [
+      "0x0 until remote dimensions arrive",
+      "300x150 intrinsic size (dp-equivalent of the asset)",
+      "Screen width by default",
+      "40x40 touch-target default"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bundled assets expose intrinsic dimensions to layout; remote sources do not, hence the explicit-size advice for uris.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "Scenario: A hero header Image has priority='high' (where supported) while row thumbnails default. On a slow network the expected effect is?",
+    "options": [
+      "Hero is fetched/decoded earlier than low-priority thumbnails",
+      "Hero gets tinted",
+      "Thumbnails are never fetched",
+      "Priority disables caching of the hero"
+    ],
+    "correctIndex": 0,
+    "explanation": "Priority is a scheduling hint so above-the-fold imagery wins bandwidth/decode contention over deferred thumbnails.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```\n<Image source={require('./arrow.png')} style={{tintColor: '#333'}} />\n``` arrow.png is a black silhouette with transparency. Result?",
+    "options": [
+      "Unchanged photo colours",
+      "Silhouette recoloured to #333, transparency preserved",
+      "Fully transparent",
+      "Inverted to white"
+    ],
+    "correctIndex": 1,
+    "explanation": "tintColor multiplies/ replaces non-transparent pixels, which is ideal for monochrome icons and useless for multi-colour photos.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "Scenario: a carousel re-renders with a new uri string in source for the same mounted Image. What does the user see?",
+    "options": [
+      "Placeholder/old frame briefly, then the new image once loaded; onLoad fires for the new source",
+      "Old image until the screen remounts",
+      "Black permanently",
+      "A navigation push"
+    ],
+    "correctIndex": 0,
+    "explanation": "Image responds to source changes by loading the new uri and invoking the load lifecycle again.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "Scenario: A FlatList of remote photos uses Image source objects including width/height metadata plus styles with width 100%. Main benefit before bytes arrive?",
+    "options": [
+      "Server returns smaller files",
+      "Aspect boxes can be reserved, preventing rows jumping from 0 height on load",
+      "Headers are added automatically",
+      "Caching is disabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Known aspect lets layout reserve correct row heights immediately, so arriving images fill space instead of reflowing the list.",
+    "docUrl": "https://reactnative.dev/docs/image",
+    "topics": [
+      "images",
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "Scenario: Row container is 300 wide. Child A: width 100. Child B: flexBasis 150, flexGrow 1. How wide is B?",
+    "options": [
+      "150 exactly",
+      "100, grow splits only without basis",
+      "300, basis ignored under grow",
+      "200 — B grows by the remaining 50 of free space"
+    ],
+    "correctIndex": 3,
+    "explanation": "Free space is 300-100-150=50; B is the only grower, so its basis 150 plus 50 becomes 200.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "Scenario: Row children in tree order are A(order 2), B(order 0), C(order 1), each 50 wide in a 150 container. Left-to-right visual order?",
+    "options": [
+      "A, B, C (tree order preserved)",
+      "C, B, A reversed",
+      "B, C, A by ascending order value",
+      "Random per render"
+    ],
+    "correctIndex": 2,
+    "explanation": "order sorts visual placement ascending (default 0), so B(0) leads, then C(1), then A(2).",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "Scenario: Column container alignItems='stretch', height 400. One child has alignSelf='flex-end' and width 80. Where does it sit horizontally?",
+    "options": [
+      "Stretched to full width like siblings",
+      "Centred",
+      "Right edge, 80 wide, overriding stretch for itself",
+      "It overflows the container"
+    ],
+    "correctIndex": 2,
+    "explanation": "alignSelf overrides the container's alignItems per child; flex-end pins this 80-wide child to the end cross-axis edge.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "Scenario: Row container height 120, default alignItems. A child sets only width 50 (no height). Its rendered height?",
+    "options": [
+      "0",
+      "Its intrinsic content height only",
+      "44 minimum touch target",
+      "120 stretched to the container cross axis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Default stretch fills the cross axis when no explicit cross size is given, so the child becomes 120 tall.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```\n<View style={{alignItems: 'flex-end', justifyContent: 'flex-end', width: 300, height: 200}}>\n  <View style={{position: 'absolute', width: 40, height: 40}} />\n</View>\n``` Where is the absolute child?",
+    "options": [
+      "Top-left corner",
+      "Centred",
+      "Bottom-right corner via its static alignment position",
+      "Outside the parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without offsets the absolute child takes its static position, which alignment sends to the bottom-right corner here.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "Scenario: Wrapped row container width 220, gap via rowGap 10 columnGap 20, items 100x30. How many items per line and what is the second line's y offset from the first?",
+    "options": [
+      "2 per line; second line starts at y=40 (30 height + 10 rowGap)",
+      "1 per line; y=50",
+      "3 per line; y=30",
+      "2 per line; y=30 with no gap counted"
+    ],
+    "correctIndex": 0,
+    "explanation": "100+20+100=220 fits two items; wrapped lines stack by item height plus rowGap, so line two begins at 40.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "Scenario: Column children A(height 50), B(height 50, position relative, top 10), C(height 50). Where is C's top edge?",
+    "options": [
+      "100 — B paints 10 lower but C layout follows as if B were at 50-100",
+      "110 — B's shift pushes C down",
+      "90 — overlap compacts layout",
+      "C is hidden behind B"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relative offsets are paint-only; flow positions are computed from unoffset boxes, so C starts at 100 regardless of B's visual shift.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "Scenario: Row width 320: fixed child 80, plus two flex:1 children. Width of each flex child?",
+    "options": [
+      "160 each (they ignore the fixed child)",
+      "120 each — basis 0 flexes share the remaining 240 equally",
+      "80 each matching the fixed child",
+      "240 each overflowing the row"
+    ],
+    "correctIndex": 1,
+    "explanation": "flex:1 means basis 0 grow 1, so free space 320-80=240 splits evenly into two 120-wide children.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "Scenario: a badge uses marginLeft: -10 inside a row to overlap an avatar edge. What is true of the layout?",
+    "options": [
+      "Negative margins are rejected by Yoga",
+      "The whole row shifts left off-screen",
+      "The badge pulls 10dp into the previous item's space, overlapping by design",
+      "Margins only move paint like top offsets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Negative margins participate in layout by pulling subsequent content back, creating intentional overlap (unlike relative offsets).",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```\n<View style={{flexDirection: 'row', alignItems: 'baseline'}}>\n  <Text style={{fontSize: 12}}>small</Text>\n  <Text style={{fontSize: 28}}>BIG</Text>\n</View>\n``` How are the texts aligned?",
+    "options": [
+      "Their text baselines align on one line",
+      "Bottom edges of the boxes align",
+      "Centres align, small text floats",
+      "Tops align and BIG descenders clip"
+    ],
+    "correctIndex": 0,
+    "explanation": "baseline alignment in a row lines up the typographic baselines, so mixed-size text reads on a shared baseline.",
+    "docUrl": "https://reactnative.dev/docs/flexbox",
+    "topics": [
+      "styling-and-flexbox",
+      "text"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```\nconst s = StyleSheet.create({card: {opacity: 0.5}});\ns.card.opacity = 1;\n<View style={s.card} />\n``` What opacity renders (in a registered-style implementation)?",
+    "options": [
+      "1, mutation updates the registered style",
+      "It throws a frozen-object error everywhere",
+      "Still 0.5 — mutating the returned object does not reliably change the registered definition",
+      "Opacity becomes undefined and defaults to 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Registered styles resolve from their creation-time definition; post-hoc object mutation is not a supported update channel.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```\nstyle={[styles.base, false, undefined, styles.active]}\n``` with active overriding color. Effective style?",
+    "options": [
+      "Throws on false entries",
+      "Base merged with active; false/undefined skipped, active wins conflicts",
+      "Only the first entry applies",
+      "Only falsey entries apply"
+    ],
+    "correctIndex": 1,
+    "explanation": "Style arrays tolerate false/undefined holes uniformly, and later entries win, which is why conditional styles use && guards.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "Scenario: StyleSheet.create({x: {margnTop: 8}}) in development. What surfaces?",
+    "options": [
+      "Nothing, typos are ignored silently",
+      "Margin auto-applies to the closest valid prop (marginTop)",
+      "The app switches to dark mode",
+      "A development warning/error naming the unknown property"
+    ],
+    "correctIndex": 3,
+    "explanation": "create-time validation exists precisely to flag misspelled keys during development before they silently no-op in production.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "debugging"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "Scenario: StyleSheet.flatten([styles.a, [styles.b, {opacity: 0.2}]]) with b setting opacity 0.9. Flattened opacity?",
+    "options": [
+      "0.9 always (registered beats inline)",
+      "0.2 — the later inline entry wins over b",
+      "Average 0.55",
+      "flatten throws on nested arrays"
+    ],
+    "correctIndex": 1,
+    "explanation": "flatten recursively resolves nested arrays in order, so the trailing inline opacity overrides the earlier registered one.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```\n<View style={{...styles.card, opacity: 0.5}} />\n``` inside a memoised row rendered 1,000 times. Cost vs style={[styles.card, {opacity: 0.5}]}?",
+    "options": [
+      "Spread allocates a new unregistered object per row/render, losing stable identity for memoisation",
+      "Spread is faster (native copying)",
+      "Both are identical objects",
+      "Spread merges into the registered style permanently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array composition keeps the registered reference plus one small override, while spreading rebuilds a fresh plain object every render.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "Scenario: A card style sets shadow* props and elevation: 6. On Android what casts the shadow, and on iOS?",
+    "options": [
+      "shadow* on Android, elevation on iOS",
+      "elevation on Android; shadow* props on iOS",
+      "Both props contribute on both platforms",
+      "Neither, RN ignores all shadows"
+    ],
+    "correctIndex": 1,
+    "explanation": "The platforms use incompatible shadow models, so each OS reads its own props and ignores the other's.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```\n<View style={[StyleSheet.absoluteFill, {backgroundColor: 'rgba(0,0,0,0.5)'}]} />\n``` inside a relative parent. What renders?",
+    "options": [
+      "A 0-size invisible view",
+      "A centred square backdrop",
+      "The parent grows to screen size",
+      "A full-parent dim overlay pinned to all edges"
+    ],
+    "correctIndex": 3,
+    "explanation": "absoluteFill pins top/left/right/bottom to 0, so the translucent view covers the parent like a scrim.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "core-components"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "Scenario: 500 rows share styles.card from module scope; parent re-renders with no style changes. Memoised Row props.style identity?",
+    "options": [
+      "New object each render, memo always fails",
+      "Same registered reference, so memo can bail out when other props are stable",
+      "Stringified JSON each time",
+      "Styles are re-registered per row"
+    ],
+    "correctIndex": 1,
+    "explanation": "Module-scope create returns one stable reference reused by all rows and renders, preserving referential equality.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```\n<Text style={[styles.text, {color: theme === 'dark' ? '#fff' : '#000'}]} />\n``` Why is this array form used instead of editing styles.text?",
+    "options": [
+      "styles.text is frozen and shared; the trailing dynamic entry overrides color per theme",
+      "Themes cannot be objects",
+      "Text ignores registered styles",
+      "Editing would switch the app to dark permanently"
+    ],
+    "correctIndex": 0,
+    "explanation": "The registered base stays shared; a trailing per-instance object layers the theme colour because later entries win.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "Scenario: borderBottomWidth: StyleSheet.hairlineWidth on a 3x phone. Rendered separator thickness?",
+    "options": [
+      "One physical pixel (1/3dp) — the thinnest crisp line",
+      "Exactly 3dp",
+      "0, hairline is unsupported on Android",
+      "Font-size dependent"
+    ],
+    "correctIndex": 0,
+    "explanation": "hairlineWidth resolves to 1/PixelRatio dp, snapping the divider to a single physical pixel instead of a blurry fractional line.",
+    "docUrl": "https://reactnative.dev/docs/style",
+    "topics": [
+      "stylesheet",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "Scenario: FlatList windowSize={1} on a fast fling through 10,000 rows. Likely symptom?",
+    "options": [
+      "Brief blank areas while the tiny render window catches up",
+      "Extra blank rows are kept, no symptom",
+      "List cannot scroll at all",
+      "Rows duplicate at the ends"
+    ],
+    "correctIndex": 0,
+    "explanation": "A one-viewport window unmounts aggressively, so fast scrolling outruns cell rendering and flashes blanks.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```\n<FlatList data={items} initialNumToRender={5} maxToRenderPerBatch={5} />\n``` with 500 items. After mount, how many rows are rendered immediately?",
+    "options": [
+      "All 500 at once",
+      "5 initially, then batches of 5 per frame-ish tick",
+      "0 until scrolled",
+      "windowSize worth"
+    ],
+    "correctIndex": 1,
+    "explanation": "initialNumToRender caps the first paint and maxToRenderPerBatch stages the rest, keeping first frame cheap.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "Scenario: scrollToIndex({index: 900}) without getItemLayout on a fresh 1,000-item list. Expected?",
+    "options": [
+      "Failure: onScrollToIndexFailed fires because offset for 900 is unmeasured",
+      "Instant jump to item 900",
+      "List crashes natively",
+      "It scrolls to item 900 after measurement retries automatically always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unrendered offsets are unknown, so the jump fails and the failure callback (or getItemLayout) must handle reaching far indices.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "Scenario: numColumns={3} with item width '33.33%'. After 7 items, the grid shows?",
+    "options": [
+      "7 items in one row overflowing",
+      "Rows of 3, 3, and 1",
+      "Error: numColumns needs SectionList",
+      "3 columns total, rest unmounted"
+    ],
+    "correctIndex": 1,
+    "explanation": "FlatList wraps items into 3-per-row lines, leaving a partial last row of one item.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "Scenario: data=[] and ListEmptyComponent renders 'No results'. The header shows, the footer?",
+    "options": [
+      "Footer also renders below empty message",
+      "Neither header nor footer renders",
+      "onEndReached fires for empty data",
+      "Footer still renders (it is outside item content), empty body replaces items"
+    ],
+    "correctIndex": 3,
+    "explanation": "Header/footer are chrome around the list body; emptiness only swaps the item area for ListEmptyComponent.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "Scenario: onEndReached fetches a page (2s). User sits at the list end; the handler lacks an in-flight guard. Result?",
+    "options": [
+      "One fetch, RN dedupes",
+      "Repeated fetches appending duplicate pages",
+      "Fetch is cancelled automatically",
+      "ListEmptyComponent shows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Threshold firing repeats while parked at the end during the fetch, so unguarded handlers request and append duplicates.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "networking"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```\n<FlatList data={rows} getItemLayout={(_, i) => ({length: 56, offset: 56 * i, index: i})} />\n``` scrolling to far indexes is improved because?",
+    "options": [
+      "Rows become taller",
+      "windowSize is disabled",
+      "Offsets are computed arithmetically without measuring each cell",
+      "Keys become unnecessary"
+    ],
+    "correctIndex": 2,
+    "explanation": "getItemLayout gives the list every offset up front, enabling instant jumps and correct content sizing without rendering all rows.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "Scenario: Horizontal FlatList with getItemLayout length 120 (row width). scrollToIndex(5) targets which offset?",
+    "options": [
+      "120 (only one item)",
+      "600 along the horizontal axis (5*120)",
+      "56-ish vertical default",
+      "Window height"
+    ],
+    "correctIndex": 1,
+    "explanation": "In horizontal mode lengths/offsets are along x, so index 5 sits at 5*120=600dp from the start.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "Scenario: CellComponent wraps cells to measure each for an animation height. Why is this rarely the right layer vs renderItem?",
+    "options": [
+      "Measurement/identity belongs to FlatList cells, but most presentation logic is simpler and safer inside the memoised row itself",
+      "CellComponent cannot wrap rows",
+      "CellComponent breaks keys",
+      "It only works for SectionList"
+    ],
+    "correctIndex": 0,
+    "explanation": "CellComponent is a specialised wrapper; ordinary row work (including memoisation) lives in renderItem without fighting virtualisation internals.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "performance"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "Scenario: A chat FlatList assumes inverted defaults from an old RN version; on new version messages render text-upside-down at the bottom. First check?",
+    "options": [
+      "Data order only (reverse the array)",
+      "keyExtractor values",
+      "inverted prop and the version's legacyInvertedDefault behaviour",
+      "windowSize"
+    ],
+    "correctIndex": 2,
+    "explanation": "The inverted default changed across versions (hence legacyInvertedDefault); explicitly setting inverted makes chat orientation version-proof.",
+    "docUrl": "https://reactnative.dev/docs/flatlist",
+    "topics": [
+      "lists-and-scrolling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "Scenario: From Details, navigation.navigate('Details', {id: 2}) when Details(id 1) is already on the stack. Result?",
+    "options": [
+      "A second Details is pushed",
+      "Nothing happens (name already active)",
+      "App resets to Home",
+      "Existing Details is popped-to and its params merge to id 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "navigate deduplicates by name: it returns to the existing route and merges new params instead of stacking a copy like push.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "Scenario: linking config maps 'shop/product/:id' to Product. A notification opens myapp://shop/product/42. Product reads?",
+    "options": [
+      "Nothing, deep links cannot carry params",
+      "42 as a number automatically",
+      "route.params.id === '42' (string from the path)",
+      "The full URL as the screen name"
+    ],
+    "correctIndex": 2,
+    "explanation": "Path segments become string params unless a parse function converts them, so id arrives as '42'.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "networking"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "Scenario: Two pushed Details screens have route.params {id:1} (key a) and {id:2} (key b). What distinguishes them for useFocusEffect cleanup?",
+    "options": [
+      "route.key — each instance has a unique key",
+      "Screen name 'Details'",
+      "Tab index both -1",
+      "Their titles"
+    ],
+    "correctIndex": 0,
+    "explanation": "Keys are per-instance identity, so focus effects and per-screen state can tell duplicate names apart.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```\nnavigation.setParams({sort: 'price'});\n``` on a screen whose params were {q: 'shoes', sort: 'new'}. Params afterwards?",
+    "options": [
+      "{sort: 'price'} only",
+      "{q: 'shoes', sort: 'price'} — setParams merges",
+      "Unchanged, params are read-only",
+      "{q: 'shoes'} with sort removed"
+    ],
+    "correctIndex": 1,
+    "explanation": "setParams merges into existing params, letting a screen patch one field without resending the rest.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "Scenario: user switches tabs away from a scrolled Feed tab and back repeatedly. Default mobile tab behaviour for Feed's scroll/state?",
+    "options": [
+      "Reset to top, state cleared each switch",
+      "Preserved — tab screens stay mounted with scroll and local state",
+      "Feed unmounts on its first switch only",
+      "NavigationContainer remounts everything"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tabs keep screens mounted by default, so returning restores exactly where the user left the tab.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "Scenario: Root navigator renders AuthStack when token==null else AppTabs, reading token from state. After login sets token, what transitions?",
+    "options": [
+      "AuthStack stays, token ignored",
+      "Root swaps to AppTabs; back cannot return to Login stack because it unmounted",
+      "Both stacks visible",
+      "A push animation to Login occurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conditional root rendering gates flows by auth state; unmounting the auth stack removes it from history entirely.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```\nconst filter = useState(() => route.params?.filter ?? 'all')[0];\n``` then navigate merges a new filter. Screen shows?",
+    "options": [
+      "New filter instantly",
+      "Parent unmounts the screen",
+      "Initial filter still — useState initialiser ran once, params prop is the live source",
+      "Crash from stale closure"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seeding state from params freezes the first value; param-driven UI should read route.params directly (or key by param to reset).",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "Scenario: A pasted param object contains a function callback. On reload with persisted navigation state, what breaks?",
+    "options": [
+      "Non-serializable params cannot be restored/rehydrated, causing warnings and lost values",
+      "Nothing, functions serialise to JSON",
+      "The native stack crashes",
+      "Metro recompiles the function"
+    ],
+    "correctIndex": 0,
+    "explanation": "Persisted state/restoration and deep links need serializable params; functions and class instances vanish or warn on rehydrate.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "storage"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "Scenario: Detail screen runs navigation.setOptions({title: item.name}) in a layout effect after load. Before load, header shows?",
+    "options": [
+      "item.name guaranteed",
+      "Blank forever",
+      "route.params.id stringified as title only",
+      "The navigator's default/static title until the effect sets the dynamic one"
+    ],
+    "correctIndex": 3,
+    "explanation": "setOptions updates the header imperatively after data arrives; until then the static/default title is what the navigator prepared.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "hooks"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "Scenario: Android low-memory device, deep native stack with detachInactiveScreens enabled. Covered screens behave how?",
+    "options": [
+      "All native views stay fully attached",
+      "Stack is truncated to 2 screens",
+      "Inactive screens detach natively (views freed) while JS navigation state remains restorable",
+      "App uses AsyncStorage for screens"
+    ],
+    "correctIndex": 2,
+    "explanation": "Detachment is a memory optimisation: native surfaces are released for covered routes without losing their place in navigation state.",
+    "docUrl": "https://reactnavigation.org/docs/getting-started",
+    "topics": [
+      "navigation",
+      "performance",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```\nfunction Draft({value}) { const [d, setD] = useState(value); return <Text>{d}</Text>; }\n``` Parent changes value from 'a' to 'b'. Draft shows?",
+    "options": [
+      "'b', state follows props",
+      "'a' until parent remounts it with a new key, which resets state to 'b'",
+      "'b' after a delay, state always follows props eventually",
+      "Runtime error"
+    ],
+    "correctIndex": 1,
+    "explanation": "useState(initial) captures only the first render's value; resync requires re-seeding logic or a key change to remount with new initial state.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "Scenario:\n\n```\n<Row key={item.id} item={item} />\n```\n\nlist reorders; a row had a local 'liked' useState. With stable ids, liked state?",
+    "options": [
+      "Lost on every reorder",
+      "Moves to whichever row lands in that position",
+      "Travels with the item (state follows key identity)",
+      "Copied to AsyncStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Keys define identity across renders, so reordered rows keep their component instances and local state attached to the item.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```\nconst add = () => { items.push(x); setItems(items); };\n``` with a memoised list. Why may the new item not appear?",
+    "options": [
+      "push mutates dispatch",
+      "push is banned in RN",
+      "Same array reference after mutation, so React/memo see no change and bail out",
+      "The item was added to props instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mutation keeps the reference identical; setItems(sameArray) is an Object.is bail-out, hence immutable updates create a new array.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "Scenario: Parent computes const count = list.length during render and also stores it with setCount(list.length) in every mutator. Risk illustrated?",
+    "options": [
+      "None, redundant but safe",
+      "Double source of truth: a missed mutator path leaves count stale while derived render-time count cannot drift",
+      "count becomes AsyncStorage",
+      "React forbids derived values"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keeping the same fact in two places requires syncing at every change site; deriving during render makes drift impossible.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "Scenario: A header badge and a cart screen both need the cart count; quantity stepper is only on the cart screen. Where does count state belong?",
+    "options": [
+      "AsyncStorage read by both independently",
+      "Duplicated useState in both, synced by timers",
+      "In route params of the cart screen",
+      "Lifted to their common ancestor (or context/store) with the stepper writing via callback/setter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shared ownership dictates lifting: one source at the common ancestor, one writer API, both readers consistent.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```\n<Child theme={theme} data={store} />\n``` store object identity changes only when its slice changes, but theme toggles. Regressions expected for memoised Child?",
+    "options": [
+      "Any prop identity change (theme) re-renders Child even if it only reads data — broad props widen re-renders",
+      "Child re-renders only when data changes",
+      "Memo ignores all prop changes",
+      "Child reads AsyncStorage instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "Memo compares every prop shallowly; passing unrelated changing props defeats it, so narrow the props each leaf actually needs.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "Scenario: key={selectedUser.id} wraps an edit form seeded by useState(prop). Selecting a different user resets the draft because?",
+    "options": [
+      "Props mutate the draft automatically",
+      "New key = new identity, React remounts and useState re-seeds from the new prop",
+      "The form reads AsyncStorage",
+      "Keys trigger navigation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Key-driven remount is the sanctioned reset for seeded draft state when the entity identity changes.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```\nconst onSelect = useCallback(id => choose(id), []);\n``` passed to memoised rows while parent re-renders for unrelated state. Rows?",
+    "options": [
+      "Re-render due to callback identity",
+      "Always re-render with useCallback present",
+      "Can bail out if item/onSelect props are stable",
+      "Crash from empty deps"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stable callback plus stable item references satisfy memo, so unrelated parent renders do not cascade into rows.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "Scenario: a child mutates props.user.name = 'x' then calls onSave. The parent's next render may revert or corrupt because?",
+    "options": [
+      "onSave is ignored",
+      "Props are parent-owned inputs; mutation makes renders impure and the value can be overwritten/discarded inconsistently",
+      "Name must live in AsyncStorage",
+      "Children cannot call callbacks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mutating props breaks the one-way data flow contract and interacts badly with double/concurrent renders; updates must flow back via callbacks/state.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```\n<Layout title={title}>{content}</Layout>\n``` where content is a variable element created once in the parent. A memoised Layout re-rendering?",
+    "options": [
+      "Elements are always re-created by JSX position",
+      "Memo cannot receive children",
+      "content identity is stable (same element object), helping memo bail when title unchanged",
+      "title is stored in state automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reusing the same element object preserves children referential equality, one of the few ways composition can keep memo effective.",
+    "docUrl": "https://react.dev/learn/state-a-components-memory",
+    "topics": [
+      "state-and-props",
+      "performance"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```\nuseLayoutEffect(() => { measureRef.current?.measureInWindow((x,y,w,h)=>setSize(w)); }, []);\n``` Why layout effect here instead of useEffect?",
+    "options": [
+      "Layout effects run on native thread",
+      "Measurement/setSize happens before paint, avoiding a flash of wrong size",
+      "It persists size to AsyncStorage",
+      "Effects cannot read refs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synchronous layout-phase updates commit before display, so measured corrections do not flicker a frame of wrong geometry.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```\nuseEffect(() => { fetchUser(userId); }, []);\n``` userId changes 1 -> 2 -> 3. Fetches?",
+    "options": [
+      "For 1, 2 and 3",
+      "None",
+      "For 3 only retroactively",
+      "Only for 1 — empty deps capture the mount closure, later userId changes are invisible"
+    ],
+    "correctIndex": 3,
+    "explanation": "Missing dependency means the effect never re-runs, so it acts on the stale mount-time userId (classic stale closure).",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```\nconst inc3 = () => { setN(n => n + 1); setN(n => n + 1); setN(n => n + 1); };\n``` Starting n=0, one tap final n?",
+    "options": [
+      "1 (last write wins)",
+      "It throws in StrictMode",
+      "0 until next render",
+      "3 (functional updates chain on queued state)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each updater receives the previous queued result, so three increments compose to +3 in one batch.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "Scenario: scroll offset is kept in a ref updated from onScroll, and a button reads ref.current on press (no re-render needed). Why ref over state?",
+    "options": [
+      "Refs persist to disk",
+      "Updating per scroll event in state would re-render the screen every frame; the ref reads latest silently on demand",
+      "State cannot hold numbers",
+      "Refs animate natively"
+    ],
+    "correctIndex": 1,
+    "explanation": "High-frequency values that do not drive UI belong in refs; state would churn renders for data nobody displays per-frame.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "Scenario: useCallback(() => save(userId), [userId]) passed to a memoised child; userId stays 5 across renders. Callback identity?",
+    "options": [
+      "New every render regardless",
+      "Stable while userId is 5, lets the memoised child bail out",
+      "Changes when parent re-renders",
+      "Stored in AsyncStorage between renders"
+    ],
+    "correctIndex": 1,
+    "explanation": "useCallback caches by deps, so unchanged userId returns the identical function, preserving memo effectiveness.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "Scenario: A component uses useContext(ThemeContext) but no Provider is mounted in a test. It receives?",
+    "options": [
+      "The createContext default value (safe placeholder or undefined per its definition)",
+      "A crash at first render",
+      "A fresh provider automatically",
+      "Navigation state"
+    ],
+    "correctIndex": 0,
+    "explanation": "Absent a provider, the default value is the contract; tests/renders must either mount a provider or design a sane default.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props",
+      "debugging"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```\nconst [s, dispatch] = useReducer(reducer, {status: 'idle'});\ndispatch({type: 'START'});\n``` reducer returns {status: 'loading'} for START. s.status?",
+    "options": [
+      "'loading' — reducer computes the next state from action",
+      "'idle' until remount",
+      "Action object itself",
+      "Unchanged, dispatch needs useState"
+    ],
+    "correctIndex": 0,
+    "explanation": "dispatch feeds the pure reducer, whose transition result becomes the new state, centralising valid status changes.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "Scenario: TextInput query state updates per keystroke; the FlatList filters by useDeferredValue(query). Typing fast feels how?",
+    "options": [
+      "Input blocks until filtering finishes",
+      "List never updates",
+      "Keyboard closes each keystroke",
+      "Input stays responsive; list lags briefly on the deferred query then catches up"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deferred value deprioritises the expensive list render so urgent input commits first, then the filter result lands.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "performance",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```\nfunction useFlag() { if (ready) { const [x] = useState(0); } return null; }\n``` ready toggles false->true between renders. Result?",
+    "options": [
+      "Works, conditional hooks are fine when stable-ish",
+      "Hook order violation error — hook count changed between renders",
+      "Only a lint hint, no runtime issue",
+      "Ready is read as a ref"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hooks must be unconditional because React tracks them by call order; skipping useState on one render corrupts the slot mapping.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "Scenario: a discarded concurrent render increments countRef.current during render, then the committed render reads it. Problem?",
+    "options": [
+      "None, refs are transactional",
+      "Refs reset on discard",
+      "The discarded render's mutation leaks into committed output — ref writes during render are impure and order-dependent",
+      "Only class components have this issue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Concurrent React may throw away renders, so side effects during render (like ref mutation) cannot be trusted to match what commits.",
+    "docUrl": "https://react.dev/reference/react/hooks",
+    "topics": [
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```\n<TextInput value={v} onChangeText={setV} inputMode='email' keyboardType='email-address' />\n``` The combination mainly gains?",
+    "options": [
+      "Email-appropriate keyboard plus semantic/autofill intent for the platform",
+      "Faster typing only",
+      "Secure entry automatically",
+      "Placeholder styling"
+    ],
+    "correctIndex": 0,
+    "explanation": "keyboardType chooses keys while inputMode/textContentType declare intent, together improving keypad, autofill and Return behaviour for emails.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "Scenario: onChangeText shows 'Invalid' at 3 characters of a 8-char minimum password, submit also validates. Better UX pattern?",
+    "options": [
+      "Only submit validation, no live hints ever",
+      "Block typing past invalid states entirely",
+      "Live-format hints while typing, authoritative minimum-length check on submit/blur (touched-aware)",
+      "Validate against the server per keystroke"
+    ],
+    "correctIndex": 2,
+    "explanation": "Immediate per-keystroke errors nag mid-typing; touched/submit gating keeps hints timely without crying wolf.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "Scenario: A code field sets contextMenuHidden (where supported) and long-press paste is attempted. Result?",
+    "options": [
+      "Paste menu suppressed for this field only",
+      "All clipboard access app-wide disabled",
+      "Field becomes read-only",
+      "App crashes on Android"
+    ],
+    "correctIndex": 0,
+    "explanation": "The prop scopes menu suppression to that input, useful for OTP fields where manual entry is intended.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```\n<TextInput ref={emailRef} defaultValue='' /> // uncontrolled, three fields\n``` Submitting gathers values how?",
+    "options": [
+      "Via refs (ref.current.value-equivalents / onSubmitEditing data) because no state mirrors the text",
+      "From a single state object automatically",
+      "From AsyncStorage",
+      "Impossible without converting to controlled"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uncontrolled fields keep text natively, so submission reads through refs/handlers instead of one controlled state object.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "hooks"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "Scenario: errors should not appear until a field is left. onBlur sets touched[name]=true and errors render only when touched. Before blur, an invalid email shows?",
+    "options": [
+      "Red error immediately",
+      "Focus is stolen back",
+      "KeyboardType changes",
+      "No error yet (pristine), even though internally invalid"
+    ],
+    "correctIndex": 3,
+    "explanation": "Touched-gating separates validity (computed always) from visibility (after interaction), avoiding premature error shouting.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "Scenario: An SMS code field has textContentType='oneTimeCode'. On iOS when the text arrives, the user gets?",
+    "options": [
+      "A dark-mode code field",
+      "An autofill suggestion offering to insert the received code",
+      "Secure masking of digits",
+      "Automatic submission to the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Declaring one-time-code intent lets iOS surface the SMS code above the keyboard for one-tap insertion.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```\n<TextInput placeholder='Search' placeholderTextColor='#999' style={{color: '#000'}} />\n``` Empty vs typed text colours?",
+    "options": [
+      "Both #999",
+      "Both #000",
+      "Placeholder inherits style color #000",
+      "Placeholder #999 when empty; entered text #000"
+    ],
+    "correctIndex": 3,
+    "explanation": "placeholderTextColor styles only the empty-state hint; style.color governs actual entered text.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "Scenario: every keystroke awaits AsyncStorage.setItem('draft', wholeForm). Typing lags and abandoned drafts persist. Better?",
+    "options": [
+      "Debounce/persist on blur or submit boundaries instead of per keystroke",
+      "Keep it, persistence is free",
+      "Store in route params per key",
+      "Clear storage on each key"
+    ],
+    "correctIndex": 0,
+    "explanation": "Disk I/O per keystroke hurts responsiveness and saves junk; meaningful-boundary persistence fixes both.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "storage",
+      "performance"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```\n<TextInput multiline style={{height: 80}} value={bio} onChangeText={setBio} />\n``` Long bio beyond 80dp does what?",
+    "options": [
+      "Pushes the whole screen taller forever",
+      "Truncates at 80dp permanently",
+      "Scrolls internally within the 80dp field",
+      "Opens a second input"
+    ],
+    "correctIndex": 2,
+    "explanation": "A bounded multiline field scrolls its content internally instead of growing layout indefinitely.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "Scenario: Pay button remains enabled during a 3s payment request; user double-taps. Likely outcome without a guard?",
+    "options": [
+      "Second tap ignored by RN automatically",
+      "Keyboard dismisses and cancels",
+      "Navigation resets the form",
+      "Duplicate payment submissions (double charge risk)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Async submit windows need an in-flight (disabled/loading) guard; mobile has no inherent double-tap deduplication.",
+    "docUrl": "https://reactnative.dev/docs/textinput",
+    "topics": [
+      "inputs-and-forms",
+      "networking"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```\n<Pressable onPressRetainOffset={false} onPress={save}>\n``` Finger starts on the button, slides 20dp outside, releases continuing to hold outside then returns and releases inside. onPress?",
+    "options": [
+      "Fires on the final inside release (retain default forgiving behaviour)",
+      "Fires at slide-out moment",
+      "Fires twice",
+      "Does not fire for the excursion pattern with retain disabled until re-press inside"
+    ],
+    "correctIndex": 3,
+    "explanation": "With retain-offset disabled the press is cancelled by leaving bounds (like strict native buttons) and must start again inside.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "Scenario: a drawer edge View uses onStartShouldSetResponderCapture returning true for edge touches. Child buttons near the edge?",
+    "options": [
+      "Still get all touches (capture does nothing)",
+      "Crash on capture",
+      "Only work on iOS",
+      "Lose those edge touches to the drawer claim during capture phase"
+    ],
+    "correctIndex": 3,
+    "explanation": "Capture runs ancestors first, so a true return claims the touch before it descends to children — the intended drawer gesture takeover.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "Scenario: A 28x28 icon Pressable uses hitSlop={12} all sides. Effective touch target is about?",
+    "options": [
+      "28x28 still (hitSlop is visual)",
+      "12x12",
+      "44x44 exactly forced by RN",
+      "52x52 (28 + 12 + 12 per axis)"
+    ],
+    "correctIndex": 3,
+    "explanation": "hitSlop expands the hit rect invisibly, turning a small glyph into a roughly 52dp target without changing pixels.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "Scenario: PanResponder gestureState.numberActiveTouches becomes 2 mid-drag. Correct interpretation?",
+    "options": [
+      "A second finger joined; pinch/multitouch handling may begin (custom logic or a gesture library)",
+      "The pan ended",
+      "ScrollView took over",
+      "The view was unmounted"
+    ],
+    "correctIndex": 0,
+    "explanation": "Active-touch count tracks fingers in this gesture, signalling possible pinch onset that simple PanResponder code usually delegates out.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "Scenario: a row Pressable in a FlatList fires onPress when the user meant to scroll the list. First adjustments to try?",
+    "options": [
+      "Remove the Pressable entirely",
+      "Increase windowSize",
+      "Set accessibilityRole='link'",
+      "delayPressIn on the row and/or responder negotiation so scroll wins intent, keeping tap for settled presses"
+    ],
+    "correctIndex": 3,
+    "explanation": "Press-vs-scroll arbitration is resolved by delaying press activation so genuine scrolls claim the touch first.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "Scenario: A draggable card's onResponderTerminationRequest returns false when the parent ScrollView asks to take the touch. Result?",
+    "options": [
+      "ScrollView always wins regardless",
+      "Both scroll and drag proceed identically",
+      "App terminates the gesture system",
+      "The card keeps the responder and continues dragging; scroll is refused the touch"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning false refuses termination, which is how a child drag can defend its touch against an ancestor scroll takeover.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```\n<Pressable delayPressOut={250} onPress={go}>\n``` A fast tap's pressed visual?",
+    "options": [
+      "Lingers ~250ms after release before navigation feedback completes",
+      "Never shows",
+      "Delays onPress by 250ms of network time",
+      "Repeats onPress after 250ms"
+    ],
+    "correctIndex": 0,
+    "explanation": "delayPressOut holds the release callback/visual so quick taps still register perceptible feedback before transitioning.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "Scenario: a transparent full-screen View (no handlers, pointerEvents default) overlays content during loading. Taps underneath?",
+    "options": [
+      "Pass through (no handler = no claim)",
+      "Are blocked — the topmost auto view claims hit-testing even with no onPress",
+      "Only work on iOS",
+      "Fire the loading spinner"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hit-testing honours topmost auto views regardless of handlers; pointerEvents='none' is required for true pass-through overlays.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "Scenario: A custom tappable View has accessibilityRole='button' but is 16x16 with no hitSlop. Accessibility/usability verdict?",
+    "options": [
+      "Fine, role fixes size needs",
+      "16dp is the platform minimum enforced",
+      "Role promises a button but the target is unusably small for touch and switch users; grow hit area to ~44dp",
+      "Role should be 'text' instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "Announced semantics and physical operability must match; tiny targets fail motor-access guidance despite correct labelling.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "Scenario: parent View grants responder on capture for a carousel while inner Pressables expect taps. Taps on buttons?",
+    "options": [
+      "Parent claims first in capture, buttons may starve unless capture returns false for tap-intent touches",
+      "Buttons win (capture is advisory)",
+      "Both fire always",
+      "Capture only affects mouse"
+    ],
+    "correctIndex": 0,
+    "explanation": "Capture-phase claiming pre-empts descendants, so greedy ancestors must selectively decline to preserve child taps.",
+    "docUrl": "https://reactnative.dev/docs/handling-touches",
+    "topics": [
+      "gestures-and-touch",
+      "core-components"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```\nconst x = new Animated.Value(0);\nAnimated.event([null, {dx: x}], {useNativeDriver: true})(e, gestureState);\n``` where gestureState.dx is 40. x becomes?",
+    "options": [
+      "40, dx is mapped directly onto x",
+      "0 (events cannot set values)",
+      "Random spring result",
+      "A new Value object"
+    ],
+    "correctIndex": 0,
+    "explanation": "Animated.event binds the gesture field to the value, so drag distance drives x without setState per move.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "Scenario: drawer animates left: -300 -> 0 on JS driver and janks; switching to transform translateX with useNativeDriver fixes because?",
+    "options": [
+      "Transform runs on the compositor/native side without per-frame JS layout, while left forces Yoga relayout each frame",
+      "translateX is serialisable",
+      "left is unsupported in new RN",
+      "Native driver adds springs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layout-affecting properties invalidate measuring every frame; transforms move the rendered layer cheaply and can stay native-side.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "Scenario: Animated.spring(v, {toValue: 1, tension: 40, friction: 7}) vs the same with friction 20 (stiffer damping). Feel difference?",
+    "options": [
+      "Durations identical (friction unused)",
+      "Bounciness never overshoots in RN",
+      "Lower friction overshoots/bounces more before settling; higher friction settles calmer",
+      "Friction changes outputRange"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spring damping governs overshoot: low friction rings past the target, high friction critically damps toward it.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "Scenario: user grabs a mid-flight card; handler calls v.stopAnimation() then maps touch to v. Why stop first?",
+    "options": [
+      "Otherwise the running animation keeps overwriting the value the gesture wants to set",
+      "Stop is cosmetic",
+      "Stop triggers navigation",
+      "Values reset to 0 on grab"
+    ],
+    "correctIndex": 0,
+    "explanation": "A live animation and a gesture both writing one value fight; stopping freezes the current position as the gesture's starting point.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "Scenario: v.interpolate({inputRange: [0, 0.5, 1], outputRange: [0, 100, 50]}) evaluated at 0.75 gives?",
+    "options": [
+      "100 clamped",
+      "50",
+      "75 (midway between the 100 and 50 stops)",
+      "An error for descending ranges"
+    ],
+    "correctIndex": 2,
+    "explanation": "Piecewise interpolation between stops 0.5->100 and 1->50 puts 0.75 exactly halfway at 75.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "Scenario: an Animated value listener calls setState; component unmounts without removing the listener. Symptom risk?",
+    "options": [
+      "Nothing, listeners auto-clean",
+      "Navigation resets values",
+      "Styles freeze",
+      "Leaked listener keeps firing and setStates an unmounted component (warning/log noise)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Listeners outlive components unless removed; effect cleanup pairing addListener with removal prevents leaks.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "hooks",
+      "debugging"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "Scenario: LayoutAnimation.configureNext(preset) then setState on Android (legacy setup) shows no animation. Missing step?",
+    "options": [
+      "useNativeDriver:true somewhere",
+      "A spring config",
+      "Metro reload",
+      "UIManager.setLayoutAnimationEnabledExperimental(true) opt-in on Android"
+    ],
+    "correctIndex": 3,
+    "explanation": "Android historically gates LayoutAnimation behind the experimental UIManager flag; without it configureNext is a silent no-op there.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "Scenario: OS reduce-motion is on, but a hero parallax slides 300dp on scroll. Correct handling?",
+    "options": [
+      "Shorten/disable the parallax movement while keeping content/state transitions",
+      "Ignore, iOS settings don't reach RN",
+      "Disable all animations including opacity feedback of buttons",
+      "Force light mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reduced-motion guidance removes large non-essential displacements (parallax/slides) while retaining essential state/opacity changes.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "accessibility"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "Scenario: opacity = Animated.multiply(scale, fade) with both values changing. Dependent styles update?",
+    "options": [
+      "Only via setState listeners",
+      "Never, multiply is static",
+      "Derived node recomputes in the animation graph without JS re-renders",
+      "On navigation only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Derived Animated nodes compose values declaratively, updating at animation speed off the render path.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "Scenario: a JS-driven (no native driver) opacity animation stutters while a FlatList flings. Root cause and fix?",
+    "options": [
+      "Opacity cannot animate",
+      "Per-frame JS/bridge work contends with scroll rendering; useNativeDriver moves frames off JS",
+      "FlatList blocks opacity",
+      "Springs are required for opacity"
+    ],
+    "correctIndex": 1,
+    "explanation": "JS-thread frame production competes with list work; native-driver animations run without that contention.",
+    "docUrl": "https://reactnative.dev/docs/animated",
+    "topics": [
+      "animations",
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```\nconst res = await fetch(url);\nconsole.log('ok?', res.ok); // url returns 404 with JSON body\n``` Log and required handling?",
+    "options": [
+      "fetch threw, catch handles it",
+      "resolves with ok=false, status 404; code must branch on ok/status rather than catch",
+      "ok=true because fetch succeeded",
+      "res.json() throws automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Transport success with HTTP failure is a resolved response; only network-level failures reject, so status checks are the error path.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "debugging"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```\nconst res = await fetch(deleteUrl, {method: 'DELETE'});\nif (res.status === 204) setDeleted(true);\nconst data = await res.json();\n``` 204 branch hits json(). Result?",
+    "options": [
+      "json() throws parse error on the empty body — branch must skip parsing",
+      "data = null cleanly",
+      "data = {}",
+      "Fetch retries automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "204 means no content; parsing an empty body throws, so status must gate body parsing.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "debugging"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "Scenario: a search fetch hangs 60s on a stalled connection; the screen has no timeout. Proper deadline pattern?",
+    "options": [
+      "Signal alone, it times out by itself",
+      "AbortController plus a timer (e.g. setTimeout abort / AbortSignal.timeout) to cancel at the deadline and show an error",
+      "Retry immediately in a loop",
+      "Increase windowSize"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cancellation capability (signal) plus a deadline timer gives the fetch a bounded lifetime with a recoverable timeout state.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "Scenario: Web version stays logged in via cookies; RN fetch sends no Cookie and the API returns 401. Likely cause?",
+    "options": [
+      "RN fetch cannot send headers",
+      "The API blocks mobile user agents",
+      "Metro strips cookies",
+      "Mobile fetch does not automatically share browser cookie behaviour; credentials/cookie handling is platform-specific and must be configured"
+    ],
+    "correctIndex": 3,
+    "explanation": "Assuming web session cookies is a classic porting bug; RN needs explicit credentials handling or token auth per platform behaviour.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```\nfetch(base + '/search?q=' + userInput);\n``` userInput is 'a&admin=true'. Server receives?",
+    "options": [
+      "One param q='a&admin=true'",
+      "An encoded space automatically",
+      "A 414 URI-too-long always",
+      "q='a' plus a spoofed admin=true param — unencoded concatenation corrupts boundaries"
+    ],
+    "correctIndex": 3,
+    "explanation": "Raw & splits parameters; encodeURIComponent/URLSearchParams preserves one logical value and prevents parameter injection.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "Scenario: optimistic like increments instantly; server replies 409 (already liked differently). Correct client behaviour?",
+    "options": [
+      "Keep optimistic value, it is source of truth",
+      "Retry POST forever",
+      "Clear AsyncStorage",
+      "Roll back the optimistic change (and derived counts) and show the server state/error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Optimism is provisional: rejection requires compensating local changes so UI reconverges with server truth.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "Scenario: POST /charge times out ambiguously (request may have landed). Auto-retry decision?",
+    "options": [
+      "Retry 3 times blindly, timeouts are safe",
+      "Switch to GET and retry",
+      "POST again with a new key",
+      "Do not blind-retry non-idempotent charge; reconcile via idempotency key/status endpoint instead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ambiguous timeouts on non-idempotent operations risk double charges; safe retry needs idempotency keys or server reconciliation.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```\nfetch(url, {headers: {Authorization: 'Bearer ' + token}});\nconsole.log(token);\n``` Review finding?",
+    "options": [
+      "Fine, tokens are public",
+      "Header must be lowercase only",
+      "Bearer requires HTTP not HTTPS",
+      "Token must not be logged or stored in plaintext AsyncStorage; use secure storage and redacted logs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bearer tokens are account credentials; logging or plaintext persistence leaks them, so secure storage and log hygiene are mandatory.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "Scenario: Five screens each hand-roll base URL, auth header and 401 handling, and they drift. Central API client fixes by?",
+    "options": [
+      "Removing status checks everywhere",
+      "Disabling fetch caching",
+      "Enforcing one base URL, auth injection, refresh-on-401 and error mapping for all calls",
+      "Moving logic into StyleSheet"
+    ],
+    "correctIndex": 2,
+    "explanation": "A single client makes cross-cutting network policy uniform instead of copy-pasted (and divergent) per screen.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "Scenario: token expires; eight parallel calls all get 401. Proper refresh flow?",
+    "options": [
+      "Eight parallel refresh calls, then eight retries",
+      "Single-flight refresh (one exchange), store new token, retry each original request once",
+      "Retry originals without refreshing",
+      "Force logout on first 401"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deduplicated refresh prevents stampedes/token invalidation races and bounds retries to one per request.",
+    "docUrl": "https://reactnative.dev/docs/network",
+    "topics": [
+      "networking",
+      "storage"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "Scenario: login writes prefs with four sequential awaited setItem calls; app killed after the second. On relaunch prefs are?",
+    "options": [
+      "All four or none (atomic)",
+      "Possibly two new + two old — sequential writes are not a transaction",
+      "None, kill rolls back all",
+      "Written to server instead"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without transactional grouping a crash mid-sequence leaves a mixed generation; multiSet narrows but does not abolish that window.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "Scenario: Two libraries both use key 'session'. App logout removes 'session'. Symptom?",
+    "options": [
+      "Nothing, keys are namespaced automatically",
+      "Keys are encrypted per library",
+      "Removal targets the last writer only",
+      "The other library's session is also deleted — flat store needs prefixed keys like 'app:session'"
+    ],
+    "correctIndex": 3,
+    "explanation": "One flat string map means unprefixed keys collide across features/libraries; namespacing scopes ownership and clears.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "Scenario: user deletes and reinstalls the app; onboarding flag in AsyncStorage?",
+    "options": [
+      "Restored from sandbox backup automatically",
+      "Gone with the uninstalled sandbox; flag returns to first-run default",
+      "Uploaded to the server at uninstall",
+      "Kept in device keychain by default"
+    ],
+    "correctIndex": 1,
+    "explanation": "App-sandbox storage dies with uninstall; surviving reinstall requires server-side account state, not device keys.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```\nconst keys = await AsyncStorage.getAllKeys();\nconst vals = await AsyncStorage.multiGet(keys);\n``` with 20,000 keys at launch. Expected cost?",
+    "options": [
+      "Heavy: loading/bridging the whole string map at launch; small-key design needed",
+      "Trivial, AsyncStorage is a database",
+      "Impossible, getAllKeys caps at 100",
+      "Faster than one getItem"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bulk reads materialise every value across the bridge; AsyncStorage suits small preference sets, not 20k-record datasets.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "performance"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "Scenario: prefs object {theme:'dark', v:1} saved by old app version; new version expects {theme, v:2, fontScale}. Launch read does?",
+    "options": [
+      "Crashes on missing fontScale",
+      "Sends object to server for repair",
+      "Version-aware migration/default-fill (and re-save) instead of trusting the old shape",
+      "Deletes all keys"
+    ],
+    "correctIndex": 2,
+    "explanation": "A stored version field lets launch migrate legacy shapes forward with defaults rather than propagating undefined fields.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```\nawait AsyncStorage.setItem('flag', 'null');\n(await AsyncStorage.getItem('flag')) === null;\n``` Result?",
+    "options": [
+      "true — stored 'null' parses back automatically",
+      "Throws on reading 'null'",
+      "false — the string 'null' (4 chars) is not null; use removeItem for absence",
+      "getItem returns undefined for strings"
+    ],
+    "correctIndex": 2,
+    "explanation": "AsyncStorage returns strings verbatim; absence (removeItem) and the literal string 'null' are observably different to keys and equality.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "Scenario: auth token is read from AsyncStorage in a rooted-device forensic dump. Process failure?",
+    "options": [
+      "None, AsyncStorage is encrypted at rest",
+      "Secrets belonged in platform secure storage (Keychain/Keystore), not plaintext sandbox files",
+      "Tokens should be in route params",
+      "getItem encrypted it on read"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plaintext sandbox storage (plus backups/logs) exposes tokens; OS keystores are the required home for credentials.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "networking"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```\ntry { data = JSON.parse(raw); } catch { data = defaults; }\n``` raw is '{corrupt'. Launch behaviour?",
+    "options": [
+      "Crash with parse error at startup",
+      "Sends raw to the server",
+      "Falls back to defaults and can overwrite the corrupt value with a clean one",
+      "Infinite retry loop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Guarded parsing at the storage boundary converts corruption from a launch crash into a recoverable defaults path.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "Scenario: parsed prefs has theme=42 (number) after a manual edit/backup restore. Defensive read?",
+    "options": [
+      "Trust it, JSON types are honoured",
+      "Stringify it back unchanged",
+      "Shape/type-validate fields, fall back per-field to defaults for invalid entries",
+      "Crash to surface corruption in prod"
+    ],
+    "correctIndex": 2,
+    "explanation": "Valid JSON can still be wrongly shaped; per-field validation contains bad data instead of breaking rendering downstream.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "debugging"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "Scenario: Persisting a 6-key prefs group at logout. multiSet vs six awaited setItems mainly buys?",
+    "options": [
+      "Encryption",
+      "Automatic versioning",
+      "Fewer bridge round-trips and a narrower partial-write window",
+      "Server sync"
+    ],
+    "correctIndex": 2,
+    "explanation": "One batched native call reduces async overhead and the crash-interleaving window when writing a related key group.",
+    "docUrl": "https://reactnative.dev/docs/asyncstorage",
+    "topics": [
+      "storage",
+      "performance"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```\nPlatform.select({ios: 'a', android: 'b'})\n``` on web. Result?",
+    "options": [
+      "'a' (first key wins)",
+      "Throws an invariant",
+      "'b' via native fallback",
+      "undefined — no web/native/default entry matches"
+    ],
+    "correctIndex": 3,
+    "explanation": "select needs a web/default entry for web targets; missing entries yield undefined rather than guessing another OS value.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "Scenario: Widget.web.js, Widget.native.js and Widget.js exist; bundling for web imports './Widget'. Metro loads?",
+    "options": [
+      "Widget.native.js",
+      "Widget.js always",
+      "Widget.web.js (platform extension wins for web)",
+      "All three merged"
+    ],
+    "correctIndex": 2,
+    "explanation": "Resolver order prefers the target platform file, then native/common fallbacks, so web gets its .web.js variant.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```\nconst pad = Platform.OS === 'ios' ? 20 : Platform.OS === 'android' ? 12 : 8;\n``` plus a new 'windows' target later. Maintenance issue vs Platform.select?",
+    "options": [
+      "None, ternaries scale infinitely",
+      "Ternaries cannot be typed",
+      "Scattered branching obscures missing platforms; a select map declares every target (and defaults) in one place",
+      "select evaluates lazily natively"
+    ],
+    "correctIndex": 2,
+    "explanation": "Centralised select maps make per-platform coverage auditable; nested ternaries hide which targets were forgotten.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "Scenario: Android overlay sized with Dimensions.get('screen').height sits partly under the navigation bar. Correct source?",
+    "options": [
+      "'screen' is right, bars are inside it",
+      "PixelRatio.get()",
+      "useWindowDimensions().screen",
+      "'window' (app-usable area) or screen minus insets for content under system bars"
+    ],
+    "correctIndex": 3,
+    "explanation": "Screen includes system bars on Android while window is the app area; overlays must size/offset to the window (plus safe-area insets).",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "core-components"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "Scenario: PixelRatio.roundToNearestPixel(0.6) on a 3x device is used for a border width. Purpose?",
+    "options": [
+      "Converts to physical px",
+      "Rounds font sizes",
+      "Sets scroll offset",
+      "Snaps 0.6dp to a whole physical-pixel boundary (about 0.67dp) so the hairline stays crisp"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fractional dp borders blur across pixels on high-density screens; rounding to pixel boundaries keeps hairlines sharp.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet",
+      "performance"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "Scenario: allowRTL(true) is called after first render expecting instant mirroring. Visible effect?",
+    "options": [
+      "Whole tree mirrors immediately",
+      "Nothing until app restart — layout direction is fixed when the native hierarchy was created",
+      "Only new Text mirrors, views stay",
+      "Metro reload applies it"
+    ],
+    "correctIndex": 1,
+    "explanation": "RTL flipping changes native layout direction at hierarchy creation, so a restart/rebuild is required to apply it consistently.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "Scenario: translucent Android status bar with a photo header; title sits under the clock. Missing piece?",
+    "options": [
+      "Bigger font",
+      "Top safe-area inset handling for translucent bars (SafeAreaView/useSafeAreaInsets)",
+      "Dark mode",
+      "PixelRatio rounding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Translucency lets content draw behind system bars, transferring inset responsibility to the app layout.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "core-components"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "Scenario: A shared shadow style works on iOS; Android shows flat cards, and a shared 'works on my iPhone' check passed. Process fix?",
+    "options": [
+      "Exercise platform variants on both OSes — elevation/features diverge silently from shared JS",
+      "Add more shadow props",
+      "Disable shadows everywhere",
+      "Use .web.js files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Platform-divergent rendering (elevation vs shadows, gestures, resolvers) means single-OS verification cannot certify shared code.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "debugging"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```\nconst scheme = useColorScheme();\nconst bg = scheme === 'dark' ? '#000' : '#fff';\n``` User toggles OS dark mode while app is open. Background?",
+    "options": [
+      "Stays until restart",
+      "Turns platform-blue",
+      "Updates live — the hook subscribes to Appearance changes and re-renders",
+      "Only updates on navigation"
+    ],
+    "correctIndex": 2,
+    "explanation": "useColorScheme subscribes rather than snapshotting, so derived colours track OS theme changes without relaunch.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "Scenario: Only Widget.native.js and Widget.js exist; bundling for iOS. Metro picks?",
+    "options": [
+      "Widget.js (native is Android-only)",
+      "Both, merged",
+      "Widget.native.js — shared native fallback before plain .js in the chain",
+      "Error: ambiguous files"
+    ],
+    "correctIndex": 2,
+    "explanation": ".native.js is the common iOS+Android variant; with no .ios.js present it beats the generic .js fallback.",
+    "docUrl": "https://reactnative.dev/docs/platform-specific-code",
+    "topics": [
+      "platform-specific",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "Scenario: A codegen spec adds prop 'level: Int32' to a Fabric component. After regenerating and rebuilding, JS passing level='high' does what?",
+    "options": [
+      "Coerces to 0 silently",
+      "Type/codegen mismatch surfaces (compile/dev error) instead of a silent wrong native value",
+      "Levels are ignored at runtime",
+      "Metro converts strings to ints"
+    ],
+    "correctIndex": 1,
+    "explanation": "Spec-driven glue enforces prop types across the boundary, so wrong-typed values fail visibly rather than corrupting native state.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "Scenario: a TurboModule sync method parses a 5MB payload on the JS call path. User taps freeze because?",
+    "options": [
+      "JSI is async anyway",
+      "TurboModules cannot parse",
+      "The bridge queues it fine",
+      "Synchronous native work blocks the JS thread for its duration; heavy work belongs in async methods"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sync JSI returns only look free — the caller still stalls for the work; async APIs keep the JS thread responsive.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "Scenario: Build fails: native 'getCount' returns String but spec declares number. Codegen verification caught?",
+    "options": [
+      "A style typo",
+      "A spec/implementation signature mismatch at build time",
+      "Missing AsyncStorage key",
+      "Slow network"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both sides derive from one spec, so divergent native signatures fail compilation instead of producing runtime surprises.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```\nconst n = TurboModules.Math.add(2, 3); // sync spec: add(a,b): number\n``` n is?",
+    "options": [
+      "Promise<number>",
+      "5 synchronously via JSI",
+      "undefined until reload",
+      "A navigation action"
+    ],
+    "correctIndex": 1,
+    "explanation": "A synchronous spec method returns its value directly in-process, no promise or bridge queue involved.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "Scenario: a new Fabric screen embeds a legacy native view manager component during migration. What makes this possible?",
+    "options": [
+      "Legacy components are banned in Fabric",
+      "Codegen rewrites the old component",
+      "Metro aliases .js to native",
+      "Fabric/old-arch interop layers bridge component models during incremental migration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interop shims let old and new component systems coexist per-screen so migration is incremental, not big-bang.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```\nimport {TurboModuleRegistry} from 'react-native';\nconst m = TurboModuleRegistry.getEnforcing('Missing');\n``` At startup this?",
+    "options": [
+      "Returns null quietly",
+      "Throws an invariant immediately — fail-fast for unlinked modules",
+      "Creates an empty module",
+      "Falls back to AsyncStorage"
+    ],
+    "correctIndex": 1,
+    "explanation": "getEnforcing converts a missing registration into an early, diagnosable crash instead of a later undefined-method error.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "Scenario: a screen adds a native event listener in an effect and never removes it; navigating in/out repeatedly multiplies callbacks per event. Fix?",
+    "options": [
+      "Increase native buffer",
+      "Memoise the screen",
+      "Remove the subscription in effect cleanup (remove/removeListeners), mirroring hook teardown",
+      "Restart Metro"
+    ],
+    "correctIndex": 2,
+    "explanation": "Native emitters retain JS callbacks; without cleanup each mount adds another live handler delivering to stale instances.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "hooks"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "Scenario: A Fabric onChange handler reads e.nativeEvent.text from a text-input-like native component. Source of text?",
+    "options": [
+      "AsyncStorage",
+      "Navigation params",
+      "The spec-declared native event payload emitted by the platform component",
+      "A fetch response"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fabric events carry spec-defined native payloads, so text arrives typed from the native side with each change event.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "Scenario: a developer wraps a trivial a+b in a TurboModule and releases it. Review verdict?",
+    "options": [
+      "Ideal native usage",
+      "Banned by codegen",
+      "Smell: crossing/link/threading cost for JS-trivial work; reserve native modules for platform capability or heavy native work",
+      "Makes the app faster always"
+    ],
+    "correctIndex": 2,
+    "explanation": "Native modules earn complexity for hardware/OS/heavy work; trivial computation in JS avoids linking and lifecycle risk.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "performance"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "Scenario: enabling New Architecture makes a legacy-only library fail to link/render. Library author's required move?",
+    "options": [
+      "Provide codegen specs/New-Architecture-compatible implementation (or rely on interop where supported)",
+      "Tell users to stay on old arch forever",
+      "Rename the JS entry file",
+      "Add it to AsyncStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fabric/TurboModules expect spec-driven implementations; legacy-only modules need updates or interop shims under the new renderer.",
+    "docUrl": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+    "topics": [
+      "native-modules",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "Scenario: dev build scrolls at 20fps, release build on the same mid device at 58fps. Conclusion?",
+    "options": [
+      "Release is cheating",
+      "Hermes only exists in release",
+      "Device upgraded itself",
+      "Dev overhead distorted the profile; judge jank from release builds on representative hardware"
+    ],
+    "correctIndex": 3,
+    "explanation": "Development tooling (unminified JS, red box, Fast Refresh) inflates frame times; release-on-device numbers are the user budget.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "Scenario: tapping a row triggers 900ms of filtering/sorting before any visual response. Diagnosis tool first?",
+    "options": [
+      "Profile the JS thread/long tasks on device to confirm JS blockage before optimising",
+      "Rewrite all rows",
+      "Raise windowSize",
+      "Enable dark mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Long synchronous JS work on the tap path is measurable directly; profile first so the fix targets the actual saturated thread.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "Scenario: A row decodes a 4032x3024 photo into an 80dp thumb. Cheaper pipeline?",
+    "options": [
+      "Bigger hitSlop",
+      "Serve/render a thumbnailed derivative near display size to cut decode cost and memory bandwidth",
+      "Disable caching",
+      "Use tintColor"
+    ],
+    "correctIndex": 1,
+    "explanation": "Decoding cost scales with source pixels; display-sized derivatives decode fast and keep during flings.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "images",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```\nconst Row = React.memo(({item, theme}) => ...);\n``` ThemeContext value changes but item unchanged. Row?",
+    "options": [
+      "Bails out (memo blocks context)",
+      "Re-renders — context propagation bypasses memo when consumed values change",
+      "Never re-renders after mount",
+      "Moves to native thread"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memo guards props, not context: a changed consumed context still re-renders the subtree by design.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "Scenario: onScroll handler measures a view (:measure), setStates its height, layout shifts, handler fires again... Best fix direction?",
+    "options": [
+      "Break the measure->setState->layout loop: native-driver values, refs, or throttled/less-optimal reads",
+      "Measure more often",
+      "Add more state",
+      "Disable scrolling"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synchronous measure/setState cycles in scroll handlers thrash frames; reading via refs/native values removes the loop.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "Scenario: 200 tiny native-module calls per second for sensor ticks saturate JS. Architectural fix?",
+    "options": [
+      "Batch/coalesce native reporting (fewer larger messages, JSI/new-arch where applicable)",
+      "Call them slower in JS loops",
+      "Stringify results to AsyncStorage",
+      "Increase timeouts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-message serialised crossing costs dominate; batching reduces bridge/thread contention directly.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```\nconst data = JSON.parse(hugeBody); // 4MB, inside onPress\nnavigate('Details');\n``` Tap feels frozen before navigation because?",
+    "options": [
+      "Navigation is slow",
+      "Synchronous parse blocks the JS thread for its full duration, delaying the transition work",
+      "JSON.parse is network-bound",
+      "Details needs AsyncStorage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multi-megabyte synchronous parsing monopolises the JS thread; defer/chunk it or move it off the tap path.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "networking"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "Scenario: enabling Metro inline-requires drops cold start by ~800ms. Mechanism?",
+    "options": [
+      "Bundle shrinks to nothing",
+      "Most require()s defer until first use, so startup no longer evaluates every transitive module eagerly",
+      "Hermes bytecode is generated at pack time",
+      "Images lazy-load"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy require execution skips upfront evaluation of unused modules, cutting time-to-interactive.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "Scenario: list data updates every second; stable keys keep only changed rows re-rendering because?",
+    "options": [
+      "Keys compress updates",
+      "windowSize grows",
+      "Native driver engages",
+      "Cell identity stability lets FlatList reuse/skip unchanged rows (with memo) instead of remount+remeasure churn"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stable identity is the substrate for recycling and memo bail-outs; unstable keys make every update look like a full replacement.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "lists-and-scrolling"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "Scenario: unexplained jank on a released build; team guesses image fixes for a sprint without effect. First step they skipped?",
+    "options": [
+      "On-device profiling of JS thread/frames to locate the long task/thread at fault",
+      "More guesses, wider",
+      "windowSize=21 everywhere",
+      "Dark mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unmeasured optimisation targets the wrong thread as often as the right one; profiling separates JS, native render and decode causes.",
+    "docUrl": "https://reactnative.dev/docs/performance",
+    "topics": [
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "Scenario: LogBox shows the same warning ×250 counter climbing while scrolling. Interpretation?",
+    "options": [
+      "One warning firing per render/scroll tick (e.g. inside a row) — find the emitting component",
+      "250 distinct bugs",
+      "Users are affected 250 times",
+      "Battery at 250 units"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aggregated counts expose loops: identical warnings repeating per render point at hot code, not 250 separate defects.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "Scenario: a draft-preservation bug never reproduces during editing, only on fresh install. Why?",
+    "options": [
+      "Fast Refresh clears storage",
+      "Fast Refresh preserves state and skips mount initialisers, hiding cold-start seeding bugs until reload",
+      "Editing fixes AsyncStorage",
+      "Prod builds add the bug"
+    ],
+    "correctIndex": 1,
+    "explanation": "Preserved state bypasses the initialisation path fresh users hit; a full reload reproduces it.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "hooks"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```\n<ErrorBoundary fallback={<Text>Oops</Text>}>\n  <Screen />\n</ErrorBoundary>\n``` Screen's onPress throws. Boundary outcome?",
+    "options": [
+      "Shows Oops fallback",
+      "Crashes only sometimes",
+      "Does not catch the handler error — it propagates as a normal exception unless the handler catches it",
+      "Navigates home automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boundaries catch render-phase subtree errors; event-handler/async throws happen outside React's render commit and need local handling.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "Scenario: prod crash report says 'bundle line 1 col 48213'. Team uploads the build's source map. Triage gains?",
+    "options": [
+      "Faster bundle",
+      "Original file/line/function for the minified frame, making the crash actionable",
+      "OTA delivery",
+      "Dark mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Source maps symbolicate minified production stacks back to authored code locations.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "performance"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```\nLogBox.ignoreLogs(['Warning: ...third-party...']);\n``` in dev. Effect on that library's warning?",
+    "options": [
+      "Library is patched",
+      "Matching dev messages are suppressed only; underlying behaviour continues and prod is unaffected",
+      "Warning becomes an error",
+      "Metro stops bundling the library"
+    ],
+    "correctIndex": 1,
+    "explanation": "ignoreLogs filters display by pattern in development; it neither fixes the cause nor applies to production reporting.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "Scenario: a child shows a stale total. DevTools component inspection reveals parent passes total=5 while state says 9. Next move?",
+    "options": [
+      "Trace upward: find where the stale prop is computed/memoised (often a deps/memo issue at the parent)",
+      "Add more console.logs in the child",
+      "Restart Metro blindly",
+      "Clear AsyncStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Seeing received props localises staleness to its source (parent derivation/memo), instead of logging guesses in the leaf.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "state-and-props",
+      "hooks"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "Scenario: after an edit, weird global state from the old session persists under Fast Refresh. Dev-menu Reload fixes by?",
+    "options": [
+      "Clearing AsyncStorage",
+      "Re-executing the bundle with a fresh JS context (singletons/globals reset to initial)",
+      "Rebuilding native code",
+      "Clearing the cache only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reload is a cold JS restart; Fast Refresh intentionally preserves the running context and its accumulated globals.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "Scenario: screen works in dev, white-screens in release with a linking-style error. First suspects?",
+    "options": [
+      "Style values",
+      "Font scaling",
+      "__DEV__-only branches and release-variant native linking/minification differences that dev builds mask",
+      "FlatList keys"
+    ],
+    "correctIndex": 2,
+    "explanation": "Release-only failures cluster around build-variant differences: dead-code elimination, native linkage and minifier sensitivity.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "Scenario: A native crash report arrives with only an .so/.dylib backtrace. For actionable triage it also needs?",
+    "options": [
+      "User's password",
+      "Styling tokens",
+      "Build variant/ABI, OS/device, app version and JS reproduction steps to map symbols to a feature",
+      "Bundle size alone"
+    ],
+    "correctIndex": 2,
+    "explanation": "Environment + version + reproduction context turns an opaque native frame into a traceable defect.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```\nconst raw = await AsyncStorage.getItem('prefs');\nconst prefs = JSON.parse(raw);\n``` raw was truncated by a kill mid-write. Without try/catch, launch?",
+    "options": [
+      "Returns defaults automatically",
+      "JSON.parse waits for more data",
+      "Native layer repairs JSON",
+      "Throws during startup parse and crashes launch; guarded parsing falls back to defaults"
+    ],
+    "correctIndex": 3,
+    "explanation": "Truncated persisted JSON is a realistic crash-at-launch vector; catching and defaulting contains it.",
+    "docUrl": "https://reactnative.dev/docs/debugging",
+    "topics": [
+      "debugging",
+      "storage"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "Scenario: teammate hand-edits generated ios/Podfile in a CNG project; next prebuild/build regenerates native files. Hand edit?",
+    "options": [
+      "Persists forever",
+      "Applied to JS bundle",
+      "Promoted to app.json automatically",
+      "Lost — express it as a config plugin instead, since native folders are generated"
+    ],
+    "correctIndex": 3,
+    "explanation": "CNG treats config/plugins as source of truth; unrecorded native edits are overwritten on regeneration.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "Scenario: a JS-only bugfix (no native change) must reach installed apps today without store review. Mechanism?",
+    "options": [
+      "EAS Update OTA to compatible runtimeVersions",
+      "eas build a new binary only",
+      "Expo Go QR rescan",
+      "Push to npm"
+    ],
+    "correctIndex": 0,
+    "explanation": "OTA JS/asset updates deploy instantly to matching native runtimes; only native changes force a store rebuild.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "Scenario: permission needed in AndroidManifest/plist for a library. Idiomatic CNG way?",
+    "options": [
+      "Add/maintain a config plugin that applies the native modification during prebuild",
+      "Edit android/ directly and commit it",
+      "Hardcode in a component",
+      "Set it in StyleSheet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Plugins encode native tweaks reproducibly every generation, replacing fragile hand-edited generated files.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "Scenario: app needs a custom native module absent from Expo Go; Fast Refresh is still wanted. Path?",
+    "options": [
+      "Build an expo-dev-client development build containing the module, connect it to Metro",
+      "Stay in Expo Go and hope",
+      "Publish to the store first",
+      "Use web export in Go"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dev builds embed arbitrary native code while retaining Metro/Fast Refresh that the fixed Expo Go runtime cannot provide.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules",
+      "debugging"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "Scenario: after SDK upgrade, a freshly npm-installed 'latest' camera package crashes natively in dev build. First remediation?",
+    "options": [
+      "Downgrade the SDK randomly",
+      "Clear AsyncStorage",
+      "Pin the SDK-compatible version (expo install <pkg>) and rebuild the dev client",
+      "Disable Hermes"
+    ],
+    "correctIndex": 2,
+    "explanation": "SDK-locked native/JS pairs must match; installing the tested version and rebuilding the binary resolves version skew.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```\n// app.config.js\nexport default ({config}) => ({...config, extra: {apiUrl: process.env.API_URL}});\n``` Why a function config here?",
+    "options": [
+      "Style reasons",
+      "It enables TypeScript",
+      "It signs the app",
+      "Env-dependent values (staging vs prod API URL) computed per build environment at config resolution"
+    ],
+    "correctIndex": 3,
+    "explanation": "Function configs evaluate env at build/start time, so one codebase emits per-environment manifests.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "networking"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "Scenario: preview builds keep using production env vars. eas.json remedy?",
+    "options": [
+      "Edit components",
+      "Rename app.json per profile manually",
+      "Store keys in AsyncStorage",
+      "Define build profiles in eas.json with per-profile env/distribution settings"
+    ],
+    "correctIndex": 3,
+    "explanation": "eas.json profiles separate development/preview/production build settings reproducibly from app config.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "Scenario: importing a Bluetooth native library in Expo Go throws a linking error. Explanation and path?",
+    "options": [
+      "QR code expired",
+      "Bluetooth is banned on mobile",
+      "Metro cannot bundle Bluetooth",
+      "Expo Go is a fixed runtime without that module; use a custom dev build (or supported library) instead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unknown native code cannot be injected into the prebuilt Go app; a dev-client binary links it.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "Scenario: post-upgrade build fails mysteriously. `npx expo-doctor` contributes by?",
+    "options": [
+      "Rewriting native code",
+      "Publishing the app",
+      "Optimising images",
+      "Running Expo diagnostic checks (versions/config/common misconfigurations) to surface known breakage early"
+    ],
+    "correctIndex": 3,
+    "explanation": "Doctor codifies common upgrade/config pitfalls into checks, narrowing mysterious failures to known issues.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "Scenario: an OTA JS update built for a new native runtime reaches old binaries and crashes. Missing guard?",
+    "options": [
+      "runtimeVersion gating so updates only deliver to compatible native runtimes",
+      "Bigger bundle",
+      "Dark mode",
+      "More RAM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Runtime versioning prevents JS/native mismatch deliveries; incompatible installs skip/fail the update safely instead of crashing.",
+    "docUrl": "https://docs.expo.dev/more/glossary-of-terms",
+    "topics": [
+      "expo-and-tooling",
+      "native-modules"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```\n<Pressable accessibilityState={{expanded: open}}>\n``` VoiceOver announces on toggle?",
+    "options": [
+      "Label plus expanded/collapsed state change",
+      "Only the label, same as closed",
+      "Nothing until focus leaves",
+      "Expanded only if role is link"
+    ],
+    "correctIndex": 0,
+    "explanation": "accessibilityState conveys dynamic attributes separately from the label, so assistive tech announces the new expanded state.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "state-and-props"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "Scenario: a tappable card View has onPress and label but VoiceOver reads it as plain text. Missing piece?",
+    "options": [
+      "Bigger font",
+      "hitSlop",
+      "Dark mode",
+      "accessibilityRole='button' (or a real Pressable/Button) so it is announced and activated as a control"
+    ],
+    "correctIndex": 3,
+    "explanation": "Role tells assistive tech this is an activatable control; without it the element is inert text despite touch handling.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "gestures-and-touch"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```\n<View importantForAccessibility='no-hide-descendants'>\n``` wrapping decorative art on Android. Traversal effect?",
+    "options": [
+      "Art becomes focusable first",
+      "Touches are forwarded",
+      "Text inside is uppercased",
+      "Subtree is excluded from screen-reader traversal while remaining visible"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-hide-descendants prunes the subtree from Android accessibility order without visual or touch changes.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "platform-specific"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "Scenario: user sets iOS Larger Text to accessibility size 5; card titles clip with … and buttons overflow. Cause/fix?",
+    "options": [
+      "Font bug, disable scaling",
+      "Fixed heights/one-line layouts cannot absorb system scaling; allow wrapping/growth and respect scale instead of capping it away",
+      "Switch to light mode",
+      "Increase PixelRatio"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessibility text sizes are a platform contract; flexible wrapping layouts honour them instead of truncating low-vision users' text.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "text"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "Scenario: body text #8a8a8a on #ffffff is hard to read outdoors. Guidance violated?",
+    "options": [
+      "Text/background contrast needs roughly 4.5:1 for normal text",
+      "44pt target",
+      "Role naming",
+      "Focus order"
+    ],
+    "correctIndex": 0,
+    "explanation": "Light-grey-on-white falls well short of contrast guidance, failing low-vision and bright-light readability.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "stylesheet"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "Scenario: invalid field is only pink-bordered; colour-blind user submits repeatedly. Fix?",
+    "options": [
+      "More saturated pink",
+      "Make the field taller",
+      "Add error text/icon alongside colour so meaning does not depend on hue alone",
+      "Disable validation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Redundant coding (text + icon) survives colour-vision deficiency and grayscale, unlike hue-only signalling.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```\n<View accessible accessibilityLabel='Rate 4 stars'>rating widgets</View>\n``` Traversal treats the group as?",
+    "options": [
+      "Every star individually",
+      "One merged accessibility element with the group label",
+      "Nothing (accessible hides it)",
+      "A button role automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "accessible grouping collapses a composite widget into a single spoken stop with its value label.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "core-components"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "Scenario: flex order puts 'Delete' visually first, but VoiceOver reaches it last (tree order). User experience?",
+    "options": [
+      "Confusing desync — traversal follows tree order, so reorder the tree itself to logical sequence",
+      "Perfect, visual is all that matters",
+      "VoiceOver follows flex order automatically",
+      "Delete is unreachable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layout order does not reorder the accessibility tree; logical tree order must match intended reading sequence.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "styling-and-flexbox"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```\n<Slider accessibilityValue={{min: 0, max: 100, now: volume, text: volume + '%'}} />\n``` VoiceOver/TalkBack announces?",
+    "options": [
+      "Nothing numeric",
+      "Only the label 'Slider'",
+      "Expanded state",
+      "Adjustable value/percentage as the slider moves"
+    ],
+    "correctIndex": 3,
+    "explanation": "accessibilityValue exposes range position to assistive tech, complementing state for adjustable controls.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "inputs-and-forms"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "Scenario: save succeeds; only a green check replaces the button. Screen-reader user hears?",
+    "options": [
+      "Nothing — add status text/announcement so the outcome is perceivable non-visually",
+      "'Saved' automatically",
+      "The checkmark's colour name",
+      "A navigation sound only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Visual-only outcomes are invisible to screen readers; status text/announcements provide the non-visual equivalent.",
+    "docUrl": "https://reactnative.dev/docs/accessibility",
+    "topics": [
+      "accessibility",
+      "networking"
+    ]
   }
 ];
